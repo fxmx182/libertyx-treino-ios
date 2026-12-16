@@ -1,7 +1,8 @@
 import Foundation
 import TreinoCore
 
-// Uso: previa <arquivo.json> [quadros=8]  -> JSON da prévia no stdout.
+// Uso: previa <arquivo.json> [quadros=8] [proporcoes-<corpo>.json]
+//   -> JSON da prévia no stdout. Sem o terceiro argumento, o corpo de hoje.
 
 func falhar(_ mensagem: String) -> Never {
     FileHandle.standardError.write(Data(("previa: " + mensagem + "\n").utf8))
@@ -9,10 +10,22 @@ func falhar(_ mensagem: String) -> Never {
 }
 
 let argumentos = CommandLine.arguments
-guard argumentos.count >= 2 else { falhar("uso: previa <arquivo.json> [quadros=8]") }
+guard argumentos.count >= 2 else { falhar("uso: previa <arquivo.json> [quadros=8] [proporcoes.json]") }
 let caminho = URL(fileURLWithPath: argumentos[1])
 let numeroQuadros = argumentos.count >= 3 ? (Int(argumentos[2]) ?? 8) : 8
 guard numeroQuadros > 0 else { falhar("número de quadros deve ser > 0") }
+
+// Corpo medido (opcional): um `proporcoes-<corpo>.json` do Blender.
+var proporcoes = Proporcoes.padrao
+if argumentos.count >= 4 {
+    let url = URL(fileURLWithPath: argumentos[3])
+    do {
+        proporcoes = try Proporcoes.carregar(url: url)
+    } catch {
+        falhar("não foi possível ler \(url.lastPathComponent): \(error.localizedDescription)")
+    }
+}
+let esqueleto = Esqueleto(proporcoes: proporcoes)
 
 let exercicio: Exercicio
 do {
@@ -25,7 +38,7 @@ var quadrosJson: [[String: Any]] = []
 for i in 0..<numeroQuadros {
     let fracao = Double(i) / Double(numeroQuadros)
     let instante = fracao * exercicio.animacao.duracao
-    let posicoes = exercicio.animacao.posicoes(em: instante)
+    let posicoes = exercicio.animacao.posicoes(em: instante, esqueleto: esqueleto)
     var pontosJson: [String: [Double]] = [:]
     for (ponto, posicao) in posicoes {
         pontosJson[ponto.rawValue] = [posicao.x, posicao.y, posicao.z]
@@ -49,7 +62,7 @@ for i in 0..<numeroQuadros {
 let saida: [String: Any] = [
     "id": exercicio.id,
     "nome": exercicio.nome,
-    "problemas": exercicio.animacao.validar(),
+    "problemas": exercicio.animacao.validar(esqueleto: esqueleto),
     "segmentos": Esqueleto.segmentos.map { [$0.0.rawValue, $0.1.rawValue] },
     "quadros": quadrosJson,
 ]

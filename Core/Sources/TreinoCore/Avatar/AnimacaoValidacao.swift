@@ -31,8 +31,8 @@ struct Limites {
 func numeroCurto(_ valor: Double) -> String { String(format: "%g", valor) }
 
 extension Animacao {
-    /// Lista de problemas da animação; vazia = ok.
-    public func validar() -> [String] {
+    /// Lista de problemas da animação; vazia = ok. `esqueleto` = corpo medido.
+    public func validar(esqueleto: Esqueleto = .padrao) -> [String] {
         var problemas: [String] = []
         if duracao <= 0 {
             problemas.append("duracao \(numeroCurto(duracao)) deve ser > 0")
@@ -70,7 +70,7 @@ extension Animacao {
             problemas.append("ancora .maos sem posicaoAncora")
         }
         if ancora == .pes || ancora == .maos {
-            problemas.append(contentsOf: checarChao())
+            problemas.append(contentsOf: checarChao(esqueleto: esqueleto))
         }
         return problemas
     }
@@ -89,11 +89,11 @@ extension Animacao {
     }
 
     /// Em 24 instantes da repetição, algum ponto do corpo abaixo do chão?
-    private func checarChao() -> [String] {
+    private func checarChao(esqueleto: Esqueleto) -> [String] {
         var problemas: [String] = []
         for i in 0..<24 {
             let instante = duracao * Double(i) / 24.0
-            let posicoes = posicoes(em: instante)
+            let posicoes = posicoes(em: instante, esqueleto: esqueleto)
             for ponto in Ponto.allCases {
                 let posicao = posicoes[ponto]!
                 if posicao.y < -0.01 {

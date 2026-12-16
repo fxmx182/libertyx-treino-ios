@@ -5,6 +5,26 @@ import Foundation
 public struct Esqueleto {
     public static let padrao = Esqueleto()
 
+    /// Medidas do corpo (vazio = as de hoje).
+    public var proporcoes: Proporcoes
+
+    public init(proporcoes: Proporcoes = .padrao) {
+        self.proporcoes = proporcoes
+    }
+
+    /// Altura do quadril em pe com as pernas retas: com a raiz aqui, o pe
+    /// fica no chao sem o corpo flutuar.
+    public var alturaQuadril: Double {
+        -(proporcoes.deslocamento(.coxaE).y + proporcoes.deslocamento(.joelhoE).y +
+          proporcoes.deslocamento(.tornozeloE).y + proporcoes.deslocamento(.calcanharE).y)
+    }
+
+    /// Posicao da raiz (quadril) no repouso deste corpo.
+    public var raizPadrao: Vetor3 { Vetor3(0, alturaQuadril, 0) }
+
+    /// Repouso com a raiz na altura do quadril deste corpo.
+    public func poseRepouso() -> Pose { Pose(raizPosicao: raizPadrao) }
+
     /// Pares pai -> filho para desenhar (todos os pontos que tem pai).
     public static let segmentos: [(Ponto, Ponto)] = Ponto.allCases
         .compactMap { ponto -> (Ponto, Ponto)? in
@@ -22,7 +42,7 @@ public struct Esqueleto {
             let local = rotacaoLocal(ponto, pose: pose)
             if let pai = ponto.pai {
                 let rotPai = rotacoesAcumuladas[pai]!
-                posicoes[ponto] = posicoes[pai]! + rotPai(ponto.deslocamento)
+                posicoes[ponto] = posicoes[pai]! + rotPai(proporcoes.deslocamento(ponto))
                 // Rotacao acumulada = rotacao do proprio ponto PRIMEIRO,
                 // depois a acumulada do pai (cinematica direta).
                 rotacoesAcumuladas[ponto] = ponto.giratorio

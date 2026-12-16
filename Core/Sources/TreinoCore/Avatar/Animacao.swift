@@ -154,10 +154,11 @@ public struct Animacao: Codable, Equatable {
     }
 
     /// Pose interpolada no tempo (em segundos, com loop, também negativo).
-    public func pose(em tempo: Double) -> Pose {
-        guard !quadros.isEmpty, duracao > 0 else { return .repouso }
+    /// `raizPadrao` = altura do quadril do corpo (o Core pede a do corpo de hoje).
+    public func pose(em tempo: Double, raizPadrao: Vetor3 = Vetor3(0, 0.95, 0)) -> Pose {
+        guard !quadros.isEmpty, duracao > 0 else { return Pose(raizPosicao: raizPadrao) }
         let t = trecho(em: tempo)
-        return interpolar(entre: t.a, e: t.b, u: t.u)
+        return interpolar(entre: t.a, e: t.b, u: t.u, raizPadrao: raizPadrao)
     }
 }
 

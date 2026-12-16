@@ -7,33 +7,29 @@ import Foundation
 ///
 /// S = ombro, T = alvo (onde a MAO fica), L1 = ombro->cotovelo, L2 = cotovelo->mao.
 struct BracoIK {
-    /// Ombro -> cotovelo (m).
-    static let l1 = 0.29
-    /// Cotovelo -> mao (m) = antebraço 0.26 + mao 0.09, punho reto.
-    static let l2 = 0.35
-    /// Abertura entre os dois elcos com o cotovelo no limite de flexao (160°).
-    static let aberturaMinima = 20.0
-    /// Distancia ombro->mao com o cotovelo a 160° de flexao.
-    static let distanciaMinima =
-        (l1 * l1 + l2 * l2 - 2 * l1 * l2 * cos(aberturaMinima * .pi / 180)).squareRoot()
-    /// Distancia ombro->mao com o braco quase reto (nunca exato: h > 0).
-    static let alcanceMaximo = l1 + l2 - 0.0001
-    /// Fração do antebraço: onde o punho fica entre cotovelo e mao.
-    static let fracaoPunho = 0.26 / 0.35
+    /// Os comprimentos de hoje (o braco do Core antigo).
+    static let l1 = ComprimentosBraco.padrao.l1
+    static let l2 = ComprimentosBraco.padrao.l2
+    static let aberturaMinima = ComprimentosBraco.aberturaMinima
+    static let distanciaMinima = ComprimentosBraco.padrao.distanciaMinima
+    static let alcanceMaximo = ComprimentosBraco.padrao.alcanceMaximo
+    static let fracaoPunho = ComprimentosBraco.padrao.fracaoPunho
 
     let ombro: Vetor3   // S, no mundo JAancorado
     let alvo: Vetor3    // T, no mundo JAancorado (onde a mao fica)
     let polo: Vetor3    // para onde o cotovelo aponta, no mundo
+    /// Comprimentos do corpo em uso (sem isso, os de hoje).
+    var comprimentos: ComprimentosBraco = .padrao
 
     /// Resultado: posicoes de cotovelo, punho e mao no mundo.
     struct Resultado { var cotovelo: Vetor3; var punho: Vetor3; var mao: Vetor3 }
 
     func resolver() -> Resultado {
-        let l1 = BracoIK.l1, l2 = BracoIK.l2
+        let l1 = comprimentos.l1, l2 = comprimentos.l2
         let braco = alvo - ombro
         let distancia = braco.comprimento
         // d = |T - S| limitado a [distanciaMinima, alcanceMaximo].
-        let d = min(max(distancia, BracoIK.distanciaMinima), BracoIK.alcanceMaximo)
+        let d = min(max(distancia, comprimentos.distanciaMinima), comprimentos.alcanceMaximo)
         // u = direcao do braco; se S == T, usa a direcao do polo.
         let u = distancia > 1e-9 ? braco * (1 / distancia) : BracoIK.normalizar(polo)
 
@@ -47,7 +43,7 @@ struct BracoIK {
 
         let cotovelo = ombro + u * a + lado * h
         let mao = ombro + u * d
-        let punho = cotovelo + (mao - cotovelo) * BracoIK.fracaoPunho
+        let punho = cotovelo + (mao - cotovelo) * comprimentos.fracaoPunho
         return Resultado(cotovelo: cotovelo, punho: punho, mao: mao)
     }
 
@@ -64,5 +60,39 @@ struct BracoIK {
 
     private static func cruz(_ a: Vetor3, _ b: Vetor3) -> Vetor3 {
         Vetor3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x)
+    }
+}
+
+/// Os tres numeros do braco: L1, L2 e onde o punho fica entre eles.
+struct ComprimentosBraco {
+    var l1: Double           // ombro -> cotovelo (m)
+    var l2: Double           // cotovelo -> mao (m)
+    var fracaoPunho: Double  // punho entre cotovelo e mao (0...1)
+
+    /// Abertura entre os dois elcos com o cotovelo no limite de flexao (160°).
+    static let aberturaMinima = 20.0
+
+    /// Distancia ombro->mao com o cotovelo a 160° de flexao.
+    var distanciaMinima: Double {
+        (l1 * l1 + l2 * l2 - 2 * l1 * l2 * cos(ComprimentosBraco.aberturaMinima * .pi / 180)).squareRoot()
+    }
+
+    /// Distancia ombro->mao com o braco quase reto (nunca exato: h > 0).
+    var alcanceMaximo: Double { l1 + l2 - 0.0001 }
+
+    /// As medidas de hoje: antebraço 0.26 + mao 0.09, punho reto.
+    static let padrao = ComprimentosBraco(l1: 0.29, l2: 0.35, fracaoPunho: 0.26 / 0.35)
+
+    /// Do corpo em uso: L1 = |cotovelo|, L2 = |punho| + |mao|, fracao = |punho|/L2.
+    static func doEsqueleto(_ esqueleto: Esqueleto, ladoE: Bool) -> ComprimentosBraco {
+        let cotovelo = ladoE ? Ponto.cotoveloE : Ponto.cotoveloD
+        let punho = ladoE ? Ponto.punhoE : Ponto.punhoD
+        let mao = ladoE ? Ponto.maoE : Ponto.maoD
+        let antebraco = esqueleto.proporcoes.deslocamento(punho).comprimento
+        let l2 = antebraco + esqueleto.proporcoes.deslocamento(mao).comprimento
+        return ComprimentosBraco(
+            l1: esqueleto.proporcoes.deslocamento(cotovelo).comprimento,
+            l2: l2,
+            fracaoPunho: l2 > 1e-9 ? antebraco / l2 : 1)
     }
 }

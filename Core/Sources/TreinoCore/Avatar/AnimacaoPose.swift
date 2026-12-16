@@ -3,8 +3,8 @@ import Foundation
 extension Animacao {
     /// Posicoes 3D de todos os pontos: FK + ancora (translacao) + alvos (IK).
     public func posicoes(em tempo: Double, esqueleto: Esqueleto = .padrao) -> [Ponto: Vetor3] {
-        guard !quadros.isEmpty, duracao > 0 else { return esqueleto.posicoes(.repouso) }
-        let pose = pose(em: tempo)
+        guard !quadros.isEmpty, duracao > 0 else { return esqueleto.posicoes(esqueleto.poseRepouso()) }
+        let pose = pose(em: tempo, raizPadrao: esqueleto.raizPadrao)
         var posicoes = esqueleto.posicoes(pose)
 
         // ancora = translacao que prende o corpo no mundo (chao y=0).
@@ -56,8 +56,10 @@ extension Animacao {
                 alvoMundo = alvo.posicao
             }
             // Polo = direcao do cotovelo levada ao mundo pela rotacao do peito.
+            // Os comprimentos do braco vem do corpo em uso.
             let ik = BracoIK(ombro: posicoes[ombro]!, alvo: alvoMundo,
-                             polo: rPeito(alvo.direcaoCotovelo(ladoE: ladoE)))
+                             polo: rPeito(alvo.direcaoCotovelo(ladoE: ladoE)),
+                             comprimentos: ComprimentosBraco.doEsqueleto(esqueleto, ladoE: ladoE))
             let r = ik.resolver()
             saida[cotovelo] = r.cotovelo
             saida[punho] = r.punho
@@ -71,7 +73,8 @@ extension Animacao {
     /// Interpola dois quadros (suavizacao s = u*u*(3-2*u)) e incrusta a
     /// dobradica: soma na flexao da raiz e das coxas (pernas ficam no lugar,
     /// tronco inclina pelo quadril com a coluna reta).
-    func interpolar(entre a: QuadroAnimacao, e b: QuadroAnimacao, u: Double) -> Pose {
+    func interpolar(entre a: QuadroAnimacao, e b: QuadroAnimacao, u: Double,
+                    raizPadrao: Vetor3 = Vetor3(0, 0.95, 0)) -> Pose {
         let s = u * u * (3 - 2 * u)
         let quadroA = espelhar ? espelhado(a.articulacoes) : a.articulacoes
         let quadroB = espelhar ? espelhado(b.articulacoes) : b.articulacoes
@@ -84,8 +87,8 @@ extension Animacao {
                 da.abducao + (db.abducao - da.abducao) * s,
                 da.rotacao + (db.rotacao - da.rotacao) * s)
         }
-        let raizPosicao = (a.raizPosicao ?? Vetor3(0, 0.95, 0)) +
-            (((b.raizPosicao ?? Vetor3(0, 0.95, 0)) - (a.raizPosicao ?? Vetor3(0, 0.95, 0))) * s)
+        let raizPosicao = (a.raizPosicao ?? raizPadrao) +
+            (((b.raizPosicao ?? raizPadrao) - (a.raizPosicao ?? raizPadrao)) * s)
         var raizRotacao = Angulos(
             (a.raizRotacao?.flexao ?? 0) + ((b.raizRotacao?.flexao ?? 0) - (a.raizRotacao?.flexao ?? 0)) * s,
             (a.raizRotacao?.abducao ?? 0) + ((b.raizRotacao?.abducao ?? 0) - (a.raizRotacao?.abducao ?? 0)) * s,
