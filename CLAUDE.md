@@ -17,6 +17,9 @@ Cada trabalho chega como um arquivo em `tarefas/`. Faça só o que a tarefa pede
 5. Código e comentários em português, nomes de tipos/funções em português sem
    acento (ex.: `CalculadoraDeAnilhas`, `estimarUmRM`). Textos do app em pt-BR.
 6. Nada de dependências externas. Só Foundation no pacote `Core`.
+7. Arquivos pequenos: no máximo ~200 linhas por arquivo e por chamada de
+   Write. Teste grande vira vários arquivos (`EsqueletoBracosTests.swift`,
+   `EsqueletoPernasTests.swift`...). Resposta longa demais é cortada no meio.
 
 ## Estrutura
 
@@ -28,7 +31,12 @@ Cada trabalho chega como um arquivo em `tarefas/`. Faça só o que a tarefa pede
 - `Dados/exercicios/` — um JSON por exercício (catálogo + animação do avatar).
 - `ferramentas/` — scripts. `testar.sh` roda `swift test` do Core em Docker.
 
+Ignore `.venv/`, `.cache-swift/`, `logs/` e `.git/` (são enormes e não são
+código). Para listar arquivos: `find Core App Dados ferramentas tarefas -type f`.
+
 ## Comandos
 
 - `ferramentas/testar.sh` — compila e testa o Core (demora ~1 min na 1ª vez).
+  Chame EXATAMENTE assim, da raiz do projeto: sem `bash` na frente, sem `cd`,
+  sem `| tail` ou outros pipes. Não chame `docker` direto: é bloqueado.
 - `ferramentas/testar.sh --filter NomeDoTeste` — roda só alguns testes.
