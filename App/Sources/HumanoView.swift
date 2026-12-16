@@ -2,9 +2,11 @@ import SceneKit
 import SwiftUI
 import TreinoCore
 
-/// O avatar do exercício com o humano exportado na 007h: o `.dae` do corpo e
-/// o JSON de animacao do Core. Se faltar um dos dois, mostra um aviso em vez
-/// de travar (o texto do exercicio continua normalmente).
+/// O avatar do exercicio com o humano exportado na 007h: o `.dae` do corpo e
+/// o JSON de animacao do Core. Os dois carregam UMA vez, em `.task` — o `body`
+/// roda a cada toque em Pausar/velocidade e recarregar o `.dae` de 8 MB e o
+/// JSON de 3,7 MB toda vez travaria a tela. Se faltar um dos dois, mostra um
+/// aviso em vez de travar (o texto do exercicio continua normalmente).
 struct HumanoView: View {
     let exercicio: Exercicio
     let corpo: String            // "mulher" ou "homem" (a escolha de Ajustes)
@@ -12,14 +14,43 @@ struct HumanoView: View {
     let velocidade: Double
     let lado: Bool               // false = frente, true = lado
 
+    @State private var humano: SCNScene?
+    @State private var animacao: AnimacaoEsqueletal?
+    @State private var erro: String?
+
     var body: some View {
-        if let humano = SCNScene(named: "Avatar.scnassets/humano-\(corpo).dae"),
-           let animacao = carregarAnimacao() {
+        conteudo
+            .task { carregar() }
+    }
+
+    /// Carregando: ProgressView. Pronto: a cena. Falta modelo ou animacao: aviso.
+    @ViewBuilder
+    private var conteudo: some View {
+        if let erro {
+            Aviso(texto: erro)
+        } else if let humano, let animacao {
             HumanoCena(exercicio: exercicio, humano: humano, animacao: animacao,
                        tocando: tocando, velocidade: velocidade, lado: lado)
         } else {
-            Aviso(texto: "Avatar indisponivel para \(exercicio.nome) no corpo \(corpo): falta o modelo ou a animacao.")
+            ProgressView()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+    }
+
+    /// Carrega o modelo e a animacao. Quem usa esta vista poe `.id(corpo)`,
+    /// entao a troca de corpo em Ajustes recria a vista e o `.task` roda de novo.
+    private func carregar() {
+        guard humano == nil, animacao == nil, erro == nil else { return }
+        guard let cena = SCNScene(named: "Avatar.scnassets/humano-\(corpo).dae") else {
+            erro = "Avatar indisponível para \(exercicio.nome) no corpo \(corpo): falta o modelo."
+            return
+        }
+        guard let dados = carregarAnimacao() else {
+            erro = "Avatar indisponível para \(exercicio.nome) no corpo \(corpo): falta a animação."
+            return
+        }
+        humano = cena
+        animacao = dados
     }
 
     /// JSON da animacao em `Animacoes/` no bundle (pasta do `project.yml`).

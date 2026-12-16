@@ -52,13 +52,13 @@ enum AvatarObjetos {
     /// (ou `tamanho.y`, se vier no JSON).
     private static func banco(tamanho: Vetor3?, posicao: Vetor3?) -> SCNNode {
         let largura = CGFloat(tamanho?.x ?? 0.30)
-        let altura = max(posicao?.y ?? tamanho?.y ?? 0.45, 0.05)
+        // `posicao.y` e `tamanho.y` são Double (vêm do Core): a geometria pede
+        // CGFloat, então a altura vira CGFloat logo aqui.
+        let altura = CGFloat(max(posicao?.y ?? tamanho?.y ?? 0.45, 0.05))
         let comprimento = CGFloat(tamanho?.z ?? 1.20)
         let no = SCNNode(geometry: SCNBox(width: largura, height: altura, length: comprimento, chamferRadius: 0.02))
         no.geometry?.firstMaterial = AvatarCena.material(cor: AvatarCena.corBanco)
         if let posicao {
-            // `altura` é Double (vem do Core): tudo vira Float, pois o
-            // SCNVector3 não aceita tipos misturados.
             no.position = SCNVector3(Float(posicao.x), Float(altura / 2), Float(posicao.z))
         }
         return no

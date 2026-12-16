@@ -77,11 +77,14 @@ final class CoordenadorHumano: NSObject, SCNSceneRendererDelegate {
             print("HumanoCena: \(faltando) de \(animacao.ossos.count) ossos do JSON nao encontrados no .dae")
         }
         // Os punhos do rig (wrist.L/wrist.R) prendem barra e halter nas maos.
-        for (ponto, sufixo) in [(Ponto.maoE, "L"), (Ponto.maoD, "R")] {
-            let id = "Human_rig_wrist_\(sufixo)"
-            let no = cena.rootNode.childNode(withName: id, recursively: true)
-                ?? cena.rootNode.childNode(withName: "wrist.\(sufixo)", recursively: true)
-            if let no { maos[ponto] = no }
+        // O id do no vem do proprio JSON (o osso se chama "wrist.L"/"wrist.R"
+        // la), nao se monta o id na mao.
+        for (ponto, nome) in [(Ponto.maoE, "wrist.L"), (Ponto.maoD, "wrist.R")] {
+            guard let osso = animacao.ossos.first(where: { $0.nome == nome }) else {
+                print("HumanoCena: o JSON nao tem o osso \(nome); a mao fica sem objeto preso")
+                continue
+            }
+            if let no = ossos[osso.id] { maos[ponto] = no }
         }
         for objeto in exercicio.animacao.objetos {
             let no = AvatarObjetos.criar(objeto)
