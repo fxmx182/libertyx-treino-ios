@@ -1,0 +1,81 @@
+name: iOS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  core:
+    name: Testes do Core
+    runs-on: ubuntu-latest
+    container: swift:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: swift test
+        run: cd Core && swift test
+
+  ios:
+    name: App iOS
+    runs-on: xcode-27
+    needs: core
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Selecionar Xcode
+        run: sudo xcode-select -s /Applications/Xcode_27.1.app
+
+      - name: Gerar projeto (XcodeGen)
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Carimbar o build no Info.plist
+        run: /usr/libexec/PlistBuddy -c "Set :LibertyXTreinoBuild ${GITHUB_SHA:0:7}" App/Info.plist
+
+      - name: Compilar
+        run: |
+          set -o pipefail
+          xcodebuild -project LibertyXTreino.xcodeproj -scheme LibertyXTreino \
+            -configuration Release -sdk iphoneos -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
+            build 2>&1 | tee build.log
+
+      - name: Assinar ad-hoc
+        run: codesign --force --sign - --timestamp=none build/Release-iphoneos/LibertyXTreino.app
+
+      - name: Anotar erros de compilacao
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import sys
+          try:
+              with open("build.log", encoding="utf-8", errors="replace") as arq:
+                  texto = arq.read()
+          except OSError:
+              texto = ""
+          linhas = [l.strip() for l in texto.splitlines() if "error:" in l]
+          if not linhas:
+              print("::warning title=Sem erros no log::build.log nao tinha linhas com error:")
+              sys.exit(0)
+          print("::error title=Erros de compilacao (%d)::%s" % (len(linhas), "%0A".join(linhas)))
+          PY
+
+      - name: Empacotar o IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Release-iphoneos/LibertyXTreino.app Payload/LibertyXTreino.app
+          zip -qry LibertyXTreino.ipa Payload
+
+      - name: Publicar no release latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --cleanup-tag --yes || true
+          gh release create latest LibertyXTreino.ipa \
+            --target "${{ github.sha }}" \
+            --title "LibertyX Treino - build ${GITHUB_SHA:0:7}" \
+            --notes "Build automatico do commit ${GITHUB_SHA} (sem assinatura de desenvolvedor; assine ad-hoc ao instalar)."

@@ -1,0 +1,36 @@
+# Projeto Xcode gerado pelo XcodeGen (o CI roda `xcodegen generate`).
+name: LibertyXTreino
+
+options:
+  bundleIdPrefix: com.mauricio
+  deploymentTarget:
+    iOS: "17.0"
+  swiftVersion: "5.9"
+  createIntermediateGroups: true
+
+packages:
+  TreinoCore:
+    path: Core
+
+targets:
+  LibertyXTreino:
+    type: application
+    platform: iOS
+    sources:
+      - App/Sources
+    resources:
+      - App/Resources
+      # Pasta de referência: chega ao app como `exercicios/` no bundle.
+      - path: Dados/exercicios
+        type: folder
+    dependencies:
+      - package: TreinoCore
+        product: TreinoCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mauricio.libertyx.treino
+        PRODUCT_NAME: LibertyXTreino
+        INFOPLIST_FILE: App/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1,2"
+        IPHONEOS_DEPLOYMENT_TARGET: "17.0"
