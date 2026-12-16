@@ -62,7 +62,7 @@
       }
     ],
     "objetos": [
-      { "tipo": "banco", "posicao": [0, 0.45, -0.10] },
+      { "tipo": "banco", "posicao": [0, 0.39, -0.10] },
       { "tipo": "barra", "presoEm": ["maoE", "maoD"] }
     ]
   }

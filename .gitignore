@@ -8,3 +8,4 @@ build/
 previas/
 externos/
 .cache-avatar/
+App/Resources/Avatar.scnassets/anim-*.dae
