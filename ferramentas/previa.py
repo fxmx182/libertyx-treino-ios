@@ -18,6 +18,7 @@ LARGURA, MARGEM = 3, 0.15          # espessura das linhas (px) e margem da caixa
 BARRA_MEIO, ANILHA_RAIO = 1.8, 0.22
 HALTER_MEIO, HALTER_RAIO = 0.40, 0.13
 BANCO_MEIO, BANCO_ESPESSURA = 1.2, 0.08
+BARRA_FIXA_MEIO, BARRA_FIXA_RAIO = 1.2, 0.03
 TRAÇO_CABECA = 0.20
 
 
@@ -54,6 +55,8 @@ def alcance(obj, indice):
     tipo, alvos = obj["tipo"], obj["pontos"]
     if tipo == "banco" and alvos:
         return [(alvos[0], BANCO_MEIO / 2 if indice == 2 else 0.20, BANCO_ESPESSURA)]
+    if tipo == "barraFixa" and alvos:
+        return [(alvos[0], BARRA_FIXA_MEIO / 2 if indice == 0 else BARRA_FIXA_RAIO, BARRA_FIXA_RAIO)]
     if len(alvos) >= 2 and tipo != "halter":
         meio = [(alvos[0][k] + alvos[1][k]) / 2 for k in range(3)]
         return [(meio, BARRA_MEIO / 2 if indice == 0 else ANILHA_RAIO, ANILHA_RAIO)]
@@ -112,6 +115,12 @@ def desenha_objeto(obj, ax_lado, ax_frente):
             for ponta in (-1, 1):
                 ax.plot([p[h] + ponta * comprimento / 3] * 2, [0, p[1] - BANCO_ESPESSURA / 2],
                         color=PRETO, lw=LARGURA)
+    elif tipo == "barraFixa" and alvos:
+        p = alvos[0]
+        ax_frente.plot([p[0] - BARRA_FIXA_MEIO / 2, p[0] + BARRA_FIXA_MEIO / 2], [p[1], p[1]],
+                       color=PRETO, lw=LARGURA + 2)
+        ax_lado.add_patch(plt.Circle((p[2], p[1]), BARRA_FIXA_RAIO, fill=False,
+                                     color=PRETO, lw=LARGURA))
     elif tipo == "halter" and alvos:
         for p in alvos:
             ax_frente.plot([p[0] - HALTER_MEIO / 2, p[0] + HALTER_MEIO / 2], [p[1], p[1]],

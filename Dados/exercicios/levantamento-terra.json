@@ -36,7 +36,7 @@
           "coxaE": [55], "joelhoE": [55], "tornozeloE": [0],
           "coluna": [0], "peito": [0]
         },
-        "dobradica": 77,
+        "dobradica": 76,
         "alvos": { "maoE": { "posicao": [0.23, 0.22, 0.06] } }
       },
       {
@@ -54,7 +54,7 @@
           "coxaE": [55], "joelhoE": [55], "tornozeloE": [0],
           "coluna": [0], "peito": [0]
         },
-        "dobradica": 77,
+        "dobradica": 76,
         "alvos": { "maoE": { "posicao": [0.23, 0.22, 0.06] } }
       }
     ],

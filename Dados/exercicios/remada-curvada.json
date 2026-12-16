@@ -37,7 +37,7 @@
           "coluna": [3], "peito": [3]
         },
         "dobradica": 50,
-        "alvos": { "maoE": { "posicao": [0.30, 0.60, 0.32] } }
+        "alvos": { "maoE": { "posicao": [0.19, 0.52, 0.355] } }
       },
       {
         "t": 0.45,
@@ -55,7 +55,7 @@
           "coluna": [3], "peito": [3]
         },
         "dobradica": 50,
-        "alvos": { "maoE": { "posicao": [0.30, 0.60, 0.32] } }
+        "alvos": { "maoE": { "posicao": [0.19, 0.52, 0.355] } }
       }
     ],
     "objetos": [

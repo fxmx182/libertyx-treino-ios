@@ -36,7 +36,7 @@
         "articulacoes": {
           "coxaE": [3, 3, 5], "joelhoE": [6], "tornozeloE": [3],
           "coluna": [3], "peito": [0],
-          "ombroE": [175, 12, 0], "cotoveloE": [8]
+          "ombroE": [175, 20, 0], "cotoveloE": [8]
         }
       },
       {
@@ -45,7 +45,7 @@
         "articulacoes": {
           "coxaE": [3, 3, 5], "joelhoE": [6], "tornozeloE": [3],
           "coluna": [5], "peito": [0],
-          "ombroE": [172, 12, 0], "cotoveloE": [158]
+          "ombroE": [45, 50, 0], "cotoveloE": [140]
         }
       },
       {
@@ -53,7 +53,7 @@
         "articulacoes": {
           "coxaE": [3, 3, 5], "joelhoE": [6], "tornozeloE": [3],
           "coluna": [3], "peito": [0],
-          "ombroE": [175, 12, 0], "cotoveloE": [8]
+          "ombroE": [175, 20, 0], "cotoveloE": [8]
         }
       }
     ],

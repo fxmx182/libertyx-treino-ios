@@ -29,3 +29,19 @@ Prévia de cada um, OLHE, descreva o que mostra. `ferramentas/testar.sh` passa.
 
 ## Entrega
 `tarefas/004d-relatorio.md`.
+
+## Acréscimo da auditoria (barra-fixa e prévia)
+
+- **barra-fixa** (estava aprovada nos números, mas a imagem mostrou erro):
+  no alto, os COTOVELOS sobem acima da barra e o punho fica acima da mão
+  (braço levantado a 180° e cotovelo dobrado para baixo, pose impossível
+  pendurado). Certo: as mãos seguram a barra por cima e o corpo sobe ATÉ
+  ela; os cotovelos ficam sempre abaixo da barra, apontando para baixo e
+  para fora; o punho fica sempre abaixo da mão. Embaixo, ombro com flexão
+  ~170–180 e abdução ~15–25 (braços quase retos); no alto, ombro com
+  flexão bem menor (~30–60) e abdução ~40–60, cotovelo ~130–150, tronco
+  levemente para trás. Confira na prévia de FRENTE: os braços formam um "W"
+  no alto, com os cotovelos abaixo das mãos.
+- **prévia** (`ferramentas/previa.py`): a `barraFixa` é horizontal no eixo X
+  (de um lado ao outro do corpo), 1,2 m. Na vista de LADO ela aparece como um
+  círculo pequeno (ponto); na de FRENTE, como uma linha. Hoje está invertido.
