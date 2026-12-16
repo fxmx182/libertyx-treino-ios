@@ -9,16 +9,24 @@ public struct QuadroAnimacao: Codable, Equatable {
     public var raizPosicao: Vetor3?          // só usada com âncora .livre
     public var raizRotacao: Angulos?
     public var articulacoes: [Ponto: Angulos]
+    /// Dobradica de quadril (graus): soma na flexao da raiz e das coxas. Ausente = 0.
+    public var dobradica: Double?
+    /// Alvos para as maos (cinematica inversa). So maoE e maoD; ausente = sem alvos.
+    public var alvos: [Ponto: AlvoMao]?
 
-    public init(t: Double, raizPosicao: Vetor3? = nil, raizRotacao: Angulos? = nil, articulacoes: [Ponto: Angulos] = [:]) {
+    public init(t: Double, raizPosicao: Vetor3? = nil, raizRotacao: Angulos? = nil,
+                articulacoes: [Ponto: Angulos] = [:], dobradica: Double? = nil,
+                alvos: [Ponto: AlvoMao]? = nil) {
         self.t = t
         self.raizPosicao = raizPosicao
         self.raizRotacao = raizRotacao
         self.articulacoes = articulacoes
+        self.dobradica = dobradica
+        self.alvos = alvos
     }
 
     private enum Chaves: String, CodingKey {
-        case t, raizPosicao, raizRotacao, articulacoes
+        case t, raizPosicao, raizRotacao, articulacoes, dobradica, alvos
     }
 
     /// Chave desconhecida em articulacoes (ex. "joelhE") falha ao decodificar.
@@ -29,6 +37,9 @@ public struct QuadroAnimacao: Codable, Equatable {
         raizRotacao = try container.decodeIfPresent(Angulos.self, forKey: .raizRotacao)
         let brutas = try container.decodeIfPresent([String: Angulos].self, forKey: .articulacoes) ?? [:]
         articulacoes = try QuadroAnimacao.converter(brutas, no: decoder.codingPath)
+        dobradica = try container.decodeIfPresent(Double.self, forKey: .dobradica)
+        let alvosBrutos = try container.decodeIfPresent([String: AlvoMao].self, forKey: .alvos)
+        alvos = try alvosBrutos.flatMap { try QuadroAnimacao.converterAlvos($0, no: decoder.codingPath) }
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -37,6 +48,10 @@ public struct QuadroAnimacao: Codable, Equatable {
         try container.encodeIfPresent(raizPosicao, forKey: .raizPosicao)
         try container.encodeIfPresent(raizRotacao, forKey: .raizRotacao)
         try container.encode(Dictionary(uniqueKeysWithValues: articulacoes.map { ($0.key.rawValue, $0.value) }), forKey: .articulacoes)
+        try container.encodeIfPresent(dobradica, forKey: .dobradica)
+        if let alvos {
+            try container.encode(Dictionary(uniqueKeysWithValues: alvos.map { ($0.key.rawValue, $0.value) }), forKey: .alvos)
+        }
     }
 
     private static func converter(_ brutas: [String: Angulos], no caminho: [CodingKey]) throws -> [Ponto: Angulos] {
@@ -116,67 +131,26 @@ public struct Animacao: Codable, Equatable {
         try container.encode(objetos, forKey: .objetos)
     }
 
-    /// Pose interpolada no tempo (em segundos, com loop, também negativo).
-    public func pose(em tempo: Double) -> Pose {
-        guard !quadros.isEmpty, duracao > 0 else { return .repouso }
+    /// Trecho da repetição que contém o tempo: quadros a/b e fração u.
+    /// O último quadro fecha o loop voltando ao primeiro.
+    func trecho(em tempo: Double) -> (a: QuadroAnimacao, b: QuadroAnimacao, u: Double) {
         var resto = tempo.truncatingRemainder(dividingBy: duracao)
         if resto < 0 { resto += duracao }
         let f = resto / duracao
-
         var i = 0
         while i + 1 < quadros.count && quadros[i + 1].t <= f { i += 1 }
         let a = quadros[i]
-        if i + 1 < quadros.count {
-            let b = quadros[i + 1]
-            let u = b.t > a.t ? (f - a.t) / (b.t - a.t) : 0
-            return interpolar(entre: a, e: b, u: min(max(u, 0), 1))
-        }
-        // O último quadro fecha o loop voltando ao primeiro.
-        let u = a.t < 1 ? (f - a.t) / (1 - a.t) : 0
-        return interpolar(entre: a, e: quadros[0], u: min(max(u, 0), 1))
+        let b = i + 1 < quadros.count ? quadros[i + 1] : quadros[0]
+        let fim = i + 1 < quadros.count ? b.t : 1
+        let u = b.t > a.t ? (f - a.t) / (fim - a.t) : 0
+        return (a, b, min(max(u, 0), 1))
     }
 
-    /// Posições 3D de todos os pontos com a âncora aplicada.
-    public func posicoes(em tempo: Double, esqueleto: Esqueleto = .padrao) -> [Ponto: Vetor3] {
-        var posicoes = esqueleto.posicoes(pose(em: tempo))
-        switch ancora {
-        case .pes:
-            let pes: [Ponto] = [.calcanharE, .calcanharD, .pontaPeE, .pontaPeD]
-            let maisBaixo = pes.map { posicoes[$0]!.y }.min() ?? 0
-            let meio = (posicoes[.calcanharE]! + posicoes[.calcanharD]!) * 0.5
-            let deslocamento = Vetor3(-meio.x, -maisBaixo, -0.05 - meio.z)
-            return posicoes.mapValues { $0 + deslocamento }
-        case .maos:
-            guard let ancoraPonto = posicaoAncora else { return posicoes }
-            let meio = (posicoes[.maoE]! + posicoes[.maoD]!) * 0.5
-            let deslocamento = ancoraPonto - meio
-            return posicoes.mapValues { $0 + deslocamento }
-        case .livre:
-            return posicoes
-        }
-    }
-
-    /// Interpola dois quadros com suavização s = u*u*(3 - 2*u).
-    private func interpolar(entre a: QuadroAnimacao, e b: QuadroAnimacao, u: Double) -> Pose {
-        let s = u * u * (3 - 2 * u)
-        let quadroA = espelhar ? espelhado(a.articulacoes) : a.articulacoes
-        let quadroB = espelhar ? espelhado(b.articulacoes) : b.articulacoes
-        var angulos: [Ponto: Angulos] = [:]
-        for ponto in Set(quadroA.keys).union(quadroB.keys) {
-            let da = quadroA[ponto] ?? .zero
-            let db = quadroB[ponto] ?? .zero
-            angulos[ponto] = Angulos(
-                da.flexao + (db.flexao - da.flexao) * s,
-                da.abducao + (db.abducao - da.abducao) * s,
-                da.rotacao + (db.rotacao - da.rotacao) * s)
-        }
-        let raizPosicao = (a.raizPosicao ?? Vetor3(0, 0.95, 0)) +
-            (((b.raizPosicao ?? Vetor3(0, 0.95, 0)) - (a.raizPosicao ?? Vetor3(0, 0.95, 0))) * s)
-        let raizRotacao = Angulos(
-            (a.raizRotacao?.flexao ?? 0) + ((b.raizRotacao?.flexao ?? 0) - (a.raizRotacao?.flexao ?? 0)) * s,
-            (a.raizRotacao?.abducao ?? 0) + ((b.raizRotacao?.abducao ?? 0) - (a.raizRotacao?.abducao ?? 0)) * s,
-            (a.raizRotacao?.rotacao ?? 0) + ((b.raizRotacao?.rotacao ?? 0) - (a.raizRotacao?.rotacao ?? 0)) * s)
-        return Pose(raizPosicao: raizPosicao, raizRotacao: raizRotacao, angulos: angulos)
+    /// Pose interpolada no tempo (em segundos, com loop, também negativo).
+    public func pose(em tempo: Double) -> Pose {
+        guard !quadros.isEmpty, duracao > 0 else { return .repouso }
+        let t = trecho(em: tempo)
+        return interpolar(entre: t.a, e: t.b, u: t.u)
     }
 }
 

@@ -29,7 +29,7 @@
     "duracao": 3.2,
     "espelhar": true,
     "ancora": "maos",
-    "posicaoAncora": [0, 2.25, 0],
+    "posicaoAncora": [0, 2.32, 0],
     "quadros": [
       {
         "t": 0,
@@ -44,7 +44,7 @@
         "articulacoes": {
           "coxaE": [3, 3, 5], "joelhoE": [6], "tornozeloE": [3],
           "coluna": [5], "peito": [0],
-          "ombroE": [172, 12, 0], "cotoveloE": [115]
+          "ombroE": [172, 12, 0], "cotoveloE": [138]
         }
       },
       {
@@ -57,7 +57,7 @@
       }
     ],
     "objetos": [
-      { "tipo": "barraFixa", "posicao": [0, 2.25, 0] }
+      { "tipo": "barraFixa", "posicao": [0, 2.32, 0] }
     ]
   }
 }

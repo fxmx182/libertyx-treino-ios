@@ -40,14 +40,32 @@ public struct Esqueleto {
     // Uma rotacao e uma funcao Rotacao = (Vetor3) -> Vetor3.
     typealias Rotacao = (Vetor3) -> Vetor3
 
+    /// Rotacoes acumuladas da raiz ate cada ponto (inclusive), para a pose.
+    func rotacoes(_ pose: Pose) -> [Ponto: Rotacao] {
+        var acumuladas: [Ponto: Rotacao] = [:]
+        for ponto in Ponto.allCases {
+            let local = rotacaoLocal(ponto, pose: pose)
+            if let pai = ponto.pai {
+                let rotPai = acumuladas[pai]!
+                acumuladas[ponto] = ponto.giratorio ? { v in rotPai(local(v)) } : rotPai
+            } else {
+                acumuladas[ponto] = local
+            }
+        }
+        return acumuladas
+    }
+
     /// Rotacao local da articulacao: R = R_flexao · R_abducao · R_rotacao,
     // aplicada ao vetor do filho primeiro pela rotacao, depois abducao,
     // depois flexao. Eixos do referencial do pai. Sinais anatomicos por
     // articulacao; o lado D espelha abducao e rotacao.
-    private func rotacaoLocal(_ ponto: Ponto, pose: Pose) -> Rotacao {
+    func rotacaoLocal(_ ponto: Ponto, pose: Pose) -> Rotacao {
+        rotacaoLocal(ponto, pose.angulosDe(ponto))
+    }
+
+    func rotacaoLocal(_ ponto: Ponto, _ angulos: Angulos) -> Rotacao {
         if !ponto.giratorio { return { $0 } }
 
-        let angulos = pose.angulosDe(ponto)
         let flexao = angulos.flexao * sinalDeFlexao(ponto)
         let abducao = angulos.abducao * sinalDeAbducao(ponto)
         let rotacao = angulos.rotacao * sinalDeRotacao(ponto)
@@ -66,20 +84,20 @@ public struct Esqueleto {
 
     /// Abducao + = para o lado de fora nos membros (E em +X, D em -X) e
     /// para a esquerda (+X) no tronco. Espelhado entre os lados.
-    private func sinalDeAbducao(_ ponto: Ponto) -> Double {
+    func sinalDeAbducao(_ ponto: Ponto) -> Double {
         ponto.sinalDeLadoE ? -1 : 1
     }
 
     /// Rotacao + = para a esquerda no tronco; rotacao externa nos membros
     /// (E em +X, D em -X). Espelhado entre os lados.
-    private func sinalDeRotacao(_ ponto: Ponto) -> Double {
+    func sinalDeRotacao(_ ponto: Ponto) -> Double {
         ponto.sinalDeLadoD ? -1 : 1
     }
 
     /// Sinal interno de cada articulacao para a flexao (+ = para a frente
     // conforme a tarefa 002, secao 4). Os segmentos que apontam para baixo
     // (bracos, coxa, tornozelo) invertem o giro; joelho nao.
-    private func sinalDeFlexao(_ ponto: Ponto) -> Double {
+    func sinalDeFlexao(_ ponto: Ponto) -> Double {
         switch ponto {
         case .quadril, .coluna, .peito, .pescoco, .joelhoE, .joelhoD:
             return 1

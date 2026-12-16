@@ -43,7 +43,7 @@ com x trocado de sinal (posição e cotovelo).
 - `.mundo`: coordenadas do mundo DEPOIS da âncora (o chão é y=0; com âncora
   `.pes` os calcanhares ficam em x=0, z=−0.05).
 - `.tronco`: relativo ao ponto `peito`, nos eixos do peito (gira junto com o
-  tronco). Ex.: barra no trapézio = mão em `[0.30, 0.17, -0.10]` no tronco.
+  tronco). Ex.: barra no trapézio = mão em `[0.42, 0.17, -0.08]` no tronco.
 - `cotovelo`: vetor no referencial do tronco; padrão `[±1, -1, -0.3]`
   (para fora e para baixo; + no E, − no D).
 
@@ -92,7 +92,7 @@ auditoria:
   quadril).
 - **agachamento-livre**: barra 0,21 m NA FRENTE do pescoço e 0,14 m abaixo dos
   ombros; coluna curvada 26° no fundo. Certo: mãos com alvo no tronco
-  `[±0.30, 0.17, -0.10]` (barra no trapézio, atrás do pescoço), o tronco
+  `[±0.42, 0.17, -0.08]` (barra no trapézio, atrás do pescoço), o tronco
   inclina por dobradiça (~30–40 no fundo) e não por coluna, coxa pelo menos
   paralela no fundo, barra sobre o meio do pé o tempo todo, calcanhares no chão.
 - **remada-curvada**: tronco inclinado com coluna curvada 75°. Certo:
