@@ -1,27 +1,27 @@
 {
   "id": "elevacao-lateral",
-  "nome": "Elevacao lateral com halteres",
+  "nome": "Elevação lateral com halteres",
   "musculosPrimarios": ["ombros"],
   "musculosSecundarios": ["trapezio"],
   "equipamentos": ["halter"],
   "nivel": "iniciante",
   "execucao": [
-    "Fique em pe, segure um halter em cada mao ao lado do corpo.",
-    "Cotovelos com uma leve flexao, parados em todo o movimento.",
-    "Suba os pelos lados ate os bracos ficarem na horizontal.",
+    "Fique em pé, segure um halter em cada mão ao lado do corpo.",
+    "Cotovelos com uma leve flexão, parados em todo o movimento.",
+    "Suba os halteres pelos lados até os braços ficarem na horizontal.",
     "Pare na altura dos ombros, sem passar deles.",
-    "Desca os halteres devagar ate volta ao corpo."
+    "Desça os halteres devagar até voltarem ao lado do corpo."
   ],
   "dicas": [
-    "Suba so ate a linha dos ombros, nunca mais alto.",
+    "Suba só até a linha dos ombros, nunca mais alto.",
     "Cotovelos parados; quem move é o ombro.",
     "Tronco reto e parado, olhando para frente.",
-    "Desca mais devagar do que subiu."
+    "Desça mais devagar do que subiu."
   ],
   "errosComuns": [
-    "Subir os bracos acima da linha dos ombros.",
+    "Subir os braços acima da linha dos ombros.",
     "Balançar o tronco para usar impulso.",
-    "Dobrar o cotovelo e puxar com o antebraco.",
+    "Dobrar o cotovelo e puxar com o antebraço.",
     "Deixar os halteres cair na descida."
   ],
   "respiracao": "Inspire ao descer e expire ao subir.",

@@ -6,23 +6,23 @@
   "equipamentos": ["barraFixa"],
   "nivel": "avancado",
   "execucao": [
-    "Segure a barra com as maos mais abertas que os ombros, palmas para frente.",
-    "Penda-se com os bracos estendidos e os pes juntos, sem impulso.",
+    "Segure a barra com as mãos mais abertas que os ombros, palmas para frente.",
+    "Pendure-se com os braços estendidos e os pés juntos, sem impulso.",
     "Puxe o corpo com as costas, levando os cotovelos para baixo e para os lados.",
-    "Suba ate o queixo ficar acima da barra.",
-    "Desça controlado ate os bracos quase esticarem."
+    "Suba até o queixo ficar acima da barra.",
+    "Desça controlado até os braços quase esticarem."
   ],
   "dicas": [
-    "Escapulas para baixo e peito aberto em todo o movimento.",
-    "Pes juntos e parados, sem balançar as pernas.",
-    "Desca mais devagar do que subiu.",
-    "Aperte as esculas no topo, sem jogar a cabeca para frente."
+    "Escápulas para baixo e peito aberto em todo o movimento.",
+    "Pés juntos e parados, sem balançar as pernas.",
+    "Desça mais devagar do que subiu.",
+    "Aperte as escápulas no topo, sem jogar a cabeça para frente."
   ],
   "errosComuns": [
     "Balançar as pernas e o tronco para dar impulso.",
-    "Subir so com o braco, sem usar as costas.",
+    "Subir só com o braço, sem usar as costas.",
     "Cotovelos abrindo para os lados sem controle.",
-    "Descar no fim do movimento, soltando a tensao."
+    "Relaxar os ombros embaixo, soltando a tensão."
   ],
   "respiracao": "Inspire ao descer e expire ao subir.",
   "animacao": {

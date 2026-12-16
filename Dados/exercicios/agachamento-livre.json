@@ -1,8 +1,8 @@
 {
   "id": "agachamento-livre",
-  "nome": "Agachamento Livre",
+  "nome": "Agachamento livre",
   "musculosPrimarios": ["quadriceps", "gluteos"],
-  "musculosSecundarios": ["posteriores", "lombar", "abdutores"],
+  "musculosSecundarios": ["posteriores", "lombar", "adutores"],
   "equipamentos": ["barra"],
   "nivel": "intermediario",
   "execucao": [
@@ -33,28 +33,46 @@
       {
         "t": 0,
         "articulacoes": {
-          "coxaE": [5, 10, 5], "joelhoE": [6], "tornozeloE": [0],
+          "coxaE": [5, 10, 15], "joelhoE": [5], "tornozeloE": [3],
           "coluna": [0], "peito": [0]
         },
-        "dobradica": 17,
+        "dobradica": 8,
+        "alvos": { "maoE": { "posicao": [0.42, 0.17, -0.08], "referencial": "tronco" } }
+      },
+      {
+        "t": 0.25,
+        "articulacoes": {
+          "coxaE": [50, 10, 15], "joelhoE": [70], "tornozeloE": [18],
+          "coluna": [0], "peito": [0]
+        },
+        "dobradica": 25,
         "alvos": { "maoE": { "posicao": [0.42, 0.17, -0.08], "referencial": "tronco" } }
       },
       {
         "t": 0.5,
         "articulacoes": {
-          "coxaE": [90, 8, 5], "joelhoE": [95], "tornozeloE": [12],
-          "coluna": [3], "peito": [3]
+          "coxaE": [90, 10, 15], "joelhoE": [120], "tornozeloE": [30],
+          "coluna": [0], "peito": [0]
         },
-        "dobradica": 47,
+        "dobradica": 40,
+        "alvos": { "maoE": { "posicao": [0.42, 0.17, -0.08], "referencial": "tronco" } }
+      },
+      {
+        "t": 0.8,
+        "articulacoes": {
+          "coxaE": [50, 10, 15], "joelhoE": [70], "tornozeloE": [18],
+          "coluna": [0], "peito": [0]
+        },
+        "dobradica": 25,
         "alvos": { "maoE": { "posicao": [0.42, 0.17, -0.08], "referencial": "tronco" } }
       },
       {
         "t": 1,
         "articulacoes": {
-          "coxaE": [5, 10, 5], "joelhoE": [6], "tornozeloE": [0],
+          "coxaE": [5, 10, 15], "joelhoE": [5], "tornozeloE": [3],
           "coluna": [0], "peito": [0]
         },
-        "dobradica": 17,
+        "dobradica": 8,
         "alvos": { "maoE": { "posicao": [0.42, 0.17, -0.08], "referencial": "tronco" } }
       }
     ],
