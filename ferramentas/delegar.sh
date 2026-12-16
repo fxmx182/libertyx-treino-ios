@@ -16,6 +16,8 @@ PERMITIDOS=(Read Write Edit Glob Grep LS TodoWrite
   "Bash(bash ferramentas/testar.sh:*)" "Bash(bash ferramentas/previa.sh:*)"
   "Bash($RAIZ/ferramentas/testar.sh:*)" "Bash(bash $RAIZ/ferramentas/testar.sh:*)"
   "Bash($RAIZ/ferramentas/previa.sh:*)" "Bash(bash $RAIZ/ferramentas/previa.sh:*)"
+  "Bash(ferramentas/blender.sh:*)" "Bash(./ferramentas/blender.sh:*)" "Bash($RAIZ/ferramentas/blender.sh:*)"
+  "Bash(ferramentas/quadros.sh:*)" "Bash(./ferramentas/quadros.sh:*)" "Bash($RAIZ/ferramentas/quadros.sh:*)"
   "Bash(ls:*)" "Bash(cat:*)" "Bash(head:*)" "Bash(tail:*)" "Bash(wc:*)"
   "Bash(grep:*)" "Bash(find:*)" "Bash(mkdir:*)")
 echo "log: $LOG"

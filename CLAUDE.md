@@ -40,3 +40,7 @@ código). Para listar arquivos: `find Core App Dados ferramentas tarefas -type f
   Chame EXATAMENTE assim, da raiz do projeto: sem `bash` na frente, sem `cd`,
   sem `| tail` ou outros pipes. Não chame `docker` direto: é bloqueado.
 - `ferramentas/testar.sh --filter NomeDoTeste` — roda só alguns testes.
+- `ferramentas/blender.sh script.py args` — Blender 4.2 sem janela (avatar humano).
+- `ferramentas/quadros.sh Dados/exercicios/x.json 48` — posições das juntas por
+  quadro em `.cache-avatar/quadros/<id>.json`.
+- `externos/` é só leitura (Blender e recursos baixados); não liste a pasta toda.

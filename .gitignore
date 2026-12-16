@@ -6,3 +6,5 @@ logs/
 build/
 *.xcodeproj/
 previas/
+externos/
+.cache-avatar/
