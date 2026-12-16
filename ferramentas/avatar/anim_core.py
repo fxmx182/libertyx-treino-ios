@@ -1,4 +1,4 @@
-# Conversao dos pontos do Core para o Blender e cinematica de dois ossos.
+# Conversao dos pontos do Core para o Blender (e leitura dos JSON de exercicio).
 # So roda dentro do Blender (ferramentas/blender.sh): usa mathutils.
 import json
 import os
@@ -19,9 +19,14 @@ def exercicio(identidade):
         return json.load(arquivo)
 
 
-def quadros(identidade):
-    """[{"t", "pontos": {nome: Vector}, "objetos": [...]}], sem o t=1."""
-    caminho = os.path.join(CACHE, "quadros", f"{identidade}.json")
+def quadros(identidade, sexo=None):
+    """[{"t", "pontos": {nome: Vector}, "objetos": [...]}], sem o t=1.
+
+    Com `sexo` le os quadros DO CORPO (`<id>-<sexo>.json`, tarefa 007f); sem ele,
+    os quadros genericos do avatar do Core (`<id>.json`).
+    """
+    nome = identidade if not sexo else f"{identidade}-{sexo}"
+    caminho = os.path.join(CACHE, "quadros", f"{nome}.json")
     with open(caminho) as arquivo:
         dados = json.load(arquivo)
     return [{"t": q["t"],
@@ -52,23 +57,3 @@ def perpendicular(a):
     referencia = Vector((1.0, 0.0, 0.0)) if abs(a.x) < 0.9 else Vector((0.0, 1.0, 0.0))
     resto = referencia.cross(a)
     return resto.normalized() if resto.length > 1e-6 else Vector((0.0, 0.0, 1.0))
-
-
-def ik_dois(cabeca, alvo, l1, l2, polo):
-    """Ik analitica de dois elcos (mesma ideia do `BracoIK` do Core).
-
-    Devolve (junta, ponta): a junta fica no triangulo com os elcos l1 e l2 e o
-    `polo` diz para que lado ela dobra; a ponta e o alvo encurtado quando o
-    alvo esta fora do alcance.
-    """
-    braco = alvo - cabeca
-    distancia_alvo = braco.length
-    maximo = l1 + l2 - 1e-4
-    minimo = abs(l1 - l2) + 1e-4
-    distancia = min(max(distancia_alvo, minimo), maximo)
-    unidade = braco.normalized() if distancia_alvo > 1e-9 else polo.normalized()
-    ao_longo = (l1 * l1 - l2 * l2 + distancia * distancia) / (2.0 * distancia)
-    altura = max(0.0, l1 * l1 - ao_longo * ao_longo) ** 0.5
-    lado = polo - unidade * polo.dot(unidade)
-    lado = lado.normalized() if lado.length > 1e-9 else perpendicular(unidade)
-    return cabeca + unidade * ao_longo + lado * altura, cabeca + unidade * distancia

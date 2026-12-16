@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Previa da animacao: 6 quadros (t = 0, 1/6, ...) em 2 linhas, lado e frente.
+"""Previa da animacao (007f): grade de 6 quadros, lado e frente.
 
 Abre .cache-avatar/anim-<id>-<sexo>.blend, poe os objetos do exercicio (barra e
-halter no meio das maos do humano; banco e barra fixa parados) e grava
-previas/avatar/<id>-<sexo>.png. Workbench com textura, 300x400 por quadro.
+halter nas maos do humano; banco e barra fixa parados) e grava
+previas/avatar/<id>-<sexo>.png. A camera ortografica e FIXA e enquadra o corpo
+e os objetos em TODOS os quadros (10% de margem) — nada cortado; na vista de
+lado as anilhas e os halteres vao em arame para nao tapar o corpo.
 
 Uso: ferramentas/blender.sh ferramentas/avatar/renderizar_animacao.py <id> <sexo>
 """
@@ -17,23 +19,22 @@ if AQUI not in sys.path:
 
 import bpy
 import numpy
-from mathutils import Matrix, Vector
+from mathutils import Vector
 
 from anim_core import exercicio, quadros
+from objetos_previa import cria_objetos, posicionar
 from util_humanos import CACHE, PREVIAS
 
 LARGURA, ALTURA = 300, 400  # cada quadro da grade (6 colunas x 2 linhas)
-CAIXA_ALTA = 2.6            # quadro em metros quando tem barra fixa (2,25 m)
-CAIXA_COMUM = 2.0
+PROP = LARGURA / ALTURA
+MARGEM = 0.10  # folga em volta do recorte (pedido da 007f)
+GUARDAR_QUADROS = False  # guarda os PNG de cada quadro (debug)
 CINZA = (0.85, 0.85, 0.85)
-FERRO = (0.30, 0.30, 0.33, 1.0)
-COR_BANCO = (0.22, 0.30, 0.48, 1.0)
-MAO = 0.05  # a mao humana e a cabeca do `wrist` mais 5 cm na direcao do osso
-VISTAS = [("lado", (4.0, 0.0), (math.pi / 2, 0.0, math.pi / 2)),
-          ("frente", (0.0, -4.0), (math.pi / 2, 0.0, 0.0))]
+# (vista, deslocamento da camera, eixo horizontal no mundo, eixo vertical)
+VISTAS = [("lado", Vector((4.0, 0.0)), 1, 2), ("frente", Vector((0.0, -4.0)), 0, 2)]
 
 
-def prepara_cena(caixa, altura_camera):
+def prepara_cena():
     """Workbench rapido, texturas nas cores e fundo transparente."""
     cena = bpy.context.scene
     cena.render.engine = "BLENDER_WORKBENCH"
@@ -46,111 +47,86 @@ def prepara_cena(caixa, altura_camera):
     return cena
 
 
-def camera_de(nome, x, y, caixa, altura):
-    dados = bpy.data.cameras.new(nome)
+def limites_do_objeto(obj):
+    """(minimo, maximo) da caixa do objeto e dos filhos no mundo.
+
+    Cada filho ja tem o `matrix_world` com o pai dentro, entao nao se multiplica
+    a matriz do pai duas vezes (o erro dava uma caixa duas vezes maior).
+    """
+    minimo, maximo = Vector((1e9,) * 3), Vector((-1e9,) * 3)
+    for alvo in [obj] + list(obj.children):
+        matriz = numpy.array([list(linha) for linha in alvo.matrix_world])
+        for canto in alvo.bound_box:
+            ponto = matriz @ Vector((*canto, 1.0))
+            for eixo in range(3):
+                minimo[eixo] = min(minimo[eixo], ponto[eixo])
+                maximo[eixo] = max(maximo[eixo], ponto[eixo])
+    return minimo, maximo
+
+
+def limites_da_malha(obj):
+    """(minimo, maximo) dos vertices avaliados da malha, no mundo."""
+    malha = obj.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
+    quantidade = len(malha.vertices)
+    coordenadas = numpy.empty(quantidade * 3, dtype=numpy.float64)
+    malha.vertices.foreach_get("co", coordenadas)
+    matriz = numpy.array([list(linha) for linha in obj.matrix_world])
+    pontos = coordenadas.reshape(-1, 3) @ matriz[:3, :3].T + matriz[:3, 3]
+    return numpy.array(pontos.min(axis=0)), numpy.array(pontos.max(axis=0))
+
+
+def limites(dados, objetos, objetos_do_exercicio, rig, malhas):
+    """(minimo, maximo) do corpo e dos objetos em TODOS os quadros."""
+    minimo, maximo = Vector((1e9,) * 3), Vector((-1e9,) * 3)
+    for indice in range(len(dados)):
+        bpy.context.scene.frame_set(indice + 1)
+        bpy.context.view_layer.update()
+        posicionar(objetos, objetos_do_exercicio, rig)
+        amostras = [limites_da_malha(obj) for obj in malhas]
+        amostras += [limites_do_objeto(obj) for obj in objetos]
+        for baixo, alto in amostras:
+            for eixo in range(3):
+                minimo[eixo] = min(minimo[eixo], float(baixo[eixo]))
+                maximo[eixo] = max(maximo[eixo], float(alto[eixo]))
+    return minimo, maximo
+
+
+def camera_fixa(vista, offset, eixo_h, eixo_v, minimo, maximo):
+    """Camera ortografica fixa que enquadra o recorte em todos os quadros."""
+    meio_h = (minimo[eixo_h] + maximo[eixo_h]) / 2.0
+    meio_v = (minimo[eixo_v] + maximo[eixo_v]) / 2.0
+    largura = maximo[eixo_h] - minimo[eixo_h]
+    altura = maximo[eixo_v] - minimo[eixo_v]
+    # A imagem e retrato (400 > 300) e o `ortho_scale` vale para o lado maior:
+    # a altura. A largura sai por `escala * PROP` (conferido na previa: com a
+    # outra convencao a barra cortava nas duas pontas).
+    escala = max(altura, largura / PROP) * (1.0 + MARGEM)
+    dados = bpy.data.cameras.new(f"cam-{vista}")
     dados.type = "ORTHO"
-    dados.ortho_scale = caixa
-    camera = bpy.data.objects.new(nome, dados)
+    dados.ortho_scale = escala
+    camera = bpy.data.objects.new(f"cam-{vista}", dados)
     bpy.context.scene.collection.objects.link(camera)
-    camera.location = (x, y, altura / 2.0)
-    camera.rotation_euler = (math.pi / 2, 0.0, 0.0 if y < 0 else math.pi / 2)
+    camera.location = (offset.x + (meio_h if eixo_h == 0 else 0.0),
+                       offset.y + (meio_h if eixo_h == 1 else 0.0), meio_v)
+    camera.rotation_euler = (math.pi / 2, 0.0, 0.0 if eixo_h == 0 else math.pi / 2)
     bpy.context.scene.camera = camera
+    return camera
 
 
-def material(nome, cor):
-    mat = bpy.data.materials.new(nome)
-    mat.diffuse_color = cor
-    return mat
+def arame(objetos, objetos_do_exercicio, ligado):
+    """Na vista de lado, as anilhas nao tapam o corpo.
 
-
-def cilindro(nome, raio, profundidade, cor):
-    bpy.ops.mesh.primitive_cylinder_add(radius=raio, depth=profundidade, vertices=20)
-    obj = bpy.context.active_object
-    obj.name = nome
-    obj.data.materials.append(material(nome, cor))
-    return obj
-
-
-def barra(nome, comprimento, raio, anilha):
-    """Cilindro + 2 anilhas nas pontas (eixo Z local, como os cilindros do Blender)."""
-    obj = cilindro(nome, raio, comprimento, FERRO)
-    if anilha <= 0:
-        return obj
-    for sinal in (-1, 1):
-        disco = cilindro(f"{nome}-anilha{sinal}", anilha, 0.03, FERRO)
-        disco.location = (0.0, 0.0, sinal * (comprimento / 2 - 0.03))
-        disco.parent = obj
-    return obj
-
-
-def halter(nome):
-    obj = cilindro(nome, 0.018, 0.16, FERRO)
-    for sinal in (-1, 1):
-        disco = cilindro(f"{nome}-disco{sinal}", 0.055, 0.025, FERRO)
-        disco.location = (0.0, 0.0, sinal * 0.07)
-        disco.parent = obj
-    return obj
-
-
-def caixa_objeto(nome, largura, altura, comprimento, cor):
-    bpy.ops.mesh.primitive_cube_add(size=1.0)
-    obj = bpy.context.active_object
-    obj.name = nome
-    obj.scale = (largura, comprimento, altura)
-    obj.data.materials.append(material(nome, cor))
-    return obj
-
-
-def cria_objetos(objetos_do_exercicio):
-    """Um objeto por entrada do JSON do exercicio (na pose de descanso)."""
-    criados = []
-    for indice, objeto in enumerate(objetos_do_exercicio):
-        tipo = objeto.get("tipo")
-        if tipo == "barra":
-            criados.append(barra(f"objeto{indice}", 1.8, 0.014, 0.22))
-        elif tipo == "halter":
-            criados.append(halter(f"objeto{indice}"))
-        elif tipo == "banco":
-            posicao = objeto.get("posicao") or [0.0, 0.45, -0.10]
-            tamanho = objeto.get("tamanho") or [0.30, posicao[1], 1.20]
-            obj = caixa_objeto(f"objeto{indice}", tamanho[0], posicao[1], tamanho[2], COR_BANCO)
-            obj.location = (posicao[0], -posicao[2], posicao[1] / 2.0)
-            criados.append(obj)
-        elif tipo == "barraFixa":
-            posicao = objeto.get("posicao") or [0.0, 2.25, 0.0]
-            obj = barra(f"objeto{indice}", 1.2, 0.02, 0.0)
-            obj.rotation_mode = "QUATERNION"
-            obj.rotation_quaternion = Vector((1.0, 0.0, 0.0)).to_track_quat("Z", "Y")
-            obj.location = (posicao[0], -posicao[2], posicao[1])
-            criados.append(obj)
-    return criados
-
-
-def maos(rig, mundo):
-    """Posicao no mundo de cada mao humana (`wrist` + 5 cm)."""
-    saida = {}
-    for lado, sufixo in (("E", ".L"), ("D", ".R")):
-        matriz = mundo @ rig.pose.bones[f"wrist{sufixo}"].matrix
-        direcao = (matriz @ Vector((0.0, MAO, 0.0)) - matriz.translation).normalized()
-        saida[f"mao{lado}"] = matriz.translation + direcao * MAO
-    return saida
-
-
-def posicionar(objetos, objetos_do_exercicio, rig, mundo):
-    """Move barra/halter para as maos do humano; banco e barra fixa ficam parados."""
-    pontos = maos(rig, mundo)
+    O WIRE e o que a 007f pede, mas o Workbench 4.2 ignora o `display_type` na
+    renderizacao (conferido em prova_arame.py: as anilhas ficam com WIRE e ainda
+    assim saem solidas, cobrindo o tronco). O `hide_render` e o que resolve na
+    imagem; a barra fica visivel e os halteres, que sao pequenos, tambem.
+    """
     for obj, objeto in zip(objetos, objetos_do_exercicio):
-        preso = objeto.get("presoEm") or []
-        if not preso:
-            continue
-        alvos = [pontos[nome] for nome in preso if nome in pontos]
-        if not alvos:
-            continue
-        obj.location = sum(alvos, Vector()) / len(alvos)
-        if len(alvos) == 2:
-            direcao = (alvos[0] - alvos[1]).normalized()
-            obj.rotation_mode = "QUATERNION"
-            obj.rotation_quaternion = direcao.to_track_quat("Z", "Y")
+        tipo = objeto.get("tipo")
+        for alvo in [obj] + list(obj.children):
+            alvo.display_type = "WIRE" if ligado else "TEXTURED"
+            if tipo == "barra" and alvo != obj:
+                alvo.hide_render = ligado
 
 
 def junta_grade_por_vista(caminhos_por_vista, saida_png):
@@ -181,33 +157,37 @@ def main():
     identidade, sexo = argumentos[0], argumentos[1]
     bpy.ops.wm.open_mainfile(filepath=os.path.join(CACHE, f"anim-{identidade}-{sexo}.blend"))
     rig = next(obj for obj in bpy.data.objects if obj.type == "ARMATURE")
-    mundo = rig.matrix_world
-    dados = quadros(identidade)
-    exercicio_do_json = exercicio(identidade)
-    objetos = cria_objetos(exercicio_do_json["animacao"].get("objetos", []))
-    alta = any(o.get("tipo") == "barraFixa" for o in exercicio_do_json["animacao"]["objetos"])
-    caixa = CAIXA_ALTA if alta else CAIXA_COMUM
-    cena = prepara_cena(caixa, 1.75)
-    quadros_escolhidos = [min(len(dados) - 1, round(t * len(dados))) for t in (0, 1 / 6, 2 / 6,
-                                                                               3 / 6, 4 / 6, 5 / 6)]
+    dados = quadros(identidade, sexo)
+    exercicio_do_json = exercicio(identidade)["animacao"]
+    objetos = cria_objetos(exercicio_do_json.get("objetos", []))
+    malhas = [obj for obj in bpy.data.objects if obj.type == "MESH"]
+    minimo, maximo = limites(dados, objetos, exercicio_do_json.get("objetos", []), rig, malhas)
+    cena = prepara_cena()
     os.makedirs(PREVIAS, exist_ok=True)
-    caminhos_por_vista = [[] for _ in VISTAS]
-    for indice in quadros_escolhidos:
-        bpy.context.scene.frame_set(indice + 1)
-        bpy.context.view_layer.update()
-        posicionar(objetos, exercicio_do_json["animacao"]["objetos"], rig, mundo)
-        for linha, (vista, (x, y), _) in enumerate(VISTAS):
-            camera_de(f"cam-{vista}-{indice}", x, y, caixa, 1.75)
-            caminho = os.path.join(CACHE, f"previa-{identidade}-{sexo}-{vista}-{indice}.png")
+    escolhidos = [round(t * (len(dados) - 1)) for t in (0, 1 / 6, 2 / 6, 3 / 6, 4 / 6, 5 / 6)]
+    caminhos_por_vista = []
+    for nome, offset, eixo_h, eixo_v in VISTAS:
+        camera_fixa(nome, offset, eixo_h, eixo_v, minimo, maximo)
+        arame(objetos, exercicio_do_json.get("objetos", []), nome == "lado")
+        caminhos = []
+        for indice in escolhidos:
+            bpy.context.scene.frame_set(indice + 1)
+            bpy.context.view_layer.update()
+            posicionar(objetos, exercicio_do_json.get("objetos", []), rig)
+            caminho = os.path.join(CACHE, f"previa-{identidade}-{sexo}-{nome}-{indice}.png")
             cena.render.filepath = caminho
             bpy.ops.render.render(write_still=True)
-            caminhos_por_vista[linha].append(caminho)
+            caminhos.append(caminho)
+        caminhos_por_vista.append(caminhos)
     png = os.path.join(PREVIAS, f"{identidade}-{sexo}.png")
     junta_grade_por_vista(caminhos_por_vista, png)
     for caminhos in caminhos_por_vista:
         for caminho in caminhos:
+            if GUARDAR_QUADROS:
+                continue
             os.remove(caminho)
-    print("PNG", png, "QUADROS", quadros_escolhidos)
+    print("PNG", png, "QUADROS", escolhidos)
 
 
-main()
+if __name__ == "__main__":
+    main()

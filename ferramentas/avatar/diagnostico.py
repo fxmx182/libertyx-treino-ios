@@ -2,8 +2,8 @@
 """As chaves gravadas reproduzem o que `monta` calcula?
 
 Abre .cache-avatar/anim-<id>-<sexo>.blend, poe cada quadro e compara cada osso
-mexido com o que `monta` calcula para o mesmo quadro (espaco do armature).
-Tem que dar 0: se nao der, alguma chave se perdeu na gravacao.
+mexido (os que `monta` devolve) com o que o Blender avaliou no .blend (espaco do
+armature). Tem que dar 0: se nao der, alguma chave se perdeu na gravacao.
 
 Uso: ferramentas/blender.sh ferramentas/avatar/diagnostico.py <exercicio> <sexo>
 """
@@ -17,18 +17,22 @@ if AQUI not in sys.path:
 import bpy
 
 from anim_core import exercicio, quadros
-from animar import BANCO_SUBE, monta
+from animar import monta, ponta_do_sapato, subir_do
 from util_humanos import CACHE
 
-OSSOS = ["root", "spine05", "spine03", "spine01", "neck01", "head"]
-for lado, sufixo in (("E", ".L"), ("D", ".R")):
-    OSSOS += [f"{trecho}{sufixo}" for trecho in ("upperleg01", "lowerleg01", "foot",
-                                                "upperarm01", "lowerarm01", "wrist")]
+
+def gravados(rig):
+    """Posicao de todos os ossos posidos, no espaco do armature."""
+    return {pb.name: pb.matrix.translation.copy() for pb in rig.pose.bones}
 
 
-def juntas(rig):
-    """Matriz de cada osso mexido, no espaco do armature."""
-    return {nome: rig.pose.bones[nome].matrix.copy() for nome in OSSOS}
+def imprima(indice, nomes, gravado, calculado):
+    """O quadro `indice` osso a osso, para ver onde comeca a diferenca."""
+    for nome in nomes:
+        dif = (gravado[nome] - calculado[nome].translation).length
+        print(f"  {nome:16s} gravado={tuple(round(v, 4) for v in gravado[nome])} "
+              f"calculado={tuple(round(v, 4) for v in calculado[nome].translation)} "
+              f"dif={round(dif, 6)}")
 
 
 def main():  # roda quando o Blender chama o script
@@ -36,26 +40,28 @@ def main():  # roda quando o Blender chama o script
     identidade, sexo = argumentos[0], argumentos[1]
     bpy.ops.wm.open_mainfile(filepath=os.path.join(CACHE, f"anim-{identidade}-{sexo}.blend"))
     rig = next(obj for obj in bpy.data.objects if obj.type == "ARMATURE")
-    dados = quadros(identidade)
+    dados = quadros(identidade, sexo)
     animacao = exercicio(identidade)["animacao"]
+    objetos = animacao.get("objetos", [])
     tipo = animacao.get("ancora", "livre")
-    subir = BANCO_SUBE if any(o.get("tipo") == "banco" for o in animacao.get("objetos", [])) else 0.0
-    pior, pior_quadro = 0.0, 0
+    ponta = {s: ponta_do_sapato(rig, s) for s in (".L", ".R")}
+    subir = subir_do(rig, dados, ponta, objetos, tipo)
+
+    pior, pior_quadro, pior_nome = 0.0, 0, ""
     for indice, quadro in enumerate(dados):
         bpy.context.scene.frame_set(indice + 1)
         bpy.context.view_layer.update()
-        gravado = juntas(rig)
-        _, calculado = monta(rig, quadro, tipo, subir)
-        for nome in OSSOS:
-            diferenca = (gravado[nome].translation - calculado[nome].translation).length
+        antes = gravados(rig)  # o que o Blender avaliou, antes do monta mexer
+        nomes, calculado = monta(rig, quadro, ponta, objetos, subir)
+        for nome in nomes:
+            diferenca = (antes[nome] - calculado[nome].translation).length
             if diferenca > pior:
-                pior, pior_quadro = diferenca, indice
-            if indice == 0:
-                print(f"  {nome:14s} gravado={tuple(round(v, 4) for v in gravado[nome].translation)} "
-                      f"calculado={tuple(round(v, 4) for v in calculado[nome].translation)} "
-                      f"dif={round(diferenca, 6)}")
+                pior, pior_quadro, pior_nome = diferenca, indice, nome
+        if indice == 0:
+            imprima(indice, nomes, antes, calculado)
     print(f"DIAGNOSTICO {identidade}/{sexo} ANCOR={tipo} QUADROS={len(dados)} "
-          f"pior dif posicao={pior:.6f} no quadro {pior_quadro}")
+          f"OSSOS={len(nomes)} SUBE={subir:+.4f} pior dif={pior:.6f} "
+          f"em {pior_nome}/{pior_quadro}")
 
 
 main()
