@@ -72,33 +72,51 @@ def limites(obj):
     return min(z), max(z)
 
 
+def pontos_com_alvos(obj):
+    """[(indice, ponto em mundo)] da malha COM os shape keys aplicados.
+
+    Soma a mistura na mao (sem depsgraph): vale para a malha na pose de descanso.
+    """
+    malha, chave, matriz = obj.data, obj.data.shape_keys, obj.matrix_world
+    pontos = []
+    for vertice in malha.vertices:
+        base, coordenada = vertice.co, vertice.co.copy()
+        if chave is not None and chave.use_relative:
+            for bloco in chave.key_blocks:
+                if bloco.value:
+                    coordenada += bloco.value * (bloco.data[vertice.index].co - base)
+        elif chave is not None:
+            coordenada = Vector()
+            for bloco in chave.key_blocks:
+                coordenada += bloco.value * bloco.data[vertice.index].co
+        pontos.append((vertice.index, matriz @ coordenada))
+    return pontos
+
+
+def caixa(pontos):
+    """((min, min, min), (max, max, max)) dos pontos; (None, None) se vazia.
+
+    Vira lista na mao: quem chama pode mandar um gerador, e ele so vale uma vez.
+    """
+    pontos = list(pontos)
+    if not pontos:
+        return None, None
+    minimo = tuple(min(ponto[eixo] for ponto in pontos) for eixo in range(3))
+    maximo = tuple(max(ponto[eixo] for ponto in pontos) for eixo in range(3))
+    return minimo, maximo
+
+
 def limites_com_alvos(obj):
     """(z_min, z_max) da malha COM os shape keys aplicados (sem depsgraph).
 
     `limites` le os dados BASE, que ignoram os alvos de medida; aqui queremos a
     altura de verdade, para escalar e poer no chao o corpo que de fato aparece.
     """
-    malha = obj.data
-    chave = malha.shape_keys
-    if chave is None:
-        return limites(obj)
-    matriz = obj.matrix_world
-    minimo = maximo = None
-    for vertice in malha.vertices:
-        base = vertice.co.z
-        z = base
-        if chave.use_relative:
-            for bloco in chave.key_blocks:
-                if bloco.value:
-                    z += bloco.value * (bloco.data[vertice.index].co.z - base)
-        else:
-            z = sum(bloco.value * bloco.data[vertice.index].co.z for bloco in chave.key_blocks)
-        ponto = matriz @ Vector((vertice.co.x, vertice.co.y, z))
-        if minimo is None or ponto.z < minimo:
-            minimo = ponto.z
-        if maximo is None or ponto.z > maximo:
-            maximo = ponto.z
-    return minimo, maximo
+    pontos = [ponto for _, ponto in pontos_com_alvos(obj)]
+    if not pontos:
+        return None
+    z = [ponto.z for ponto in pontos]
+    return min(z), max(z)
 
 
 def limites_de_tudo():

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Exporta o humano para o app (007h): .dae + texturas em Avatar.scnassets.
 
-Abre .cache-avatar/humano-<sexo>.blend, apaga a geometria auxiliar do MPFB e
-todo modificador que nao seja Armature, copia as texturas reduzidas (<= 1024)
-para App/Resources/Avatar.scnassets/texturas/ (nomes sem espaco) com os
-materiais apontando por caminho RELATIVO, e exporta Collada (rig + malhas,
-skin preservado, sem animacao, so ossos que deformam).
+Abre .cache-avatar/humano-<sexo>.blend, grava nos vertices a mistura dos shape
+keys (007h3), apaga a geometria auxiliar do MPFB e todo modificador que nao seja
+Armature, copia as texturas reduzidas (<= 1024) para
+App/Resources/Avatar.scnassets/texturas/ (nomes sem espaco), liga a textura ao
+Base Color e ao Alpha (007h3) e exporta Collada (rig + malhas, skin preservado,
+sem animacao, so ossos que deformam).
 
 Uso: ferramentas/blender.sh ferramentas/avatar/exportar_humano.py <sexo>
 """
@@ -17,74 +18,47 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 if AQUI not in sys.path:
     sys.path.insert(0, AQUI)
 
-import bmesh
 import bpy
 
-from util_humanos import CACHE, RAIZ
+from dae_transparencia import poe_transparencia, tem_alfa
+from limpa_geometria import GRUPO_CORPO, apaga_helpers, limpa_modificadores, limpa_vertices
+from util_humanos import CACHE, RAIZ, caixa, pontos_com_alvos
 
 TEX = 1024  # limite de lado das texturas (pedido da tarefa)
 PASTA_ASSETS = os.path.join(RAIZ, "App", "Resources", "Avatar.scnassets")
 
 
-GRUPO_CORPO = "body"  # os vertices que de fato formam o corpo (o resto e auxiliar)
+def texto(ponto):
+    """(x, y, z) em 4 casas, para as linhas de conferencia."""
+    return f"({ponto[0]:.4f},{ponto[1]:.4f},{ponto[2]:.4f})"
 
 
-def limpa_vertices(corpo):
-    """Apaga do `Human` os vertices de fora do `body` e os dos grupos `Delete.*`.
+def pura_formas(objetos):
+    """Grava nos vertices a mistura dos shape keys (007h3).
 
-    A geometria auxiliar do MPFB (HelperGeometry, JointCubes, helper-skirt,
-    helper-tights, helper-hair e os joint-*) mora na MESMA malha do corpo,
-    escondida no Blender pelos modificadores MASK com `invert`; sem eles o .dae
-    leva tudo (a "saia" marrom, a "peruca" e os cubos). Os vertices dos grupos
-    `Delete.<roupa>` sao a pele que fica embaixo da roupa e do sapato. Roda em
-    memoria: o .blend de origem nao e salvo.
+    O Collada nao exporta shape key: sem isso sai a malha BASE, enquanto o rig
+    e as roupas foram ajustados ao corpo modificado (rosto no peito, cabelo e
+    olhos flutuando). `TargetService.bake_targets` poe a mistura como base e
+    apaga as keys. Roda ANTES de apagar vertices.
     """
-    malha = corpo.data
-    antes = len(malha.vertices)
-    indices = {grupo.index: grupo.name for grupo in corpo.vertex_groups}
-    apaga, sem_peso, fora = set(), 0, 0
-    for vertice in malha.vertices:
-        nomes = {indices[peso.group] for peso in vertice.groups if peso.weight > 0.0}
-        if not nomes:
-            sem_peso += 1
-        elif GRUPO_CORPO not in nomes:
-            fora += 1
-        if GRUPO_CORPO not in nomes or any(n.startswith("Delete.") for n in nomes):
-            apaga.add(vertice.index)
-    bpy.context.view_layer.objects.active = corpo
-    corpo.select_set(True)
-    bpy.ops.object.mode_set(mode="EDIT")
-    malha_bmesh = bmesh.from_edit_mesh(malha)
-    malha_bmesh.verts.ensure_lookup_table()
-    bmesh.ops.delete(malha_bmesh, geom=[malha_bmesh.verts[i] for i in apaga],
-                     context="VERTS")
-    bmesh.update_edit_mesh(malha)
-    bpy.ops.object.mode_set(mode="OBJECT")
-    print(f"VERTICES {corpo.name}: {antes} -> {len(malha.vertices)} "
-          f"(fora do body={fora}, sem peso={sem_peso}, Delete.*={len(apaga) - fora - sem_peso})")
+    from bl_ext.user_default.mpfb.services.targetservice import TargetService as T
+    for obj in objetos:
+        if obj.data.shape_keys is None or not obj.data.vertices:
+            continue  # malha sem key, ou vazia (sobra da limpeza de helpers)
+        antes = caixa(ponto for _, ponto in pontos_com_alvos(obj))
+        keys = len(obj.data.shape_keys.key_blocks)
+        T.bake_targets(obj)
+        depois = caixa(ponto for _, ponto in pontos_com_alvos(obj))
+        pior = max(abs(antes[1][eixo] - depois[1][eixo]) for eixo in range(3))
+        print(f"FORMAS {obj.name}: keys={keys} antes={texto(antes[0])}..{texto(antes[1])} "
+              f"depois={texto(depois[0])}..{texto(depois[1])} pior={pior:.4f} m")
 
 
-def apaga_helpers():
-    """A geometria auxiliar do MPFB (que os MASK escondem no Blender)."""
-    try:
-        bpy.ops.mpfb.delete_helpers()
-        print("HELPERS bpy.ops.mpfb.delete_helpers executado")
-    except Exception as erro:  # noqa: BLE001 - fallback abaixo
-        print(f"HELPERS op falhou ({erro}); procurando objetos sueltos")
-    for obj in list(bpy.data.objects):
-        if obj.type != "MESH" or any(m.type == "ARMATURE" for m in obj.modifiers):
-            continue
-        if not obj.parent or obj.parent.type != "ARMATURE":
-            bpy.data.objects.remove(obj)
-            print(f"HELPERS apagado {obj.name}")
-
-
-def limpa_modificadores():
-    """Só o Armature fica: MASK e SUBSURF vao fora (o dae nao leva modifier)."""
-    for obj in bpy.data.objects:
-        for modificador in list(obj.modifiers):
-            if modificador.type != "ARMATURE":
-                obj.modifiers.remove(modificador)
+def imprime_forma(corpo):
+    """Referencia para a verificacao: vertices e caixa do corpo que vai ao .dae."""
+    minimo, maximo = caixa(ponto for _, ponto in pontos_com_alvos(corpo))
+    print(f"FORMA-CORPO {corpo.name}: vertices={len(corpo.data.vertices)} "
+          f"caixa={texto(minimo)}..{texto(maximo)}")
 
 
 def imagens_usadas(objetos):
@@ -127,11 +101,17 @@ def exporta_texturas(pares):
     return len(copiadas)
 
 
-def liga_diffuse(objetos):
-    """Cada material leva a 1a imagem ao Base Color do BSDF.
+def caminho_da_imagem(imagem):
+    """O PNG ja gravado em texturas/ (o que vai para o .dae)."""
+    return getattr(imagem, "filepath_raw", "") or bpy.path.abspath(imagem.filepath)
+
+
+def liga_textura(objetos):
+    """A 1a imagem vai ao Base Color e, se tem alfa, tambem ao Alpha.
 
     O exporter Collada novo do Blender 4.2 (C++) so grava no .dae a imagem
-    ligada ao Base Color (medido em prova_dae.py: 1 sem ligacao, 6 com).
+    ligada ao Base Color (medido em prova_dae.py: 1 sem ligacao, 6 com); o
+    <transparent> do .dae sai do Alpha com o material em blend.
     """
     for obj in objetos:
         for material in obj.data.materials:
@@ -139,10 +119,22 @@ def liga_diffuse(objetos):
             if arvore is None:
                 continue
             bsdf = next((no for no in arvore.nodes if no.type == "BSDF_PRINCIPLED"), None)
-            diffuse = next((no for no in arvore.nodes
+            difusa = next((no for no in arvore.nodes
                             if no.type == "TEX_IMAGE" and no.image), None)
-            if bsdf and diffuse:
-                arvore.links.new(diffuse.outputs["Color"], bsdf.inputs["Base Color"])
+            if bsdf is None or difusa is None:
+                continue
+            arvore.links.new(difusa.outputs["Color"], bsdf.inputs["Base Color"])
+            if tem_alfa(caminho_da_imagem(difusa.image)):
+                arvore.links.new(difusa.outputs["Alpha"], bsdf.inputs["Alpha"])
+                for nome, valor in (("surface_render_method", "BLENDED"),
+                                    ("blend_method", "BLEND")):
+                    try:
+                        setattr(material, nome, valor)
+                    except (AttributeError, TypeError) as erro:
+                        print(f"  {nome} nao aceitou {valor} ({erro})")
+                print(f"ALFA {material.name} ({difusa.image.name}) "
+                      f"render={getattr(material, 'surface_render_method', '-')} "
+                      f"blend={getattr(material, 'blend_method', '-')}")
 
 
 def exporta_dae(rig, objetos):
@@ -155,7 +147,8 @@ def exporta_dae(rig, objetos):
     bpy.ops.wm.collada_export(filepath=caminho, selected=True,
                               include_animations=False, deform_bones_only=True,
                               use_texture_copies=False)
-    print(f"DAE {caminho} OSSOS={len(rig.data.bones)}")
+    print(f"DAE {caminho} OSSOS={len(rig.data.bones)} "
+          f"TRANSPARENCIA={poe_transparencia(caminho)} effect(s)")
 
 
 def corpo_de(objetos):
@@ -173,13 +166,15 @@ def main():
     bpy.ops.wm.open_mainfile(filepath=os.path.join(CACHE, f"humano-{sexo}.blend"))
     apaga_helpers()
     objetos = [obj for obj in bpy.data.objects if obj.type == "MESH"]
+    pura_formas(objetos)
     limpa_vertices(corpo_de(objetos))
     limpa_modificadores()
     objetos = [obj for obj in bpy.data.objects if obj.type == "MESH"]
     rig = next(obj for obj in bpy.data.objects if obj.type == "ARMATURE")
     rig["sexo"] = sexo
     exporta_texturas(imagens_usadas(objetos))
-    liga_diffuse(objetos)
+    liga_textura(objetos)
+    imprime_forma(corpo_de(objetos))
     exporta_dae(rig, objetos)
 
 
