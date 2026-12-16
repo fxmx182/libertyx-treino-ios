@@ -29,7 +29,7 @@ enum AvatarObjetos {
         if anilha > 0 {
             for sinal in [CGFloat(-1), CGFloat(1)] {
                 let disco = cilindro(radius: anilha, height: 0.03, cor: AvatarCena.corFerro)
-                disco.position = SCNVector3(0, sinal * (comprimento / 2 - 0.03), 0)
+                disco.position = SCNVector3(0, Float(sinal * (comprimento / 2 - 0.03)), 0)
                 no.addChildNode(disco)
             }
         }
@@ -41,7 +41,7 @@ enum AvatarObjetos {
         no.addChildNode(cilindro(radius: 0.018, height: 0.16, cor: AvatarCena.corFerro))
         for sinal in [CGFloat(-1), CGFloat(1)] {
             let disco = cilindro(radius: 0.055, height: 0.025, cor: AvatarCena.corFerro)
-            disco.position = SCNVector3(0, sinal * 0.07, 0)
+            disco.position = SCNVector3(0, Float(sinal * 0.07), 0)
             no.addChildNode(disco)
         }
         return no
@@ -57,7 +57,9 @@ enum AvatarObjetos {
         let no = SCNNode(geometry: SCNBox(width: largura, height: altura, length: comprimento, chamferRadius: 0.02))
         no.geometry?.firstMaterial = AvatarCena.material(cor: AvatarCena.corBanco)
         if let posicao {
-            no.position = SCNVector3(Float(posicao.x), altura / 2, Float(posicao.z))
+            // `altura` é Double (vem do Core): tudo vira Float, pois o
+            // SCNVector3 não aceita tipos misturados.
+            no.position = SCNVector3(Float(posicao.x), Float(altura / 2), Float(posicao.z))
         }
         return no
     }

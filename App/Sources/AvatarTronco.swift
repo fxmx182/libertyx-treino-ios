@@ -32,8 +32,9 @@ enum AvatarTronco {
         }
     }
 
-    /// Ajusta o tronco ao quadro: tamanho a partir das juntas e orientação
-    /// (Y de baixo para cima, X de ombroD para ombroE).
+    /// Ajusta o tronco ao quadro: posição no meio entre as coxas e os ombros,
+    /// tamanho a partir das juntas e orientação (Y de baixo para cima, X de
+    /// ombroD para ombroE).
     static func orientar(_ no: SCNNode, posicoes: [Ponto: Vetor3]) {
         guard let coxaE = posicoes[.coxaE], let coxaD = posicoes[.coxaD],
               let ombroE = posicoes[.ombroE], let ombroD = posicoes[.ombroD] else { return }
@@ -42,6 +43,8 @@ enum AvatarTronco {
         let largura = CGFloat(ombroE.distancia(ate: ombroD) + 0.06)
         let comprimento = CGFloat(max(meioCoxas.distancia(ate: meioOmbros), 0.1))
         ajustarTamanho(no, largura: largura, comprimento: comprimento)
+        // Sem isto o tronco fica parado na origem, no chão.
+        no.position = ((meioCoxas + meioOmbros) * 0.5).scn
         AvatarGeometria.orientarTronco(no, de: meioCoxas.scn, ate: meioOmbros.scn,
                                        x: (ombroE - ombroD).scn)
     }

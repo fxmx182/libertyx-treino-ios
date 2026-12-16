@@ -162,13 +162,14 @@ enum AvatarGeometria {
     }
 
     /// Orienta o nó com o eixo local Y de `baixo` para `cima` e o eixo local X
-    /// na direção dada (usado no tronco). Os dois eixos são ortogonalizados.
+    /// na direção dada (usado no tronco: `x` é `ombroE − ombroD`, já uma
+    /// DIREÇÃO, não um ponto). Os dois eixos são ortogonalizados.
     static func orientarTronco(_ no: SCNNode, de baixo: SCNVector3, ate cima: SCNVector3, x: SCNVector3) {
         let y = SIMD3<Float>(cima.x - baixo.x, cima.y - baixo.y, cima.z - baixo.z)
         let comprimentoY = simd_length(y)
         guard comprimentoY > 1e-6 else { return }
         let eixoY = y / comprimentoY
-        var eixoX = SIMD3<Float>(x.x - baixo.x, x.y - baixo.y, x.z - baixo.z)
+        var eixoX = SIMD3<Float>(x.x, x.y, x.z)
         // Gram-Schmidt: tira a componente de eixoX sobre o eixo Y.
         eixoX -= eixoY * simd_dot(eixoY, eixoX)
         if simd_length(eixoX) < 1e-6 {
