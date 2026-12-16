@@ -36,7 +36,7 @@
           "coxaE": [5, 10, 5], "joelhoE": [6], "tornozeloE": [0],
           "coluna": [0], "peito": [0]
         },
-        "dobradica": 15,
+        "dobradica": 17,
         "alvos": { "maoE": { "posicao": [0.42, 0.17, -0.08], "referencial": "tronco" } }
       },
       {
@@ -45,7 +45,7 @@
           "coxaE": [90, 8, 5], "joelhoE": [95], "tornozeloE": [12],
           "coluna": [3], "peito": [3]
         },
-        "dobradica": 45,
+        "dobradica": 47,
         "alvos": { "maoE": { "posicao": [0.42, 0.17, -0.08], "referencial": "tronco" } }
       },
       {
@@ -54,7 +54,7 @@
           "coxaE": [5, 10, 5], "joelhoE": [6], "tornozeloE": [0],
           "coluna": [0], "peito": [0]
         },
-        "dobradica": 15,
+        "dobradica": 17,
         "alvos": { "maoE": { "posicao": [0.42, 0.17, -0.08], "referencial": "tronco" } }
       }
     ],
