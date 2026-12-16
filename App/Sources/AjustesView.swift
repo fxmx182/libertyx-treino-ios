@@ -1,8 +1,10 @@
 import SwiftUI
 
-/// Ajustes: versão, carimbo do build do CI e unidade de peso (só salva).
+/// Ajustes: versão, carimbo do build do CI, unidade de peso e corpo do avatar
+/// (só salvam).
 struct AjustesView: View {
     @AppStorage("unidadeDePeso") private var unidade = "kg"
+    @AppStorage("corpo") private var corpo = "mulher"
 
     var body: some View {
         NavigationStack {
@@ -10,6 +12,13 @@ struct AjustesView: View {
                 Section("App") {
                     LabeledContent("Versão", value: versao)
                     LabeledContent("Build", value: carimbo)
+                }
+                Section("Avatar") {
+                    Picker("Corpo", selection: $corpo) {
+                        Text("Mulher").tag("mulher")
+                        Text("Homem").tag("homem")
+                    }
+                    .pickerStyle(.segmented)
                 }
                 Section("Unidade de peso") {
                     Picker("Unidade", selection: $unidade) {

@@ -5,6 +5,7 @@ import TreinoCore
 /// seções de texto.
 struct DetalheExercicioView: View {
     let exercicio: Exercicio
+    @AppStorage("corpo") private var corpo = "mulher"
     @State private var tocando = true
     @State private var velocidade = 1.0
     @State private var lado = false
@@ -13,8 +14,11 @@ struct DetalheExercicioView: View {
         GeometryReader { geo in
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
-                    AvatarView(exercicio: exercicio, tocando: tocando,
+                    // `.id(corpo)` recria a vista SceneKit quando o corpo muda
+                    // em Ajustes (o SCNView existente não troca de modelo).
+                    HumanoView(exercicio: exercicio, corpo: corpo, tocando: tocando,
                                velocidade: velocidade, lado: lado)
+                        .id(corpo)
                         .frame(height: geo.size.height * 0.45)
                         .clipShape(RoundedRectangle(cornerRadius: 16))
                     Controles(tocando: $tocando, velocidade: $velocidade, lado: $lado)

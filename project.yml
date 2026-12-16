@@ -19,7 +19,10 @@ targets:
     sources:
       - App/Sources
     resources:
-      - App/Resources
+      - App/Resources/Avatar.scnassets
+      # Pasta dos 16 JSON de animação: chega ao app como `Animacoes/` no bundle.
+      - path: App/Resources/Animacoes
+        type: folder
       # Pasta de referência: chega ao app como `exercicios/` no bundle.
       - path: Dados/exercicios
         type: folder
