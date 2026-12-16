@@ -25,6 +25,7 @@ if AQUI not in sys.path:
 import bpy
 from mathutils import Vector
 
+from medidas_humanos import ponto_quadril
 from util_humanos import CACHE, RAIZ
 
 SAPATO = "Human.shoes02"  # nome na cena (o MHCL "shoes02" sobre o corpo)
@@ -78,16 +79,13 @@ def posicoes(rig):
         return para_core(matriz @ Vector((0.0, ossos[nome + sufixo].length if cauda else 0.0, 0.0)))
 
     def quadril():
-        """Ponto medio das cabecas de upperleg01.L/.R + 0,05 m para cima.
+        """O ponto medio das articulacoes do quadril + 0,05 m (tarefa 007e2).
 
-        A cabeca do `root` fica ATRAS das articulacoes do quadril (tarefa
-        007e2): toda dobra do quadril precisa girar em volta deste ponto.
+        Vem de `medidas_humanos.ponto_quadril`, o MESMO ponto que a busca de
+        pesos usa: a cabeca do `root` fica ATRAS das articulacoes, entao toda
+        dobra do quadril precisa girar em volta deste ponto.
         """
-        cabecas = [(mundo @ rig.pose.bones[n + sufixo].matrix).translation
-                   for n, sufixo in (("upperleg01", ".L"), ("upperleg01", ".R"))]
-        medio = sum(cabecas, Vector()) / 2
-        medio.z += 0.05
-        return para_core(medio)
+        return para_core(ponto_quadril(rig))
 
     pontos = {"quadril": quadril()}
     for nome, par in TRONCO.items():

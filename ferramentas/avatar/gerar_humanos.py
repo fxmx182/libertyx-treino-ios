@@ -19,17 +19,19 @@ from util_humanos import (CACHE, CORPOS, asset, ajustar_rig, depois_de, fica_com
                           limites_de_tudo, macro_de, separa_em_partes, z_maximo,
                           z_minimo, centro_z)
 
-# Pesos dos alvos de medida por corpo (tarefa 007d; o tronco veio na 007e),
+# Pesos dos alvos de medida por corpo (tarefa 007d; tronco novo na 007e3),
 # achados por ferramentas/avatar/buscar_pesos.py: {medida: ("incr"|"decr", peso)}.
 # Medidas: ombro->cotovelo 0,29; cotovelo->punho 0,26; coxa->joelho 0,42;
-# joelho->tornozelo 0,40; tronco (quadril -> linha dos ombros) 0,49 (+-0,015).
+# joelho->tornozelo 0,40; tronco (quadril NOVO -> linha dos ombros, na vertical)
+# 0,49 (+-0,01). Nos dois corpos o `torso-scale-vert` bate em 1 e ainda falta
+# tronco, entao o homem leva tambem o pescoco mais curto (007e3).
 PESOS = {
-    "mulher": {"coxa-joelho": ("incr", 0.276), "joelho-tornozelo": ("incr", 0.033),
-               "ombro-cotovelo": ("incr", 0.640), "cotovelo-punho": ("incr", 0.584),
-               "tronco": ("incr", 0.201)},
-    "homem": {"coxa-joelho": ("decr", 0.125), "joelho-tornozelo": ("decr", 0.779),
-              "ombro-cotovelo": ("incr", 0.438), "cotovelo-punho": ("decr", 0.300),
-              "tronco": ("incr", 0.0)},
+    "mulher": {"coxa-joelho": ("incr", 0.610), "joelho-tornozelo": ("incr", 0.447),
+               "ombro-cotovelo": ("incr", 0.989), "cotovelo-punho": ("incr", 0.923),
+               "tronco": ("incr", 1.0)},
+    "homem": {"coxa-joelho": ("incr", 0.259), "joelho-tornozelo": ("decr", 0.180),
+              "ombro-cotovelo": ("incr", 0.809), "cotovelo-punho": ("incr", 0.144),
+              "tronco": ("incr", 1.0), "pescoco": ("decr", 1.0)},
 }
 
 
@@ -53,7 +55,8 @@ def monta(sexo):
     info = CORPOS[sexo]
     corpo, _ = depois_de(H.create_human, macro_detail_dict=macro_de(info))
     # Os alvos van antes do rig: rig e roupas se ajustam a malha ja medida.
-    pares = carrega_alvos(corpo)
+    # O par do pescoco so entra quando o corpo pede (o homem, na 007e3).
+    pares = carrega_alvos(corpo, com_pescoco="pescoco" in PESOS[sexo])
     aplica(corpo, pares, PESOS[sexo])
     print("PESOS", PESOS[sexo])
     rig, _ = depois_de(H.add_builtin_rig, corpo, "default")

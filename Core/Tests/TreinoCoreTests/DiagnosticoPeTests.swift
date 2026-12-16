@@ -1,1 +1,1 @@
-// Diagnostico temporario removido.
+import XCTest

@@ -14,7 +14,7 @@ MPFB = os.path.join(RAIZ, "externos", "home", ".config", "blender", "4.2",
 ALVOS = os.path.join(MPFB, "targets")
 RIG_PADRAO = os.path.join(MPFB, "rigs", "standard", "rig.default.json")
 TOLERANCIA = 0.001  # metros: aceita so isso de erro em cada medida
-TOLERANCIA_TRONCO = 0.015  # a tarefa 007e pede so isso para o tronco
+TOLERANCIA_TRONCO = 0.01  # a tarefa 007e3 pede +-0,01 para o tronco
 
 
 def tolera(nome):
@@ -22,30 +22,71 @@ def tolera(nome):
     return TOLERANCIA_TRONCO if nome == "tronco" else TOLERANCIA
 
 
-# (medida, pasta dos alvos, nome do alvo sem o sufixo, alvo em m, ossos)
+# Ponto NOVO do quadril (007e2): meio das articulacoes + 0,05 m para cima.
+# A cabeca do `root` fica ~8 cm atras das articulacoes e nao serve de origem.
+QUADRIL = "quadril"
+QUADRIL_SUBIDA = 0.05
+
+# (medida, pasta dos alvos, nome do alvo sem o sufixo, alvo em m, ossos, forma)
 # A distancia vai da CABECA do primeiro osso ate a cabeca do ultimo (ou a
 # MEDIA das cabecas quando ha mais de um depois do primeiro, como a linha dos
-# ombros no tronco). A ordem importa: as pernas e o tronco mudam a escala.
+# ombros no tronco). `de` = QUADRIL mede do ponto novo das articulacoes.
+# `forma`: "distancia" (reta entre as cabecas) ou "altura" (so o componente z,
+# que e o que o Core ve quando o humano esta em pe).
 MEDIDAS = (
-    ("coxa-joelho", "legs", "measure-upperleg-height", 0.42, ("upperleg01.L", "lowerleg01.L")),
-    ("joelho-tornozelo", "legs", "measure-lowerleg-height", 0.40, ("lowerleg01.L", "foot.L")),
-    ("ombro-cotovelo", "arms", "measure-upperarm-length", 0.29, ("upperarm01.L", "lowerarm01.L")),
-    ("cotovelo-punho", "arms", "measure-lowerarm-length", 0.26, ("lowerarm01.L", "wrist.L")),
-    ("tronco", "torso", "torso-scale-vert", 0.49, ("root", ("upperarm01.L", "upperarm01.R"))),
+    ("coxa-joelho", "legs", "measure-upperleg-height", 0.42,
+     ("upperleg01.L", "lowerleg01.L"), "distancia"),
+    ("joelho-tornozelo", "legs", "measure-lowerleg-height", 0.40,
+     ("lowerleg01.L", "foot.L"), "distancia"),
+    ("ombro-cotovelo", "arms", "measure-upperarm-length", 0.29,
+     ("upperarm01.L", "lowerarm01.L"), "distancia"),
+    ("cotovelo-punho", "arms", "measure-lowerarm-length", 0.26,
+     ("lowerarm01.L", "wrist.L"), "distancia"),
+    ("tronco", "torso", "torso-scale-vert", 0.49,
+     (QUADRIL, ("upperarm01.L", "upperarm01.R")), "altura"),
 )
+
+
+def ponto_quadril(rig):
+    """O ponto do quadril (mundo): meio das cabecas de upperleg01.L/.R + 0,05 m.
+
+    E o MESMO ponto que `medir_proporcoes.py` grava no `quadril` do Core
+    (tarefa 007e2), para a busca de pesos medir de onde o Core de fato comecou.
+    """
+    matriz = rig.matrix_world
+    cabecas = [(matriz @ rig.pose.bones[nome + sufixo].matrix).translation
+               for nome, sufixo in (("upperleg01", ".L"), ("upperleg01", ".R"))]
+    medio = sum(cabecas, Vector()) / 2
+    medio.z += QUADRIL_SUBIDA
+    return medio
 
 
 def caminho(pasta, nome, sufixo):
     return os.path.join(ALVOS, pasta, f"{nome}-{sufixo}.target.gz")
 
 
-def carrega_alvos(corpo):
-    """Cria os shape keys (incr e decr de cada medida), todos com peso 0."""
-    pares = {}
-    for nome, pasta, alvo, _, _ in MEDIDAS:
-        pares[nome] = {s: T.load_target(corpo, caminho(pasta, alvo, s), weight=0.0)
-                       for s in ("incr", "decr")}
+def par_de(corpo, pasta, alvo):
+    """O par (incr/decr) de shape keys de um alvo de medida, com peso 0."""
+    return {s: T.load_target(corpo, caminho(pasta, alvo, s), weight=0.0)
+            for s in ("incr", "decr")}
+
+
+def carrega_alvos(corpo, com_pescoco=False):
+    """Cria os shape keys (incr e decr de cada medida), todos com peso 0.
+
+    `com_pescoco` leva tambem o par do pescoco (`neck/measure-neck-height`), a
+    rede de secours quando o `torso-scale-vert` bate em 1 e ainda falta tronco
+    (tarefa 007e3). Nao e uma medida-alvo: so um peso que encurta o pescoco.
+    """
+    pares = {nome: par_de(corpo, pasta, alvo) for nome, pasta, alvo, _, _, _ in MEDIDAS}
+    if com_pescoco:
+        pares["pescoco"] = par_de(corpo, "neck", "measure-neck-height")
     return pares
+
+
+def alvo_de(nome):
+    """O alvo (em m) de uma medida."""
+    return next(m[3] for m in MEDIDAS if m[0] == nome)
 
 
 def aplica(corpo, pares, pesos):
@@ -66,16 +107,21 @@ def escala_do_corpo(corpo):
 
 
 def mede_tudo(rig):
-    """{medida: metros} entre as cabecas dos ossos, no mundo (com a escala).
-    Com varios ossos de chegada (tronco: a linha dos ombros), usa a MEDIA."""
+    """{medida: metros} no mundo (com a escala), na forma de cada medida.
+
+    Com varios ossos de chegada (tronco: a linha dos ombros), usa a MEDIA;
+    com `de` = QUADRIL, usa o ponto novo das articulacoes; com "altura", so o
+    componente z (o que o Core ve com o humano em pe).
+    """
     matriz = rig.matrix_world
     resultado = {}
-    for nome, _, _, _, (de, para) in MEDIDAS:
-        cabeca_de = matriz @ rig.pose.bones[de].matrix
+    for nome, _, _, _, (de, para), forma in MEDIDAS:
+        origem = (ponto_quadril(rig) if de == QUADRIL
+                  else (matriz @ rig.pose.bones[de].matrix).translation)
         ossos = [para] if isinstance(para, str) else list(para)
         cabecas = [matriz @ rig.pose.bones[o].matrix for o in ossos]
         media = sum((c.translation for c in cabecas), Vector()) / len(cabecas)
-        resultado[nome] = (media - cabeca_de.translation).length
+        resultado[nome] = abs(media.z - origem.z) if forma == "altura" else (media - origem).length
     return resultado
 
 
@@ -102,7 +148,7 @@ def mede(corpo, pares, pesos):
 
 def imprime(titulo, valores, pesos=None):
     print(titulo)
-    for nome, _, _, alvo, _ in MEDIDAS:
+    for nome, _, _, alvo, _, _ in MEDIDAS:
         valor = valores[nome]
         marca = "ok" if abs(valor - alvo) <= tolera(nome) else "FORA"
         peso = "" if not pesos or nome not in pesos else f" peso={pesos[nome][1]:+.3f}{pesos[nome][0]}"

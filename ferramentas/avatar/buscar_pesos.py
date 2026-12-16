@@ -3,6 +3,10 @@
 
 Uso: ferramentas/blender.sh ferramentas/avatar/buscar_pesos.py mulher
      (imprime os pesos achados e as medidas antes/depois; so roda no Blender)
+
+Na 007e3 o tronco passou a ser medido do ponto NOVO do quadril (o mesmo de
+`medir_proporcoes.py`) e so na vertical, alvo 0,49 (+-0,01); a 1a rodada busca
+as cinco medidas de novo porque a escala para 1,75 m muda todas.
 """
 import os
 import sys
@@ -14,7 +18,7 @@ if AQUI not in sys.path:
 import bpy
 from bl_ext.user_default.mpfb.services.humanservice import HumanService as H
 
-from medidas_humanos import MEDIDAS, carrega_alvos, mede, tolera
+from medidas_humanos import (MEDIDAS, alvo_de, carrega_alvos, mede, par_de, tolera)
 from util_humanos import ALTURA_ALVO, CORPOS, depois_de, limites, limites_com_alvos, macro_de
 
 PASSOS = 12  # maximo de bissecoes por medida
@@ -53,7 +57,7 @@ def busca(corpo, pares, pesos, nome, alvo):
 
 def imprime(titulo, valores, pesos=None):
     """Como a de medidas_humanos, mas com o titulo na mesma linha."""
-    for nome, _, _, alvo, _ in MEDIDAS:
+    for nome, _, _, alvo, _, _ in MEDIDAS:
         valor = valores[nome]
         marca = "ok" if abs(valor - alvo) <= tolera(nome) else "FORA"
         peso = "" if not pesos or nome not in pesos else f" peso={pesos[nome][1]:+.3f}{pesos[nome][0]}"
@@ -61,6 +65,50 @@ def imprime(titulo, valores, pesos=None):
 
 
 RODADAS = 12  # ate isso de vezes que a busca repete as medidas que ficaram fora
+
+
+def repete(corpo, pares, pesos, todas=False):
+    """Repete a busca so com o que ainda esta fora da tolerancia.
+
+    `todas` (a 1a rodada da 007e3) busca as cinco medidas de novo: a escala
+    para 1,75 m muda todas, nao so o tronco.
+    """
+    rodada = 0
+    for _ in range(RODADAS):
+        rodada += 1
+        fora = [m for m in MEDIDAS
+                if abs(mede(corpo, pares, pesos)[m[0]] - m[3]) > tolera(m[0])]
+        if todas:
+            fora = list(MEDIDAS)
+            todas = False
+        if not fora:
+            break
+        print(f"RODADA {rodada}: {len(fora)} fora -> " + " ".join(m[0] for m in fora))
+        for nome, _, _, alvo, _, _ in fora:
+            sufixo, peso, completa, valor = busca(corpo, pares, pesos, nome, alvo)
+            marca = "ok" if completa else "NAO CHEGOU (peso 1)"
+            print(f"BUSCA {nome:16s} {sufixo} peso={peso:.4f} medida={valor:.4f} "
+                  f"alvo={alvo:.3f} {marca}")
+    return rodada
+
+
+def rescata_tronco(corpo, pares, pesos):
+    """007e3: o `torso-scale-vert` bate em 1 e ainda falta tronco.
+
+    Encurta o pescoco (`neck/measure-neck-height-decr`) e busca o tronco de
+    novo em cada peso de pescoco; o que primeiro entrar vale, senao fica o
+    ultimo (o mais curto) e a busca segue com as outras medidas.
+    """
+    pares["pescoco"] = par_de(corpo, "neck", "measure-neck-height")
+    alvo = alvo_de("tronco")
+    for peso_neck in (0.25, 0.5, 1.0):
+        pesos["pescoco"] = ("decr", peso_neck)
+        sufixo, peso, completa, valor = busca(corpo, pares, pesos, "tronco", alvo)
+        print(f"PESCOCO decr={peso_neck:.2f} -> tronco={valor:.4f} alvo={alvo:.3f} "
+              f"{'ok' if completa else 'FORA'}")
+        if completa:
+            return peso_neck
+    return 1.0
 
 
 def main():
@@ -73,22 +121,16 @@ def main():
     imprime("ANTES (peso 0)", mede(corpo, pares, pesos))
     # Arrumar uma medida mexe nas outras (o rig reposiciona as juntas), entao a
     # busca repete as rodadas so com o que ainda esta fora da tolerancia.
-    for rodada in range(1, RODADAS + 1):
-        fora = [m for m in MEDIDAS
-                if abs(mede(corpo, pares, pesos)[m[0]] - m[3]) > tolera(m[0])]
-        if not fora:
-            break
-        print(f"RODADA {rodada}: {len(fora)} fora -> " + " ".join(m[0] for m in fora))
-        for nome, _, _, alvo, _ in fora:
-            sufixo, peso, completa, valor = busca(corpo, pares, pesos, nome, alvo)
-            marca = "ok" if completa else "NAO CHEGOU (peso 1)"
-            print(f"BUSCA {nome:16s} {sufixo} peso={peso:.4f} medida={valor:.4f} "
-                  f"alvo={alvo:.3f} {marca}")
-
+    rodadas = repete(corpo, pares, pesos, todas=True)
     valores = mede(corpo, pares, pesos)
+    if abs(valores["tronco"] - alvo_de("tronco")) > tolera("tronco"):
+        print(f"TRONCO {valores['tronco']:.4f} nao chega: encurtando o pescoco")
+        pesos["pescoco"] = ("decr", rescata_tronco(corpo, pares, pesos))
+        rodadas += repete(corpo, pares, pesos)  # o pescoco mexe as outras de novo
+        valores = mede(corpo, pares, pesos)
     imprime("DEPOIS", valores, pesos)
     completa = all(abs(valores[m[0]] - m[3]) <= tolera(m[0]) for m in MEDIDAS)
-    print(f"COMPLETO={completa} rodadas={min(RODADAS, rodada)}")
+    print(f"COMPLETO={completa} rodadas={rodadas}")
     base = limites(corpo)
     forma_min, forma_max = limites_com_alvos(corpo)
     escala = ALTURA_ALVO / (forma_max - forma_min)  # a que o pipeline usa (ajustar_rig)
