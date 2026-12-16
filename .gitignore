@@ -1,0 +1,7 @@
+.cache-swift/
+Core/.build/
+logs/
+.venv/
+*.ipa
+build/
+*.xcodeproj/
