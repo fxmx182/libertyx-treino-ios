@@ -33,6 +33,9 @@ from util_humanos import CACHE
 #   "meio"  = o meio de `coxaE`/`coxaD` (as articulacoes do quadril do Core).
 # Medido nos 105 quadros (casamento.py/conferencia.py) o "meio" e melhor em
 # toda a cadeia: quadril 0,007 (contra 0,077), coluna 0,013 (contra 0,069).
+# Conferido de novo na 007f: pôr a cauda do `root` no `quadril` do Core melhora
+# so a cadeia da coluna (0,008/0,018) e piora todo o resto (21 de 22 juntas
+# fora do pedido no agachamento-livre/mulher) — o `root` aponta para tras.
 MODO_QUADRIL = "meio"
 # Osso -> (ponto A, ponto B) do Core: o humano gira para o vetor A -> B.
 TRONCO = (("spine05", "quadril", "coluna"), ("spine03", "coluna", "peito"),
@@ -49,64 +52,12 @@ PERNA = (("upperleg01", "upperleg02", "coxa", "joelho"),
 # o vetor do Core (a mesa da 007f) e o de baixo mira a junta, o que endireita o
 # trecho — o repouso do rig curva a coxa 16 graus, e herdar essa curva por
 # `upperleg02` deixa o joelho 9 cm fora da linha do Core.
-# Angulos da pegada (graus): dedo 2..5 nas tres falanges e o polegar nas duas.
-FALANGE = (55.0, 80.0, 50.0)
-DEDOS = [f"{dedo}{falange}" for dedo in ("finger2", "finger3", "finger4", "finger5")
-         for falange in ("-1", "-2", "-3")] + ["finger1-2", "finger1-3"]
-POLEGAR = 35.0
-SINAL_FLEXAO = -1  # flexao para dentro da palma (sinal confere na imagem)
-PEGADA = ("barra", "halter", "puxador", "kettlebell")
-SAPATO = "Human.shoes02"
 
 
 def pontos_do_quadro(rig, quadro):
     """Os pontos do Core no espaco do armature."""
     para_armature = rig.matrix_world.inverted()
     return {nome: para_armature @ ponto for nome, ponto in quadro["pontos"].items()}
-
-
-
-
-def ponta_do_sapato(rig, sufixo):
-    """Cabeca do `foot` -> ponta do sapato: o vertice mais afastado na direcao do pe."""
-    para_armature = rig.matrix_world.inverted()
-    osso = rig.data.bones[f"foot{sufixo}"]
-    direcao = (osso.tail_local - osso.head_local).normalized()
-    sapato = bpy.data.objects[SAPATO]
-    melhor, afastamento = osso.head_local, -1.0
-    for vertice in sapato.data.vertices:
-        mundo = sapato.matrix_world @ vertice.co
-        if (mundo.x > 0.0) != (sufixo == ".L"):
-            continue
-        local = para_armature @ mundo
-        afastado = (local - osso.head_local).dot(direcao)
-        if afastado > afastamento:
-            melhor, afastamento = local, afastado
-    return osso.head_local, melhor
-
-
-def vertices_do_sapato(rig):
-    """Vertices do sapato no espaco do armature, separados por pe."""
-    para_armature = rig.matrix_world.inverted()
-    sapato = bpy.data.objects[SAPATO]
-    por_pe = {".L": [], ".R": []}
-    for vertice in sapato.data.vertices:
-        mundo = sapato.matrix_world @ vertice.co
-        por_pe[".L" if mundo.x > 0.0 else ".R"].append(para_armature @ mundo)
-    return por_pe
-
-
-def sola_do_pe(rig, poses, vertices):
-    """z minimo (mundo) da sola: vertices do sapato rigidamente presos ao `foot`."""
-    minimo = None
-    for sufixo in (".L", ".R"):
-        nome = f"foot{sufixo}"
-        delta = herda(rig, poses, nome) @ rig.data.bones[nome].matrix_local.inverted()
-        for vertice in vertices[sufixo]:
-            z = (rig.matrix_world @ (delta @ vertice)).z
-            if minimo is None or z < minimo:
-                minimo = z
-    return minimo
 
 
 def bacia_e_tronco(rig, poses, pontos):
@@ -159,55 +110,6 @@ def braco(rig, poses, pontos, lado):
                pontos[f"{para}{lado}"] - ponto(rig, poses, f"{baixo}{sufixo}"))
     mirar_entre(rig, poses, f"wrist{sufixo}", pontos[f"punho{lado}"],
                 pontos[f"mao{lado}"])
-
-
-def dobra(rig, poses, nome, graus, sinal):
-    """Gira a falange `nome` em torno do proprio eixo X (sinal = para a palma)."""
-    eixo = herda(rig, poses, nome).to_3x3() @ Vector((1.0, 0.0, 0.0))
-    girar(rig, poses, nome, Quaternion(eixo.normalized(), sinal * math.radians(graus)))
-
-
-def ma_fechada(rig, poses, sufixo):
-    """Dedos dobrados na pegada (55/80/50 e o polegar 35)."""
-    for dedo in ("finger2", "finger3", "finger4", "finger5"):
-        for falange, graus in zip(("-1", "-2", "-3"), FALANGE):
-            dobra(rig, poses, f"{dedo}{falange}{sufixo}", graus, SINAL_FLEXAO)
-    for falange in ("-2", "-3"):
-        dobra(rig, poses, f"finger1{falange}{sufixo}", POLEGAR, SINAL_FLEXAO)
-
-
-def nos_dedos(rig, poses, sufixo):
-    """Direcao da linha dos nos dos dedos: `finger5-1` -> `finger2-1`."""
-    return (ponto(rig, poses, f"finger2-1{sufixo}")
-            - ponto(rig, poses, f"finger5-1{sufixo}")).normalized()
-
-
-def pegada(rig, poses, pontos, objetos):
-    """Fecha quem segura algo e gira o antebraco para a barra (ou o halter).
-
-    Devolve os ossos dos dedos fechados (para gravar os keyframes).
-    """
-    nomes = []
-    for lado, sufixo in LADO.items():
-        tipo = None
-        for objeto in objetos:
-            if objeto.get("tipo") == "barraFixa":
-                tipo = "barraFixa"
-            elif f"mao{lado}" in objeto.get("presoEm", []):
-                tipo = objeto.get("tipo")
-        if tipo not in PEGADA + ("barraFixa",):
-            continue
-        ma_fechada(rig, poses, sufixo)
-        nomes += [f"{nome}{sufixo}" for nome in DEDOS]
-        antebraco = (ponto(rig, poses, f"lowerarm01{sufixo}", True)
-                     - ponto(rig, poses, f"lowerarm01{sufixo}")).normalized()
-        if tipo == "halter":  # eixo do halter: X do mundo fora do antebraco
-            eixo = Vector((1.0, 0.0, 0.0))
-            eixo -= antebraco * eixo.dot(antebraco)
-        else:  # barra (e a barra fixa): paralela a maoE - maoD
-            eixo = pontos["maoE"] - pontos["maoD"]
-        girar_no_eixo(rig, poses, f"lowerarm01{sufixo}", nos_dedos(rig, poses, sufixo), eixo)
-    return nomes
 
 
 def monta(rig, quadro, ponta, objetos, subir):
