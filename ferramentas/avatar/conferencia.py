@@ -186,6 +186,10 @@ def main():
         bpy.context.view_layer.update()
         depsgraph = bpy.context.evaluated_depsgraph_get()
         posicionar(objetos, animacao.get("objetos", []), rig)
+        # A barra ganha `location` novo em `posicionar`; sem atualizar a view
+        # layer o `matrix_world` dela fica com a posicao do quadro anterior
+        # (007g: a contato saia com a barra de 35 cm do tronco, quadro errado).
+        bpy.context.view_layer.update()
         pontos = dados[indice]["pontos"]
         for nome in JUNTAS:
             distancia = (pos_junta(rig, nome, pontas, mundo) - pontos[nome]).length
@@ -219,6 +223,8 @@ def main():
         bpy.context.view_layer.update()
         depsgraph = bpy.context.evaluated_depsgraph_get()
         posicionar(objetos, animacao.get("objetos", []), rig)
+        bpy.context.view_layer.update()
+        depsgraph = bpy.context.evaluated_depsgraph_get()
         contato = mede_contato(identidade, depsgraph, corpo, rig,
                                objetos, animacao.get("objetos", []))
         if contato:

@@ -9,9 +9,10 @@ rig `default` do humano (trabalho 007a), que ja esta em pe com a curva natural
 da coluna. Tronco: vetores medidos (com z). Membros: [0, -comprimento, 0]
 (esticados para baixo). O lado D e o espelho do E (x trocado de sinal).
 
-Na tarefa 007e2 o `quadril` mudou: e o ponto medio das cabecas de
-`upperleg01.L/.R` + 0,05 m para cima (em vez da cabeca do `root`, que fica
-8 cm atras das articulacoes do quadril). A `coluna` e medida a partir dele.
+Na tarefa 007g o `quadril` mudou de novo (o Core segue o rig): e o ponto
+medio das cabecas de `upperleg01.L/.R` + h para cima, com h = altura da
+cabeca de `spine05` acima desse medio (antes eram +0,05 m fixos, 007e2). A
+`coluna` e medida a partir dele.
 """
 import json
 import math
@@ -25,7 +26,6 @@ if AQUI not in sys.path:
 import bpy
 from mathutils import Vector
 
-from medidas_humanos import ponto_quadril
 from util_humanos import CACHE, RAIZ
 
 SAPATO = "Human.shoes02"  # nome na cena (o MHCL "shoes02" sobre o corpo)
@@ -79,13 +79,19 @@ def posicoes(rig):
         return para_core(matriz @ Vector((0.0, ossos[nome + sufixo].length if cauda else 0.0, 0.0)))
 
     def quadril():
-        """O ponto medio das articulacoes do quadril + 0,05 m (tarefa 007e2).
+        """Ponto novo do quadril (tarefa 007g): o Core segue o rig.
 
-        Vem de `medidas_humanos.ponto_quadril`, o MESMO ponto que a busca de
-        pesos usa: a cabeca do `root` fica ATRAS das articulacoes, entao toda
-        dobra do quadril precisa girar em volta deste ponto.
+        E o ponto medio das cabecas de `upperleg01.L/.R` + (0, h, 0), com h =
+        altura da cabeca de `spine05` acima desse medio (z = 0, nada para a
+        frente). Antes eram +0,05 fixos (007e2) e a coluna ficava ~4 cm fora
+        do rig; agora o `quadril` bate com a base da coluna do rig.
         """
-        return para_core(ponto_quadril(rig))
+        matriz = rig.matrix_world
+        cabecas = [(matriz @ rig.pose.bones[nome + s].matrix).translation
+                   for nome, s in (("upperleg01", ".L"), ("upperleg01", ".R"))]
+        medio = sum(cabecas, Vector()) / 2.0
+        medio.z = (matriz @ rig.pose.bones["spine05"].matrix).translation.z
+        return para_core(medio)
 
     pontos = {"quadril": quadril()}
     for nome, par in TRONCO.items():

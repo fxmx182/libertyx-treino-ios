@@ -37,7 +37,7 @@
           "coluna": [3], "peito": [3]
         },
         "dobradica": 50,
-        "alvos": { "maoE": { "posicao": [0.19, 0.52, 0.355] } }
+        "alvos": { "maoE": { "posicao": [0.19, 0.52, 0.355], "cotovelo": [0.5, -0.3, -0.8] } }
       },
       {
         "t": 0.45,
@@ -46,7 +46,7 @@
           "coluna": [3], "peito": [3]
         },
         "dobradica": 50,
-        "alvos": { "maoE": { "posicao": [0.25, 0.82, 0.18] } }
+        "alvos": { "maoE": { "posicao": [0.22, 0.92, 0.10], "cotovelo": [0.5, -0.3, -0.8] } }
       },
       {
         "t": 1,
@@ -55,7 +55,7 @@
           "coluna": [3], "peito": [3]
         },
         "dobradica": 50,
-        "alvos": { "maoE": { "posicao": [0.19, 0.52, 0.355] } }
+        "alvos": { "maoE": { "posicao": [0.19, 0.52, 0.355], "cotovelo": [0.5, -0.3, -0.8] } }
       }
     ],
     "objetos": [
