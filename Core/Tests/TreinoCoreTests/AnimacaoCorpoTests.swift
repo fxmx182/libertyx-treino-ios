@@ -1,12 +1,10 @@
 import XCTest
 @testable import TreinoCore
 
-/// Tarefas 007e e 007e2: num corpo QUE NAO e o padrao,
-/// - alvo no TRONCO: o movimento aprovado e COPIADO (mesmas direcoes
-///   angulares, comprimentos do corpo);
-/// - alvo no MUNDO: o corpo faz IK para o MESMO ponto do mundo que o
-///   padrao usa (a barra no chao/peito e a posicao absoluta: 007e2).
-/// Com o padrao, nada muda (a maos ficam no alvo, como antes).
+/// Tarefas 007e e 007e4: num corpo QUE NAO e o padrao, TODOS os brazos com
+/// alvo copiam o movimento aprovado `D` (mesmas direcoes angulares,
+/// comprimentos do corpo) — vale para alvo no TRONCO e para alvo no MUNDO.
+/// Com o padrao, nada muda (as maos ficam no alvo, como antes).
 final class AnimacaoCorpoTests: XCTestCase {
     private let tol = 0.5  // graus, tolerancia da tarefa
 
@@ -20,7 +18,8 @@ final class AnimacaoCorpoTests: XCTestCase {
                                                           referencial: .tronco)]),
         ])
 
-    /// A mesma animacao, mas com alvo no MUNDO (referencial default).
+    /// A mesma animacao, mas com alvo no MUNDO (referencial default): em um
+    /// corpo em uso ele COPIA as direcoes do padrao (007e4), nao roda IK.
     private let animacaoMundo = Animacao(
         duracao: 2.0, ancora: .pes,
         quadros: [
@@ -75,18 +74,18 @@ final class AnimacaoCorpoTests: XCTestCase {
         }
     }
 
-    /// Alvo no MUNDO (007e2): o corpo faz IK no proprio corpo para o MESMO
-    /// ponto do mundo que o padrao usa (a mao fica lá, ao alcance do corpo).
-    func testAlvoNoMundoVaiAoPontoDoPadrao() throws {
-        for tempo in [0.25, 1.25] {
+    /// Alvo no MUNDO (007e4): o corpo NAO roda IK; copia as direcoes do
+    /// padrao, entao o angulo do cotovelo do corpo = o do padrao (+-0,5°).
+    func testAlvoNoMundoCopiaAsDirecoesDoPadrao() {
+        for tempo in [0.25, 0.75, 1.25, 1.75] {
+            let padrao = animacaoMundo.posicoes(em: tempo, esqueleto: .padrao)
             let corpo = animacaoMundo.posicoes(em: tempo, esqueleto: corpoCurto)
-            let t = animacaoMundo.trecho(em: tempo)
-            let s = t.u * t.u * (3 - 2 * t.u)
-            let alvoA = try XCTUnwrap(t.a.alvos?[.maoE]).posicao
-            let alvoB = try XCTUnwrap(t.b.alvos?[.maoE]).posicao
-            let alvoE = alvoA + (alvoB - alvoA) * s
-            XCTAssertEqual(corpo[.maoE]!.distancia(ate: alvoE), 0, accuracy: 1e-6,
-                           "tempo \(tempo)")
+            XCTAssertEqual(anguloDoCotovelo(corpo, ladoE: true),
+                           anguloDoCotovelo(padrao, ladoE: true),
+                           accuracy: tol, "tempo \(tempo) (lado E)")
+            XCTAssertEqual(anguloDoCotovelo(corpo, ladoE: false),
+                           anguloDoCotovelo(padrao, ladoE: false),
+                           accuracy: tol, "tempo \(tempo) (lado D)")
         }
     }
 

@@ -55,3 +55,19 @@ ossos dá posição EXATA — não precisa mais de IK nem de deslocar o `root`.
 Faça `agachamento-livre`, `supino-reto` e `barra-fixa` (mulher) primeiro e olhe;
 depois os 8 nos dois sexos. Arquivos ≤ ~200 linhas. Não mexa em `App/` nem `Core/`.
 Entrega: `tarefas/007f-relatorio.md` com as tabelas de conferência.
+
+## Adendo (auditoria, depois da 007e4)
+
+- O `root` do rig NÃO fica no ponto `quadril` (que agora é o meio das articulações
+  do quadril + 0,05). Posicione a cabeça do `root` em
+  `quadril_core + R_bacia · (cabeça_root − quadril_humano)`, medidos em repouso.
+- Os braços do Core agora copiam as direções do movimento aprovado (007e4), então
+  com mirar exato a mão fica onde o Core diz; barra e halter vão presos nas mãos.
+- Contatos medidos na MALHA (imprima na tabela):
+  - supino: no quadro mais baixo, distância da barra (eixo) até a superfície do
+    peito (vértices do corpo/camiseta) ≤ 0,04 m;
+  - remada: no quadro mais alto, distância da barra até a superfície da barriga
+    ≤ 0,08 m;
+  - terra: no quadro mais baixo, anilhas tocando o chão (z mínimo do disco
+    entre −0,01 e 0,02).
+  Se algum falhar, NÃO force; anote o valor (a auditoria ajusta o exercício).
