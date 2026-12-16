@@ -5,6 +5,7 @@ import os
 import bpy
 from bl_ext.user_default.mpfb.entities.rig import Rig
 from bl_ext.user_default.mpfb.services.targetservice import TargetService as T
+from mathutils import Vector
 
 from util_humanos import ALTURA_ALVO, RAIZ, limites_com_alvos
 
@@ -13,15 +14,24 @@ MPFB = os.path.join(RAIZ, "externos", "home", ".config", "blender", "4.2",
 ALVOS = os.path.join(MPFB, "targets")
 RIG_PADRAO = os.path.join(MPFB, "rigs", "standard", "rig.default.json")
 TOLERANCIA = 0.001  # metros: aceita so isso de erro em cada medida
+TOLERANCIA_TRONCO = 0.015  # a tarefa 007e pede so isso para o tronco
 
-# (medida, pasta dos alvos, nome do alvo sem o sufixo, alvo em m, dois ossos)
-# A distancia vai da CABECA do primeiro osso ate a cabeca do segundo, como em
-# medir_proporcoes.py. A ordem importa: as pernas mudam a escala do corpo toda.
+
+def tolera(nome):
+    """A tolerancia (m) de cada medida."""
+    return TOLERANCIA_TRONCO if nome == "tronco" else TOLERANCIA
+
+
+# (medida, pasta dos alvos, nome do alvo sem o sufixo, alvo em m, ossos)
+# A distancia vai da CABECA do primeiro osso ate a cabeca do ultimo (ou a
+# MEDIA das cabecas quando ha mais de um depois do primeiro, como a linha dos
+# ombros no tronco). A ordem importa: as pernas e o tronco mudam a escala.
 MEDIDAS = (
     ("coxa-joelho", "legs", "measure-upperleg-height", 0.42, ("upperleg01.L", "lowerleg01.L")),
     ("joelho-tornozelo", "legs", "measure-lowerleg-height", 0.40, ("lowerleg01.L", "foot.L")),
     ("ombro-cotovelo", "arms", "measure-upperarm-length", 0.29, ("upperarm01.L", "lowerarm01.L")),
     ("cotovelo-punho", "arms", "measure-lowerarm-length", 0.26, ("lowerarm01.L", "wrist.L")),
+    ("tronco", "torso", "torso-scale-vert", 0.49, ("root", ("upperarm01.L", "upperarm01.R"))),
 )
 
 
@@ -30,7 +40,7 @@ def caminho(pasta, nome, sufixo):
 
 
 def carrega_alvos(corpo):
-    """Cria os 8 shape keys (incr e decr de cada medida), todos com peso 0."""
+    """Cria os shape keys (incr e decr de cada medida), todos com peso 0."""
     pares = {}
     for nome, pasta, alvo, _, _ in MEDIDAS:
         pares[nome] = {s: T.load_target(corpo, caminho(pasta, alvo, s), weight=0.0)
@@ -56,13 +66,16 @@ def escala_do_corpo(corpo):
 
 
 def mede_tudo(rig):
-    """{medida: metros} entre as cabecas dos ossos, no mundo (com a escala)."""
+    """{medida: metros} entre as cabecas dos ossos, no mundo (com a escala).
+    Com varios ossos de chegada (tronco: a linha dos ombros), usa a MEDIA."""
     matriz = rig.matrix_world
     resultado = {}
     for nome, _, _, _, (de, para) in MEDIDAS:
         cabeca_de = matriz @ rig.pose.bones[de].matrix
-        cabeca_para = matriz @ rig.pose.bones[para].matrix
-        resultado[nome] = (cabeca_para.translation - cabeca_de.translation).length
+        ossos = [para] if isinstance(para, str) else list(para)
+        cabecas = [matriz @ rig.pose.bones[o].matrix for o in ossos]
+        media = sum((c.translation for c in cabecas), Vector()) / len(cabecas)
+        resultado[nome] = (media - cabeca_de.translation).length
     return resultado
 
 
@@ -91,6 +104,6 @@ def imprime(titulo, valores, pesos=None):
     print(titulo)
     for nome, _, _, alvo, _ in MEDIDAS:
         valor = valores[nome]
-        marca = "ok" if abs(valor - alvo) <= TOLERANCIA else "FORA"
+        marca = "ok" if abs(valor - alvo) <= tolera(nome) else "FORA"
         peso = "" if not pesos or nome not in pesos else f" peso={pesos[nome][1]:+.3f}{pesos[nome][0]}"
         print(f"  {nome:16s} alvo={alvo:.3f} medido={valor:.4f}{peso} {marca}")

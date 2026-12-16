@@ -1,7 +1,10 @@
 import Foundation
 
 extension Animacao {
-    /// Posicoes 3D de todos os pontos: FK + ancora (translacao) + alvos (IK).
+    /// Posicoes 3D de todos os pontos: FK + ancora (translacao) + alvos.
+    /// No corpo padrao os bracos com alvo saem por IK; em outro corpo o
+    /// movimento aprovado (padrao com IK) e COPIADO: os brazos tomam as
+    /// mesmas direcoes angulares, com os comprimentos do corpo (tarefa 007e).
     public func posicoes(em tempo: Double, esqueleto: Esqueleto = .padrao) -> [Ponto: Vetor3] {
         guard !quadros.isEmpty, duracao > 0 else { return esqueleto.posicoes(esqueleto.poseRepouso()) }
         let pose = pose(em: tempo, raizPadrao: esqueleto.raizPadrao)
@@ -23,22 +26,55 @@ extension Animacao {
         }
 
         // Alvos: a ancora .maos nao usa alvos (as maos ja sao a ancora).
-        if ancora != .maos, let comAlvos = resolverAlvos(pose, posicoes, em: tempo, esqueleto: esqueleto) {
-            return comAlvos
+        if ancora != .maos {
+            let alvos = alvosDoInstante(em: tempo)
+            if !alvos.isEmpty {
+                return esqueleto.proporcoes == .padrao
+                    ? resolverAlvos(pose, posicoes, alvos: alvos, esqueleto: esqueleto)
+                    : copiandoBracos(posicoes, alvos: alvos, em: tempo, esqueleto: esqueleto)
+            }
         }
         return posicoes
     }
 
-    /// Interpola os alvos do trecho e resolve cada braco por IK.
-    private func resolverAlvos(_ pose: Pose, _ posicoes: [Ponto: Vetor3],
-                               em tempo: Double, esqueleto: Esqueleto) -> [Ponto: Vetor3]? {
+    /// Interpola os alvos do trecho (suavizacao s); vazio = sem alvos.
+    private func alvosDoInstante(em tempo: Double) -> [Ponto: AlvoMao] {
         let t = trecho(em: tempo)
         let s = t.u * t.u * (3 - 2 * t.u)
-        let alvosA = t.a.alvosEspelhados(espelhar: espelhar)
-        let alvosB = t.b.alvosEspelhados(espelhar: espelhar)
-        let alvos = interpolandoAlvos(alvosA, alvosB, s: s)
-        guard !alvos.isEmpty else { return nil }
+        return interpolandoAlvos(t.a.alvosEspelhados(espelhar: espelhar),
+                                 t.b.alvosEspelhados(espelhar: espelhar), s: s)
+    }
 
+    /// Copia o movimento aprovado: em `D` (padrao, com IK) cada braco com alvo
+    /// tem tres direcoes unitarias (ombro->cotovelo, cotovelo->punho,
+    /// punho->mao). No corpo, os tres elcos tomam as MESMAS direcoes com os
+    /// comprimentos do corpo: os angulos dos brazos ficam iguais aos do
+    /// movimento aprovado (tarefa 007e).
+    private func copiandoBracos(_ base: [Ponto: Vetor3], alvos: [Ponto: AlvoMao],
+                                em tempo: Double, esqueleto: Esqueleto) -> [Ponto: Vetor3] {
+        let aprovado = posicoes(em: tempo, esqueleto: .padrao)
+        var saida = base
+        for mao in [Ponto.maoE, Ponto.maoD] where alvos[mao] != nil {
+            let ladoE = mao == .maoE
+            let ombro = ladoE ? Ponto.ombroE : Ponto.ombroD
+            let cotovelo = ladoE ? Ponto.cotoveloE : Ponto.cotoveloD
+            let punho = ladoE ? Ponto.punhoE : Ponto.punhoD
+            var ponto = base[ombro]!
+            for (filho, pai) in [(cotovelo, ombro), (punho, cotovelo), (mao, punho)] {
+                let braco = aprovado[filho]! - aprovado[pai]!
+                let c = braco.comprimento
+                // Sem direcao definida (pai == filho em D), o braco cai reto.
+                let direcao = c > 1e-9 ? braco * (1 / c) : Vetor3(0, -1, 0)
+                ponto = ponto + direcao * esqueleto.proporcoes.deslocamento(filho).comprimento
+                saida[filho] = ponto
+            }
+        }
+        return saida
+    }
+
+    /// Resolve cada braco com alvo por IK no corpo em uso.
+    private func resolverAlvos(_ pose: Pose, _ posicoes: [Ponto: Vetor3],
+                               alvos: [Ponto: AlvoMao], esqueleto: Esqueleto) -> [Ponto: Vetor3] {
         let rotacoes = esqueleto.rotacoes(pose)
         let rPeito = rotacoes[.peito]!
         var saida = posicoes

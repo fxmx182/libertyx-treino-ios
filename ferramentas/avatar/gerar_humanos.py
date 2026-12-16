@@ -19,15 +19,17 @@ from util_humanos import (CACHE, CORPOS, asset, ajustar_rig, depois_de, fica_com
                           limites_de_tudo, macro_de, separa_em_partes, z_maximo,
                           z_minimo, centro_z)
 
-# Pesos dos alvos de medida por corpo (tarefa 007d), achados por
-# ferramentas/avatar/buscar_pesos.py: {medida: ("incr"|"decr", peso)}.
+# Pesos dos alvos de medida por corpo (tarefa 007d; o tronco veio na 007e),
+# achados por ferramentas/avatar/buscar_pesos.py: {medida: ("incr"|"decr", peso)}.
 # Medidas: ombro->cotovelo 0,29; cotovelo->punho 0,26; coxa->joelho 0,42;
-# joelho->tornozelo 0,40 (metros, depois de escalar para 1,75).
+# joelho->tornozelo 0,40; tronco (quadril -> linha dos ombros) 0,49 (+-0,015).
 PESOS = {
-    "mulher": {"coxa-joelho": ("incr", 0.193), "joelho-tornozelo": ("decr", 0.082),
-               "ombro-cotovelo": ("incr", 0.562), "cotovelo-punho": ("incr", 0.508)},
+    "mulher": {"coxa-joelho": ("incr", 0.276), "joelho-tornozelo": ("incr", 0.033),
+               "ombro-cotovelo": ("incr", 0.640), "cotovelo-punho": ("incr", 0.584),
+               "tronco": ("incr", 0.201)},
     "homem": {"coxa-joelho": ("decr", 0.125), "joelho-tornozelo": ("decr", 0.779),
-              "ombro-cotovelo": ("incr", 0.438), "cotovelo-punho": ("decr", 0.300)},
+              "ombro-cotovelo": ("incr", 0.438), "cotovelo-punho": ("decr", 0.300),
+              "tronco": ("incr", 0.0)},
 }
 
 

@@ -14,7 +14,7 @@ if AQUI not in sys.path:
 import bpy
 from bl_ext.user_default.mpfb.services.humanservice import HumanService as H
 
-from medidas_humanos import MEDIDAS, TOLERANCIA, carrega_alvos, mede, aplica
+from medidas_humanos import MEDIDAS, carrega_alvos, mede, tolera
 from util_humanos import ALTURA_ALVO, CORPOS, depois_de, limites, limites_com_alvos, macro_de
 
 PASSOS = 12  # maximo de bissecoes por medida
@@ -28,7 +28,7 @@ def busca(corpo, pares, pesos, nome, alvo):
     o peso 1 chega, para nele e marca `completa = False`.
     """
     atual = mede(corpo, pares, pesos)[nome]
-    if abs(atual - alvo) <= TOLERANCIA:
+    if abs(atual - alvo) <= tolera(nome):
         return "incr", 0.0, True, atual
     sufixo = "incr" if atual < alvo else "decr"
     pesos[nome] = (sufixo, 1.0)
@@ -48,19 +48,19 @@ def busca(corpo, pares, pesos, nome, alvo):
         baixo, alto = (meio, alto) if falta else (baixo, meio)
     peso, valor = melhor
     pesos[nome] = (sufixo, peso)
-    return sufixo, peso, abs(valor - alvo) <= TOLERANCIA, valor
+    return sufixo, peso, abs(valor - alvo) <= tolera(nome), valor
 
 
 def imprime(titulo, valores, pesos=None):
     """Como a de medidas_humanos, mas com o titulo na mesma linha."""
     for nome, _, _, alvo, _ in MEDIDAS:
         valor = valores[nome]
-        marca = "ok" if abs(valor - alvo) <= TOLERANCIA else "FORA"
+        marca = "ok" if abs(valor - alvo) <= tolera(nome) else "FORA"
         peso = "" if not pesos or nome not in pesos else f" peso={pesos[nome][1]:+.3f}{pesos[nome][0]}"
         print(f"{titulo:18s} {nome:16s} alvo={alvo:.3f} medido={valor:.4f}{peso} {marca}")
 
 
-RODADAS = 5  # ate isso de vezes que a busca repete as medidas que ficaram fora
+RODADAS = 12  # ate isso de vezes que a busca repete as medidas que ficaram fora
 
 
 def main():
@@ -75,7 +75,7 @@ def main():
     # busca repete as rodadas so com o que ainda esta fora da tolerancia.
     for rodada in range(1, RODADAS + 1):
         fora = [m for m in MEDIDAS
-                if abs(mede(corpo, pares, pesos)[m[0]] - m[3]) > TOLERANCIA]
+                if abs(mede(corpo, pares, pesos)[m[0]] - m[3]) > tolera(m[0])]
         if not fora:
             break
         print(f"RODADA {rodada}: {len(fora)} fora -> " + " ".join(m[0] for m in fora))
@@ -87,7 +87,7 @@ def main():
 
     valores = mede(corpo, pares, pesos)
     imprime("DEPOIS", valores, pesos)
-    completa = all(abs(valores[m[0]] - m[3]) <= TOLERANCIA for m in MEDIDAS)
+    completa = all(abs(valores[m[0]] - m[3]) <= tolera(m[0]) for m in MEDIDAS)
     print(f"COMPLETO={completa} rodadas={min(RODADAS, rodada)}")
     base = limites(corpo)
     forma_min, forma_max = limites_com_alvos(corpo)
