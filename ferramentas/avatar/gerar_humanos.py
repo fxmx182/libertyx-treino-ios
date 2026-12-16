@@ -13,30 +13,27 @@ if AQUI not in sys.path:
 
 import bpy
 from bl_ext.user_default.mpfb.services.humanservice import HumanService as H
-from bl_ext.user_default.mpfb.services.targetservice import TargetService as T
 
-from util_humanos import (ALTURA_ALVO, CACHE, asset, ajustar_rig, depois_de,
-                          fica_com_parte, limites_de_tudo, separa_em_partes,
-                          z_maximo, z_minimo, centro_z)
+from medidas_humanos import carrega_alvos, aplica
+from util_humanos import (CACHE, CORPOS, asset, ajustar_rig, depois_de, fica_com_parte,
+                          limites_de_tudo, macro_de, separa_em_partes, z_maximo,
+                          z_minimo, centro_z)
 
-# Cada corpo: genero (0 mulher, 1 homem), macro, pele, cabelo e roupas.
-# Em "roupas", a 2a posicao dice qual parte da peca ficar ("todo", "cima", "baixo").
-CORPOS = {
-    "mulher": dict(genero=0.0, muscle=0.55, weight=0.48,
-                   pele="young_caucasian_female", cabelo="ponytail01",
-                   roupas=[("female_sportsuit01", "todo")]),
-    "homem": dict(genero=1.0, muscle=0.72, weight=0.55,
-                  pele="young_caucasian_male", cabelo="short02",
-                  roupas=[("male_casualsuit06", "cima"), ("female_sportsuit01", "baixo")]),
+# Pesos dos alvos de medida por corpo (tarefa 007d), achados por
+# ferramentas/avatar/buscar_pesos.py: {medida: ("incr"|"decr", peso)}.
+# Medidas: ombro->cotovelo 0,29; cotovelo->punho 0,26; coxa->joelho 0,42;
+# joelho->tornozelo 0,40 (metros, depois de escalar para 1,75).
+PESOS = {
+    "mulher": {"coxa-joelho": ("incr", 0.193), "joelho-tornozelo": ("decr", 0.082),
+               "ombro-cotovelo": ("incr", 0.562), "cotovelo-punho": ("incr", 0.508)},
+    "homem": {"coxa-joelho": ("decr", 0.125), "joelho-tornozelo": ("decr", 0.779),
+              "ombro-cotovelo": ("incr", 0.438), "cotovelo-punho": ("decr", 0.300)},
 }
 
 
 def criar_macro(info):
-    macro = T.get_default_macro_info_dict()
-    macro["gender"] = info["genero"]
-    macro["muscle"] = info["muscle"]
-    macro["weight"] = info["weight"]
-    return macro
+    """O macro_detail_dict do corpo (genero, muscle e weight)."""
+    return macro_de(info)
 
 
 def pega_rig(retorno):
@@ -50,9 +47,13 @@ def pega_rig(retorno):
 
 
 def monta(sexo):
-    """Corpo + rig + pele + olhos + sobrancelhas + cabelo + roupas."""
+    """Corpo + alvos de medida + rig + pele + olhos + sobrancelhas + cabelo + roupas."""
     info = CORPOS[sexo]
-    corpo, _ = depois_de(H.create_human, macro_detail_dict=criar_macro(info))
+    corpo, _ = depois_de(H.create_human, macro_detail_dict=macro_de(info))
+    # Os alvos van antes do rig: rig e roupas se ajustam a malha ja medida.
+    pares = carrega_alvos(corpo)
+    aplica(corpo, pares, PESOS[sexo])
+    print("PESOS", PESOS[sexo])
     rig, _ = depois_de(H.add_builtin_rig, corpo, "default")
     rig = pega_rig(rig)
 

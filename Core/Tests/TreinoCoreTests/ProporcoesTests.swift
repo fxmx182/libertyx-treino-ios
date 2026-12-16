@@ -50,15 +50,27 @@ final class ProporcoesTests: XCTestCase {
         throw XCTSkip("pasta Dados/avatar não encontrada")
     }
 
+    /// As 4 medidas que a tarefa 007d alinha nos humanos, com o valor do
+    /// Esqueleto padrao (0,29 / 0,26 / 0,42 / 0,40). Cada deslocamento do JSON
+    /// vai do pai para o filho, entao o comprimento dele ja e a medida.
+    private let medidas: [(ponto: Ponto, nome: String, alvo: Double)] = [
+        (.cotoveloE, "ombro->cotovelo", 0.29),
+        (.punhoE, "cotovelo->punho", 0.26),
+        (.joelhoE, "coxa->joelho", 0.42),
+        (.tornozeloE, "joelho->tornozelo", 0.40),
+    ]
+
     func testCarregaOsDoisCorpos() throws {
         let pasta = try pastaAvatar()
-        for (sexo, cotovelo) in [("mulher", 0.2399), ("homem", 0.2598)] {
+        for sexo in ["mulher", "homem"] {
             let corpo = try Proporcoes.carregar(url: pasta.appendingPathComponent("proporcoes-\(sexo).json"))
             XCTAssertEqual(corpo.corpo, sexo)
             XCTAssertEqual(corpo.deslocamentos.count, Ponto.allCases.count, "\(sexo): faltou ponto")
-            let braco = corpo.deslocamento(.cotoveloE).comprimento
-            XCTAssertEqual(braco, cotovelo, accuracy: 0.001, "\(sexo): cotovelo fora do medido")
-            XCTAssertLessThan(braco, BracoIK.l1, "\(sexo): braco nao e mais curto que o de hoje")
+            for item in medidas {
+                let medida = corpo.deslocamento(item.ponto).comprimento
+                XCTAssertEqual(medida, item.alvo, accuracy: 0.001,
+                               "\(sexo): \(item.nome) fora da medida do Core")
+            }
         }
     }
 

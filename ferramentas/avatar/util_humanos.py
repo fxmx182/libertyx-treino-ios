@@ -3,6 +3,7 @@
 import os
 
 import bpy
+from mathutils import Vector
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.abspath(os.path.join(AQUI, "..", ".."))
@@ -17,6 +18,28 @@ def asset(tipo, nome):
     """Caminho de um item da biblioteca MPFB (D/<tipo>/<nome>/<nome>.mhclo)."""
     ext = "mhmat" if tipo == "skins" else "mhclo"
     return os.path.join(DADOS, tipo, nome, f"{nome}.{ext}")
+
+
+# Cada corpo: genero (0 mulher, 1 homem), macro, pele, cabelo e roupas.
+# Em "roupas", a 2a posicao dice qual parte da peca ficar ("todo", "cima", "baixo").
+CORPOS = {
+    "mulher": dict(genero=0.0, muscle=0.55, weight=0.48,
+                   pele="young_caucasian_female", cabelo="ponytail01",
+                   roupas=[("female_sportsuit01", "todo")]),
+    "homem": dict(genero=1.0, muscle=0.72, weight=0.55,
+                  pele="young_caucasian_male", cabelo="short02",
+                  roupas=[("male_casualsuit06", "cima"), ("female_sportsuit01", "baixo")]),
+}
+
+
+def macro_de(info):
+    """O macro_detail_dict do MPFB para o corpo (genero, muscle e weight)."""
+    from bl_ext.user_default.mpfb.services.targetservice import TargetService as T
+    macro = T.get_default_macro_info_dict()
+    macro["gender"] = info["genero"]
+    macro["muscle"] = info["muscle"]
+    macro["weight"] = info["weight"]
+    return macro
 
 
 def objetos_de_malha():
@@ -47,6 +70,35 @@ def limites(obj):
         return None
     z = [(obj.matrix_world @ vertice.co).z for vertice in vertices]
     return min(z), max(z)
+
+
+def limites_com_alvos(obj):
+    """(z_min, z_max) da malha COM os shape keys aplicados (sem depsgraph).
+
+    `limites` le os dados BASE, que ignoram os alvos de medida; aqui queremos a
+    altura de verdade, para escalar e poer no chao o corpo que de fato aparece.
+    """
+    malha = obj.data
+    chave = malha.shape_keys
+    if chave is None:
+        return limites(obj)
+    matriz = obj.matrix_world
+    minimo = maximo = None
+    for vertice in malha.vertices:
+        base = vertice.co.z
+        z = base
+        if chave.use_relative:
+            for bloco in chave.key_blocks:
+                if bloco.value:
+                    z += bloco.value * (bloco.data[vertice.index].co.z - base)
+        else:
+            z = sum(bloco.value * bloco.data[vertice.index].co.z for bloco in chave.key_blocks)
+        ponto = matriz @ Vector((vertice.co.x, vertice.co.y, z))
+        if minimo is None or ponto.z < minimo:
+            minimo = ponto.z
+        if maximo is None or ponto.z > maximo:
+            maximo = ponto.z
+    return minimo, maximo
 
 
 def limites_de_tudo():
@@ -80,10 +132,12 @@ def ajustar_rig(rig, corpo):
     """Escala o rig (corpo e roupas vem junto) e poe o pe do corpo no chao.
 
     A altura do CORPO (do pe mais baixo ao topo da cabeca) vira exatamente
-    ALTURA_ALVO, do z = 0 ate o topo. Os objetos do corpo sao filhos do rig,
-    entao mexer so no rig escala e move tudo uma vez so.
+    ALTURA_ALVO, do z = 0 ate o topo. Usa a malha COM os alvos de medida: sem
+    eles o pe ficaria flutuando, pois os alvos mudam a altura de verdade.
+    Os objetos do corpo sao filhos do rig, entao mexer so no rig escala e move
+    tudo uma vez so.
     """
-    minimo, maximo = limites(corpo)
+    minimo, maximo = limites_com_alvos(corpo)
     escala = ALTURA_ALVO / (maximo - minimo)
     rig.scale = (escala, escala, escala)
     rig.location.z = -escala * minimo
