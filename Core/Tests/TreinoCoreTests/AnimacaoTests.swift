@@ -25,6 +25,26 @@ final class AnimacaoTests: XCTestCase {
         XCTAssertEqual(animacao.pose(em: 4), animacao.pose(em: 0))
     }
 
+    /// Bug do loop: depois do ultimo quadro a pose volta ao primeiro.
+    /// Quadros t=0 (joelho 0) e t=0.5 (joelho 100), duracao 2: em t=1.5 (f=0.75)
+    /// o trecho e de 0.5 a 1, metade do caminho de volta -> joelho 50.
+    func testUltimoQuadroInterpolaDeVoltaAoPrimeiro() {
+        let animacao = Animacao(duracao: 2, quadros: [
+            QuadroAnimacao(t: 0),
+            QuadroAnimacao(t: 0.5, articulacoes: [.joelhoE: Angulos(100)]),
+        ])
+        let alvos = Animacao(duracao: 2, quadros: [
+            QuadroAnimacao(t: 0, alvos: [.maoE: AlvoMao(posicao: Vetor3(0, 1, 0))]),
+            QuadroAnimacao(t: 0.5, alvos: [.maoE: AlvoMao(posicao: Vetor3(0, 2, 0))]),
+        ])
+        XCTAssertEqual(animacao.pose(em: 1.5).angulos[.joelhoE]?.flexao ?? -1, 50, accuracy: 1e-9)
+        // Nos alvos vale a mesma regra: o trecho e de 0.5 ate 1, voltando a 0.
+        let trecho = alvos.trecho(em: 1.5)
+        XCTAssertEqual(trecho.a.t, 0.5)
+        XCTAssertEqual(trecho.b.t, 0)
+        XCTAssertEqual(trecho.u, 0.5, accuracy: 1e-9)
+    }
+
     func testEspelharCopiaEparaD() {
         let pose = animacaoSimples().pose(em: 2)
         XCTAssertEqual(pose.angulos[.joelhoD]?.flexao ?? -1, 50, accuracy: 1e-9)

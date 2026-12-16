@@ -17,7 +17,7 @@ struct Limites {
         case .coluna, .peito: return Limites(-30...60, -30...30, -45...45)
         case .pescoco: return Limites(-40...60, -30...30, -60...60)
         case .ombroE, .ombroD: return Limites(-60...180, -30...180, -90...90)
-        case .cotoveloE, .cotoveloD: return Limites(0...150, 0...0, -90...90)
+        case .cotoveloE, .cotoveloD: return Limites(0...160, 0...0, -90...90)
         case .punhoE, .punhoD: return Limites(-70...70, -25...25, 0...0)
         case .coxaE, .coxaD: return Limites(-30...130, -30...60, -45...45)
         case .joelhoE, .joelhoD: return Limites(0...150, 0...0, 0...0)

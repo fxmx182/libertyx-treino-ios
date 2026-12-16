@@ -37,16 +37,16 @@
           "coluna": [0], "peito": [0]
         },
         "dobradica": 0,
-        "alvos": { "maoE": { "posicao": [0.42, 0.17, -0.08], "referencial": "tronco" } }
+        "alvos": { "maoE": { "posicao": [0.42, 1.43, 0.06] } }
       },
       {
         "t": 0.5,
         "articulacoes": {
-          "coxaE": [78, 8, 5], "joelhoE": [95], "tornozeloE": [12],
+          "coxaE": [90, 8, 5], "joelhoE": [95], "tornozeloE": [12],
           "coluna": [3], "peito": [3]
         },
         "dobradica": 32,
-        "alvos": { "maoE": { "posicao": [0.42, 0.17, -0.08], "referencial": "tronco" } }
+        "alvos": { "maoE": { "posicao": [0.42, 1.05, 0.06] } }
       },
       {
         "t": 1,
@@ -55,7 +55,7 @@
           "coluna": [0], "peito": [0]
         },
         "dobradica": 0,
-        "alvos": { "maoE": { "posicao": [0.42, 0.17, -0.08], "referencial": "tronco" } }
+        "alvos": { "maoE": { "posicao": [0.42, 1.43, 0.06] } }
       }
     ],
     "objetos": [

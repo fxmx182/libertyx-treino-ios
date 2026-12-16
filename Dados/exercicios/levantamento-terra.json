@@ -36,7 +36,7 @@
           "coxaE": [55], "joelhoE": [55], "tornozeloE": [0],
           "coluna": [0], "peito": [0]
         },
-        "dobradica": 80,
+        "dobradica": 77,
         "alvos": { "maoE": { "posicao": [0.23, 0.22, 0.06] } }
       },
       {
@@ -51,10 +51,10 @@
       {
         "t": 1,
         "articulacoes": {
-          "coxaE": [0, 0, 0], "joelhoE": [50], "tornozeloE": [0],
+          "coxaE": [55], "joelhoE": [55], "tornozeloE": [0],
           "coluna": [0], "peito": [0]
         },
-        "dobradica": 55,
+        "dobradica": 77,
         "alvos": { "maoE": { "posicao": [0.23, 0.22, 0.06] } }
       }
     ],

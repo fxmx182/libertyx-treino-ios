@@ -56,6 +56,51 @@ final class AlvosTests: XCTestCase {
         XCTAssertGreaterThan(frente[.cotoveloE]!.z, tras[.cotoveloE]!.z)
     }
 
+    /// Bug 2 (caso 1): ancora .pes, alvo no mundo alcancavel -> mao no alvo.
+    func testCasoAuditoriaAncoraPesMaoNoAlvo() {
+        let animacao = Animacao(duracao: 2, quadros: [
+            QuadroAnimacao(t: 0, alvos: [.maoE: AlvoMao(posicao: Vetor3(0.25, 1.30, 0.35))]),
+            QuadroAnimacao(t: 1),
+        ])
+        for tempo in [0.0, 0.7, 1.5] {
+            let posicoes = animacao.posicoes(em: tempo)
+            let alvo = Vetor3(0.25, 1.30, 0.35)
+            XCTAssertLessThan(posicoes[.maoE]!.distancia(ate: alvo), 0.001, "t=\(tempo)")
+        }
+    }
+
+    /// Bug 2 (caso 2): dobradica 40 + alvo no tronco alcancavel -> mao no alvo.
+    func testCasoAuditoriaDobradicaAlvoNoTronco() {
+        let alvo = AlvoMao(posicao: Vetor3(0.42, 0.17, -0.08), referencial: .tronco)
+        let animacao = Animacao(duracao: 2, quadros: [
+            QuadroAnimacao(t: 0, articulacoes: [.coxaE: Angulos(5)], dobradica: 40, alvos: [.maoE: alvo]),
+            QuadroAnimacao(t: 1),
+        ])
+        let posicoes = animacao.posicoes(em: 0)
+        let rPeito = Esqueleto.padrao.rotacoes(animacao.pose(em: 0))[.peito]!
+        let esperado = posicoes[.peito]! + rPeito(alvo.posicao)
+        XCTAssertLessThan(posicoes[.maoE]!.distancia(ate: esperado), 0.001)
+    }
+
+    /// Bug 2 (caso 3): alvo que pede braco esticado -> braco estende de verdade.
+    func testCasoAuditoriaBracoEstende() {
+        let ombro = corpo().posicoes(em: 0)[.ombroE]!
+        let longe = ombro + Vetor3(0.1, -0.90, 0.05)      // pede braco reto
+        let perto = ombro + Vetor3(0.1, -0.20, 0.05)      // pede flexao alta
+        let animacao = Animacao(duracao: 2, quadros: [
+            QuadroAnimacao(t: 0, alvos: [.maoE: AlvoMao(posicao: longe)]),
+            QuadroAnimacao(t: 1),
+        ])
+        let reto = animacao.posicoes(em: 0)
+        XCTAssertEqual(reto[.maoE]!.distancia(ate: ombro), BracoIK.alcanceMaximo, accuracy: 1e-6)
+        let dobrado = Animacao(duracao: 2, quadros: [
+            QuadroAnimacao(t: 0, alvos: [.maoE: AlvoMao(posicao: perto)]),
+            QuadroAnimacao(t: 1),
+        ]).posicoes(em: 0)
+        XCTAssertLessThan(dobrado[.maoE]!.distancia(ate: perto), 0.001)
+        XCTAssertGreaterThan(dobrado[.maoE]!.distancia(ate: ombro), 0.12)
+    }
+
     func testChaveInvalidaEmAlvosFalha() {
         let json = """
         {"duracao": 2, "quadros": [{"t": 0, "alvos": {"cotoveloE": {"posicao": [0, 0, 0]}}}]}

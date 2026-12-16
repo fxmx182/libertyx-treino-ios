@@ -55,15 +55,12 @@ extension Animacao {
             } else {
                 alvoMundo = alvo.posicao
             }
-            let cotoveloMundo = rPeito(alvo.direcaoCotovelo(ladoE: ladoE))
-            let ik = BracoIK(
-                e: esqueleto, ombro: ombro, ombroPos: posicoes[ombro]!, rPeito: rPeito,
-                punho: pose.angulos[punho] ?? .zero,
-                cotoveloRotacao: pose.angulos[cotovelo]?.rotacao ?? 0,
-                alvo: alvoMundo, cotoveloDirMundo: cotoveloMundo, ladoE: ladoE)
+            // Polo = direcao do cotovelo levada ao mundo pela rotacao do peito.
+            let ik = BracoIK(ombro: posicoes[ombro]!, alvo: alvoMundo,
+                             polo: rPeito(alvo.direcaoCotovelo(ladoE: ladoE)))
             let r = ik.resolver()
-            saida[cotovelo] = r.cotoveloPos
-            saida[punho] = r.punhoPos
+            saida[cotovelo] = r.cotovelo
+            saida[punho] = r.punho
             saida[mao] = r.mao
         }
         return saida

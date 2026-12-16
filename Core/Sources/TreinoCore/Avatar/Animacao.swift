@@ -142,7 +142,9 @@ public struct Animacao: Codable, Equatable {
         let a = quadros[i]
         let b = i + 1 < quadros.count ? quadros[i + 1] : quadros[0]
         let fim = i + 1 < quadros.count ? b.t : 1
-        let u = b.t > a.t ? (f - a.t) / (fim - a.t) : 0
+        // De Volta ao primeiro quadro o trecho vai de t_ultimo ate 1: o
+        // denominador e fim - a.t, nunca b.t (que e 0 nesse trecho).
+        let u = fim > a.t ? (f - a.t) / (fim - a.t) : 0
         return (a, b, min(max(u, 0), 1))
     }
 
