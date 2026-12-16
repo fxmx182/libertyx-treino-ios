@@ -4,6 +4,12 @@
 Tudo no espaco do armature (o rig esta escalado): os pontos do Core vao do mundo
 para o armature com `rig.matrix_world.inverted()`.
 
+NOTA 007e2: o ponto `quadril` dos JSON novos nao e a cabeca do `root` (ela fica
+~8 cm atras). Para a 007f, posicione a cabeca do `root` em
+`quadril_core + R_bacia · (cabeca_root − quadril_humano)`, com os dois vetores
+medidos no repouso (cabeca de `root` menos o ponto medio de `upperleg01.L/.R`,
+ambos no espaco do armature).
+
 Uso: ferramentas/blender.sh ferramentas/avatar/animar.py <exercicio> <sexo>
 Saida: .cache-avatar/anim-<exercicio>-<sexo>.blend
 """

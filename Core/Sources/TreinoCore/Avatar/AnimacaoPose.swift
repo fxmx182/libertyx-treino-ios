@@ -2,13 +2,41 @@ import Foundation
 
 extension Animacao {
     /// Posicoes 3D de todos os pontos: FK + ancora (translacao) + alvos.
-    /// No corpo padrao os bracos com alvo saem por IK; em outro corpo o
-    /// movimento aprovado (padrao com IK) e COPIADO: os brazos tomam as
-    /// mesmas direcoes angulares, com os comprimentos do corpo (tarefa 007e).
+    /// No corpo padrao os bracos com alvo saem por IK; em outro corpo:
+    /// - alvo no MUNDO: IK no corpo para o MESMO ponto do mundo que o
+    ///   padrao usa (barra no chao/peito/... e posicao absoluta: 007e2);
+    /// - alvo no TRONCO: o movimento aprovado e COPIADO (mesmas direcoes
+    ///   angulares, comprimentos do corpo; tarefa 007e).
+    /// A ancora `pes` no corpo tambem leva IK de pe para o pe de `D` (007e2).
     public func posicoes(em tempo: Double, esqueleto: Esqueleto = .padrao) -> [Ponto: Vetor3] {
         guard !quadros.isEmpty, duracao > 0 else { return esqueleto.posicoes(esqueleto.poseRepouso()) }
-        let pose = pose(em: tempo, raizPadrao: esqueleto.raizPadrao)
-        var posicoes = esqueleto.posicoes(pose)
+        var posicoes = basePosicoes(em: tempo, esqueleto: esqueleto)
+
+        // Alvos: a ancora .maos nao usa alvos (as maos ja sao a ancora).
+        if ancora != .maos {
+            let alvos = alvosDoInstante(em: tempo)
+            if !alvos.isEmpty {
+                // Alvos no mundo: o mesmo ponto do mundo que o padrao tem.
+                let alvosMundo = alvos.mapValues {
+                    $0.referencial == .tronco ? mundoDoPadrao($0, tempo) : $0
+                }
+                posicoes = resolverAlvos(pose(em: tempo, raizPadrao: esqueleto.raizPadrao),
+                                         posicoes, alvos: alvosMundo, esqueleto: esqueleto)
+                if esqueleto.proporcoes != .padrao {
+                    posicoes = copiandoAlvosDeTronco(posicoes, alvos: alvos, em: tempo,
+                                                     esqueleto: esqueleto)
+                }
+            }
+        }
+        if ancora == .pes && esqueleto.proporcoes != .padrao {
+            posicoes = pesNoChao(posicoes, tempo, esqueleto: esqueleto)
+        }
+        return posicoes
+    }
+
+    /// FK + ancora, SEM alvos (a base que os alvos e o pe corrigem depois).
+    private func basePosicoes(em tempo: Double, esqueleto: Esqueleto) -> [Ponto: Vetor3] {
+        var posicoes = esqueleto.posicoes(pose(em: tempo, raizPadrao: esqueleto.raizPadrao))
 
         // ancora = translacao que prende o corpo no mundo (chao y=0).
         switch ancora {
@@ -24,17 +52,19 @@ extension Animacao {
         case .livre:
             break
         }
-
-        // Alvos: a ancora .maos nao usa alvos (as maos ja sao a ancora).
-        if ancora != .maos {
-            let alvos = alvosDoInstante(em: tempo)
-            if !alvos.isEmpty {
-                return esqueleto.proporcoes == .padrao
-                    ? resolverAlvos(pose, posicoes, alvos: alvos, esqueleto: esqueleto)
-                    : copiandoBracos(posicoes, alvos: alvos, em: tempo, esqueleto: esqueleto)
-            }
-        }
         return posicoes
+    }
+
+    /// O alvo `tronco` no mundo igual ao que o padrao usa (corpo em uso
+    /// so tem esse mundo; o tronco proprio dele nao vale mais).
+    private func mundoDoPadrao(_ alvo: AlvoMao, _ tempo: Double) -> AlvoMao {
+        let D = basePosicoes(em: tempo, esqueleto: .padrao)
+        let pose = pose(em: tempo, raizPadrao: Esqueleto.padrao.raizPadrao)
+        let rPeito = Esqueleto.padrao.rotacoes(pose)[.peito]!
+        var copiado = alvo
+        copiado.posicao = D[.peito]! + rPeito(alvo.posicao)
+        copiado.referencial = .mundo
+        return copiado
     }
 
     /// Interpola os alvos do trecho (suavizacao s); vazio = sem alvos.
@@ -45,16 +75,17 @@ extension Animacao {
                                  t.b.alvosEspelhados(espelhar: espelhar), s: s)
     }
 
-    /// Copia o movimento aprovado: em `D` (padrao, com IK) cada braco com alvo
-    /// tem tres direcoes unitarias (ombro->cotovelo, cotovelo->punho,
-    /// punho->mao). No corpo, os tres elcos tomam as MESMAS direcoes com os
-    /// comprimentos do corpo: os angulos dos brazos ficam iguais aos do
-    /// movimento aprovado (tarefa 007e).
-    private func copiandoBracos(_ base: [Ponto: Vetor3], alvos: [Ponto: AlvoMao],
-                                em tempo: Double, esqueleto: Esqueleto) -> [Ponto: Vetor3] {
-        let aprovado = posicoes(em: tempo, esqueleto: .padrao)
+    /// Copia o movimento aprovado SOMENTE nos brazos com alvo no TRONCO: em
+    /// `D` (padrao, com IK) cada braco tem tres direcoes unitarias
+    /// (ombro->cotovelo, cotovelo->punho, punho->mao) e o corpo as refaz com
+    /// os seus comprimentos (tarefa 007e). Alvos no mundo ficam como o IK
+    /// (007e2) os deixou.
+    private func copiandoAlvosDeTronco(_ base: [Ponto: Vetor3], alvos: [Ponto: AlvoMao],
+                                       em tempo: Double, esqueleto: Esqueleto) -> [Ponto: Vetor3] {
+        let aprovado = self.posicoes(em: tempo, esqueleto: .padrao)
         var saida = base
-        for mao in [Ponto.maoE, Ponto.maoD] where alvos[mao] != nil {
+        for mao in [Ponto.maoE, Ponto.maoD]
+            where alvos[mao] != nil && alvos[mao]!.referencial == .tronco {
             let ladoE = mao == .maoE
             let ombro = ladoE ? Ponto.ombroE : Ponto.ombroD
             let cotovelo = ladoE ? Ponto.cotoveloE : Ponto.cotoveloD
@@ -72,7 +103,8 @@ extension Animacao {
         return saida
     }
 
-    /// Resolve cada braco com alvo por IK no corpo em uso.
+    /// Resolve cada braco com alvo por IK no corpo em uso, para o alvo dado
+    /// (ja no referencial dele). Alvos do mundo chegam como os do padrao (007e2).
     private func resolverAlvos(_ pose: Pose, _ posicoes: [Ponto: Vetor3],
                                alvos: [Ponto: AlvoMao], esqueleto: Esqueleto) -> [Ponto: Vetor3] {
         let rotacoes = esqueleto.rotacoes(pose)
@@ -84,13 +116,11 @@ extension Animacao {
             let ombro = ladoE ? Ponto.ombroE : Ponto.ombroD
             let cotovelo = ladoE ? Ponto.cotoveloE : Ponto.cotoveloD
             let punho = ladoE ? Ponto.punhoE : Ponto.punhoD
-            // Posicao do alvo no mundo JAancorado.
-            let alvoMundo: Vetor3
-            if alvo.referencial == .tronco {
-                alvoMundo = posicoes[.peito]! + rPeito(alvo.posicao)
-            } else {
-                alvoMundo = alvo.posicao
-            }
+            // Posicao do alvo no mundo JAancorado (tronco = no referencial do
+            // corpo em uso; os alvos de mundo ja chegam prontos do padrao).
+            let alvoMundo = alvo.referencial == .tronco
+                ? posicoes[.peito]! + rPeito(alvo.posicao)
+                : alvo.posicao
             // Polo = direcao do cotovelo levada ao mundo pela rotacao do peito.
             // Os comprimentos do braco vem do corpo em uso.
             let ik = BracoIK(ombro: posicoes[ombro]!, alvo: alvoMundo,
@@ -103,6 +133,7 @@ extension Animacao {
         }
         return saida
     }
+
 }
 
 extension Animacao {

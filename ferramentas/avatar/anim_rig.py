@@ -6,6 +6,9 @@
 # faz o osso valer M no armature e:
 #     base = descanso(osso)^-1 @ descanso(pai) @ pose(pai)^-1 @ M
 # `poses` guarda so os ossos mexidos; os outros herdam do pai (recursivo).
+# NOTA 007e2: o `root` do rig NAO fica no ponto `quadril` do Core. Na animacao,
+# posicione a cabeca do `root` em `quadril_core + R_bacia · (cabeca_root −
+# quadril_humano)` (vetores medidos no repouso, no espaco do armature).
 # So roda dentro do Blender (ferramentas/blender.sh).
 import bpy
 import math

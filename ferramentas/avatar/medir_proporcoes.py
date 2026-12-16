@@ -8,6 +8,10 @@ do Core: core = (x, z, -y) a partir do Blender), medido na pose de descanso do
 rig `default` do humano (trabalho 007a), que ja esta em pe com a curva natural
 da coluna. Tronco: vetores medidos (com z). Membros: [0, -comprimento, 0]
 (esticados para baixo). O lado D e o espelho do E (x trocado de sinal).
+
+Na tarefa 007e2 o `quadril` mudou: e o ponto medio das cabecas de
+`upperleg01.L/.R` + 0,05 m para cima (em vez da cabeca do `root`, que fica
+8 cm atras das articulacoes do quadril). A `coluna` e medida a partir dele.
 """
 import json
 import math
@@ -30,7 +34,7 @@ SAPATO = "Human.shoes02"  # nome na cena (o MHCL "shoes02" sobre o corpo)
 Z_SOLE = 0.06
 
 # Ponto do Core -> (osso do rig, usar a cauda?). None = raiz (quadril).
-TRONCO = {"quadril": None, "coluna": ("spine04", True), "peito": ("spine02", True),
+TRONCO = {"coluna": ("spine04", True), "peito": ("spine02", True),
           "pescoco": ("neck01", False), "cabeca": ("head", False)}
 MEMBRO = {"ombro": ("upperarm01", False), "cotovelo": ("lowerarm01", False),
           "punho": ("wrist", False), "mao": ("finger3-1", False),
@@ -73,12 +77,21 @@ def posicoes(rig):
         matriz = mundo @ rig.pose.bones[nome + sufixo].matrix
         return para_core(matriz @ Vector((0.0, ossos[nome + sufixo].length if cauda else 0.0, 0.0)))
 
-    def raiz():
-        return para_core((mundo @ rig.pose.bones["root"].matrix).translation)
+    def quadril():
+        """Ponto medio das cabecas de upperleg01.L/.R + 0,05 m para cima.
 
-    pontos = {}
+        A cabeca do `root` fica ATRAS das articulacoes do quadril (tarefa
+        007e2): toda dobra do quadril precisa girar em volta deste ponto.
+        """
+        cabecas = [(mundo @ rig.pose.bones[n + sufixo].matrix).translation
+                   for n, sufixo in (("upperleg01", ".L"), ("upperleg01", ".R"))]
+        medio = sum(cabecas, Vector()) / 2
+        medio.z += 0.05
+        return para_core(medio)
+
+    pontos = {"quadril": quadril()}
     for nome, par in TRONCO.items():
-        pontos[nome] = ponta(par[0], par[1], "") if par else raiz()
+        pontos[nome] = ponta(par[0], par[1], "")
     for nome, (osso, cauda) in MEMBRO.items():
         pontos[nome] = ponta(osso, cauda)
     return pontos

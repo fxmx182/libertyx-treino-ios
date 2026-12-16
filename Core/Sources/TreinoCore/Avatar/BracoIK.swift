@@ -25,26 +25,41 @@ struct BracoIK {
     struct Resultado { var cotovelo: Vetor3; var punho: Vetor3; var mao: Vetor3 }
 
     func resolver() -> Resultado {
-        let l1 = comprimentos.l1, l2 = comprimentos.l2
-        let braco = alvo - ombro
-        let distancia = braco.comprimento
-        // d = |T - S| limitado a [distanciaMinima, alcanceMaximo].
-        let d = min(max(distancia, comprimentos.distanciaMinima), comprimentos.alcanceMaximo)
-        // u = direcao do braco; se S == T, usa a direcao do polo.
-        let u = distancia > 1e-9 ? braco * (1 / distancia) : BracoIK.normalizar(polo)
+        let r = IkDoisEtcossos.resolver(cabeca: ombro, alvo: alvo, polo: polo,
+                                        l1: comprimentos.l1, l2: comprimentos.l2,
+                                        minimo: comprimentos.distanciaMinima,
+                                        maximo: comprimentos.alcanceMaximo)
+        return Resultado(cotovelo: r.junta,
+                         punho: r.junta + (r.ponta - r.junta) * comprimentos.fracaoPunho,
+                         mao: r.ponta)
+    }
+}
 
-        // Teorema dos cossenos: a = distancia ao longo de u ate o pe do
-        // cotovelo, h = distancia perpendicular (altura do triangulo).
+/// A mesma matematica do IK, generalizada para DOIS elcos (braco e perna):
+/// `IkDoisEtcossos.resolver` devolve a junta e a ponta; os elcos l1 e l2 e os
+/// limites (minimo = flexao maxima, maximo = braco quase reto) vem de fora.
+/// Usado pelo `BracoIK` (a mao) e pela perna (tarefa 007e2, pe no chao).
+enum IkDoisEtcossos {
+    struct Resultado { var junta: Vetor3; var ponta: Vetor3 }
+
+    static func resolver(cabeca: Vetor3, alvo: Vetor3, polo: Vetor3,
+                         l1: Double, l2: Double, minimo: Double, maximo: Double) -> Resultado {
+        let braco = alvo - cabeca
+        let distanciaAlvo = braco.comprimento
+        // d = |T - S| limitado a [minimo, maximo].
+        let d = min(max(distanciaAlvo, minimo), maximo)
+        // u = direcao do braco; se S == T, usa a direcao do polo.
+        let u = distanciaAlvo > 1e-9 ? braco * (1 / distanciaAlvo) : normalizar(polo)
+
+        // Teorema dos cossenos: a = distancia ao longo de u ate o pe da junta,
+        // h = distancia perpendicular (altura do triangulo).
         let a = (l1 * l1 - l2 * l2 + d * d) / (2 * d)
         let h = max(0.0, l1 * l1 - a * a).squareRoot()
-        // p = polo sem a componente em u, normalizado (plano do braco).
-        let p = BracoIK.normalizar(polo - u * (polo.x * u.x + polo.y * u.y + polo.z * u.z))
-        let lado = p.comprimento > 1e-9 ? p : BracoIK.perpendicularA(u)
+        // p = polo sem a componente em u, normalizado (plano do elco).
+        let p = normalizar(polo - u * (polo.x * u.x + polo.y * u.y + polo.z * u.z))
+        let lado = p.comprimento > 1e-9 ? p : perpendicularA(u)
 
-        let cotovelo = ombro + u * a + lado * h
-        let mao = ombro + u * d
-        let punho = cotovelo + (mao - cotovelo) * comprimentos.fracaoPunho
-        return Resultado(cotovelo: cotovelo, punho: punho, mao: mao)
+        return Resultado(junta: cabeca + u * a + lado * h, ponta: cabeca + u * d)
     }
 
     private static func normalizar(_ v: Vetor3) -> Vetor3 {
@@ -55,7 +70,7 @@ struct BracoIK {
     /// Eixo unitario perpendicular a u, para quando o polo e paralelo ao braco.
     private static func perpendicularA(_ u: Vetor3) -> Vetor3 {
         let referencia = abs(u.x) < 0.9 ? Vetor3(1, 0, 0) : Vetor3(0, 1, 0)
-        return normalizar(BracoIK.cruz(u, referencia))
+        return normalizar(cruz(u, referencia))
     }
 
     private static func cruz(_ a: Vetor3, _ b: Vetor3) -> Vetor3 {
