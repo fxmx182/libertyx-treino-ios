@@ -74,9 +74,14 @@ public struct QuadroAnimacao: Codable, Equatable {
 public enum TipoObjeto: String, Codable, CaseIterable { case barra, halter, kettlebell, banco, barraFixa, puxador }
 
 /// Objeto da cena (barra, halter, banco...): preso em pontos do corpo ou fixo.
+///
+/// Convenção do `banco`: `posicao` é o CENTRO DO TAMPO, que fica em cima
+/// (a caixa desce do tampo até o chão, y = 0). Quem desenha — o app e a
+/// prévia — tem de usar a mesma convenção: tampo em `posicao.y`, pés no chão.
 public struct ObjetoCena: Codable, Equatable {
     public var tipo: TipoObjeto
     public var presoEm: [Ponto]?
+    /// Para o banco: centro do tampo (em cima). Para os demais: posição fixa.
     public var posicao: Vetor3?
     public var tamanho: Vetor3?
 

@@ -21,6 +21,7 @@ struct AvatarView: UIViewRepresentable {
         view.allowsCameraControl = true
         view.rendersContinuously = true
         view.antialiasingMode = .multisampling4X
+        context.coordinator.scnView = view
         context.coordinator.montar(cena: cena, exercicio: exercicio)
         return view
     }
@@ -41,7 +42,11 @@ final class Coordenador: NSObject, SCNSceneRendererDelegate {
     private var pontos: [Ponto: SCNNode] = [:]
     private var segmentos: [(par: (Ponto, Ponto), no: SCNNode)] = []
     private var objetos: [(objeto: ObjetoCena, no: SCNNode)] = []
+    private var tronco: SCNNode?
     private var camera: SCNNode?
+    /// Vista do SceneKit (fraca): depois que o usuário gira com o dedo, o
+    /// `pointOfView` dele é o que tem de ser reposicionado.
+    weak var scnView: SCNView?
     private var alvoCamera = SCNVector3Zero
     private var distanciaCamera: Float = 3.5
     private var tempo: Double = 0
@@ -76,7 +81,13 @@ final class Coordenador: NSObject, SCNSceneRendererDelegate {
             cena.rootNode.addChildNode(no)
             objetos.append((objeto, no))
         }
+        let noTronco = AvatarTronco.criar(primarios: exercicio.musculosPrimarios,
+                                          secundarios: exercicio.musculosSecundarios)
+        cena.rootNode.addChildNode(noTronco)
+        tronco = noTronco
         camera = cena.rootNode.childNodes.first { $0.camera != nil }
+        // A câmera da cena é o pointOfView: é ela que o botão Frente/Lado move.
+        scnView?.pointOfView = camera
         enquadrar()
         atualizar(em: tempo)
     }
@@ -105,13 +116,19 @@ final class Coordenador: NSObject, SCNSceneRendererDelegate {
         posicionarCamera()
     }
 
+    /// Move a câmera para a vista frente/lado, com animação de 0,4 s. Usa o
+    /// `pointOfView` da vista (o que o usuário pode ter movido com o dedo).
     func posicionarCamera() {
         guard let camera else { return }
+        let noCamera = scnView?.pointOfView ?? camera
         let direcao = simd_normalize(lado ? SIMD3<Float>(1, 0.25, 0.001) : SIMD3<Float>(0, 0.25, 1))
         let alvo = SIMD3<Float>(alvoCamera.x, alvoCamera.y, alvoCamera.z)
         let posicao = alvo + direcao * distanciaCamera
-        camera.position = SCNVector3(posicao.x, posicao.y, posicao.z)
-        camera.look(at: alvoCamera)
+        SCNTransaction.begin()
+        SCNTransaction.animationDuration = 0.4
+        noCamera.position = SCNVector3(posicao.x, posicao.y, posicao.z)
+        noCamera.look(at: alvoCamera)
+        SCNTransaction.commit()
     }
 
     // MARK: - Quadro a quadro
@@ -140,6 +157,9 @@ final class Coordenador: NSObject, SCNSceneRendererDelegate {
         }
         for (objeto, no) in objetos {
             AvatarObjetos.posicionar(no, objeto: objeto, posicoes: posicoes)
+        }
+        if let tronco {
+            AvatarTronco.orientar(tronco, posicoes: posicoes)
         }
     }
 }

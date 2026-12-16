@@ -6,19 +6,16 @@ struct TreinoApp: App {
 
     var body: some Scene {
         WindowGroup {
+            // iOS 17: TabView com tabItem (o Tab(systemImage:) só existe no iOS 18).
             TabView {
-                Tab("Treinar", systemImage: "figure.strengthtraining.traditional") {
-                    ConteudoEmBreve(descricao: "O treino guiado, com séries e descanso, chega na próxima versão.")
-                }
-                Tab("Exercícios", systemImage: "list.bullet.rectangle") {
-                    ListaExerciciosView(catalogo: catalogo)
-                }
-                Tab("Histórico", systemImage: "clock.arrow.circlepath") {
-                    ConteudoEmBreve(descricao: "Seus treinos concluídos ficam aqui.")
-                }
-                Tab("Ajustes", systemImage: "gearshape") {
-                    AjustesView()
-                }
+                ConteudoEmBreve(descricao: "O treino guiado, com séries e descanso, chega na próxima versão.")
+                    .tabItem { Label("Treinar", systemImage: "figure.strengthtraining.traditional") }
+                ListaExerciciosView(catalogo: catalogo)
+                    .tabItem { Label("Exercícios", systemImage: "list.bullet.rectangle") }
+                ConteudoEmBreve(descricao: "Seus treinos concluídos ficam aqui.")
+                    .tabItem { Label("Histórico", systemImage: "clock.arrow.circlepath") }
+                AjustesView()
+                    .tabItem { Label("Ajustes", systemImage: "gearshape") }
             }
         }
     }

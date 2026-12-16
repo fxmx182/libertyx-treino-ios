@@ -57,6 +57,10 @@ enum AvatarCena {
         noDirecional.look(at: SCNVector3Zero)
         cena.rootNode.addChildNode(noDirecional)
 
+        // Ambiente para o PBR não ficar escuro sem textura de IBL.
+        cena.lightingEnvironment.contents = UIColor(white: 0.6, alpha: 1)
+        cena.lightingEnvironment.intensity = 1.2
+
         let camera = SCNCamera()
         let noCamera = SCNNode()
         noCamera.camera = camera
@@ -72,6 +76,20 @@ extension Vetor3 {
 
 /// Geometria: nós do corpo e orientação de eixos.
 enum AvatarGeometria {
+    /// Raio da esfera de cada junta: o da cápsula mais grossa que chega nela,
+    /// para não aparecer degrau entre o membro e a junta.
+    static let raioDaJunta: [Ponto: CGFloat] = {
+        var raio: [Ponto: CGFloat] = [:]
+        for par in Esqueleto.segmentos {
+            let r = raioDoSegmento(par.1)
+            raio[par.1] = max(raio[par.1] ?? 0, r)
+        }
+        for ponto in Ponto.allCases where raio[ponto] == nil {
+            raio[ponto] = 0.055   // raiz (quadril) e pontos sem cápsula chegando
+        }
+        return raio
+    }()
+
     /// Esfera para um ponto do corpo; `cabeca` ganha um nariz na frente.
     static func noParaPonto(_ ponto: Ponto) -> SCNNode {
         if ponto == .cabeca {
@@ -83,36 +101,48 @@ enum AvatarGeometria {
             no.addChildNode(nariz)
             return no
         }
-        let no = SCNNode(geometry: SCNSphere(radius: 0.045))
+        let no = SCNNode(geometry: SCNSphere(radius: raioDaJunta[ponto] ?? 0.045))
         no.geometry?.firstMaterial = AvatarCena.material(cor: AvatarCena.corCorpo)
         return no
     }
 
-    /// Raio do cápsula do segmento: pernas 0.055, braços/pescoço 0.045, tronco 0.09.
+    /// Raio do cápsula do segmento (olha o ponto filho):
+    /// tronco 0.09, ombro→cotovelo e coxa→joelho 0.06, cotovelo→punho 0.045,
+    /// joelho→tornozelo 0.05, resto 0.055.
     static func raioDoSegmento(_ filho: Ponto) -> CGFloat {
         switch filho {
         case .coluna, .peito:
             return 0.09
-        case .pescoco, .ombroE, .ombroD, .cotoveloE, .cotoveloD,
-             .punhoE, .punhoD, .maoE, .maoD:
+        case .cotoveloE, .cotoveloD, .joelhoE, .joelhoD:
+            return 0.06
+        case .pescoco, .ombroE, .ombroD, .punhoE, .punhoD, .maoE, .maoD:
             return 0.045
+        case .tornozeloE, .tornozeloD:
+            return 0.05
         default:
             return 0.055
         }
     }
 
-    /// Cápsule de um segmento (pai, filho); a orientação é feita a cada quadro.
+    /// Cápsule de um segmento (pai, filho); o comprimento e a orientação são
+    /// ajustados a cada quadro em `orientarEntre`.
     static func noParaSegmento(_ par: (Ponto, Ponto)) -> SCNNode {
         let raio = raioDoSegmento(par.1)
-        let no = SCNNode(geometry: SCNCapsule(capRadius: raio, height: 0.02))
+        let no = SCNNode(geometry: SCNCapsule(capRadius: raio, height: 2 * raio))
         no.geometry?.firstMaterial = AvatarCena.material(cor: AvatarCena.corCorpo)
         return no
     }
 
-    /// Coloca o nó entre dois pontos (cápsule/cilindro orientado pelo eixo).
+    /// Coloca o nó entre dois pontos e ajusta o comprimento da cápsula
+    /// (o `scale` deformaria as pontas, então mexemos no `height`).
     static func orientarEntre(_ no: SCNNode, de a: SCNVector3, ate b: SCNVector3) {
+        let delta = SIMD3<Float>(b.x - a.x, b.y - a.y, b.z - a.z)
+        let comprimento = simd_length(delta)
+        if let capsule = no.geometry as? SCNCapsule {
+            capsule.height = max(comprimento + 2 * capsule.capRadius, 2 * capsule.capRadius)
+        }
         no.position = SCNVector3((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2)
-        orientarEixo(no, SIMD3<Float>(b.x - a.x, b.y - a.y, b.z - a.z))
+        orientarEixo(no, delta)
     }
 
     /// Gira o nó para que o eixo local Y acompanhe `eixo` (em mundo).
@@ -123,11 +153,31 @@ enum AvatarGeometria {
         let y = SIMD3<Float>(0, 1, 0)
         let produto = simd_dot(y, direcao)
         if produto > 0.99999 {
-            no.simdOrientation = simd_quatf()
+            no.simdOrientation = simd_quatf(angle: 0, axis: SIMD3<Float>(0, 1, 0))
         } else if produto < -0.99999 {
             no.simdOrientation = simd_quatf(angle: .pi, axis: SIMD3<Float>(1, 0, 0))
         } else {
             no.simdOrientation = simd_quatf(angle: acos(produto), axis: simd_normalize(simd_cross(y, direcao)))
         }
+    }
+
+    /// Orienta o nó com o eixo local Y de `baixo` para `cima` e o eixo local X
+    /// na direção dada (usado no tronco). Os dois eixos são ortogonalizados.
+    static func orientarTronco(_ no: SCNNode, de baixo: SCNVector3, ate cima: SCNVector3, x: SCNVector3) {
+        let y = SIMD3<Float>(cima.x - baixo.x, cima.y - baixo.y, cima.z - baixo.z)
+        let comprimentoY = simd_length(y)
+        guard comprimentoY > 1e-6 else { return }
+        let eixoY = y / comprimentoY
+        var eixoX = SIMD3<Float>(x.x - baixo.x, x.y - baixo.y, x.z - baixo.z)
+        // Gram-Schmidt: tira a componente de eixoX sobre o eixo Y.
+        eixoX -= eixoY * simd_dot(eixoY, eixoX)
+        if simd_length(eixoX) < 1e-6 {
+            eixoX = simd_cross(eixoY, SIMD3<Float>(0, 0, 1))
+        }
+        eixoX = simd_normalize(eixoX)
+        let eixoZ = simd_normalize(simd_cross(eixoX, eixoY))
+        var base = matrix_identity_float3x3
+        base.columns = (eixoX, eixoY, eixoZ)
+        no.simdOrientation = simd_quatf(base)
     }
 }

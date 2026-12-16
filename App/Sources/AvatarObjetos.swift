@@ -14,7 +14,7 @@ enum AvatarObjetos {
         case .halter:
             return halter()
         case .banco:
-            return banco(tamanho: objeto.tamanho)
+            return banco(tamanho: objeto.tamanho, posicao: objeto.posicao)
         case .barraFixa:
             return barraFixa()
         case .kettlebell:
@@ -47,13 +47,18 @@ enum AvatarObjetos {
         return no
     }
 
-    /// Banco: caixa (0.30 × 0.45 × 1.20) ou o `tamanho` do JSON.
-    private static func banco(tamanho: Vetor3?) -> SCNNode {
+    /// Banco: `posicao` é o centro do TAMPO (em cima); a caixa desce do tampo
+    /// até o chão (y = 0), centrada em x/z da posição. Altura = `posicao.y`
+    /// (ou `tamanho.y`, se vier no JSON).
+    private static func banco(tamanho: Vetor3?, posicao: Vetor3?) -> SCNNode {
         let largura = CGFloat(tamanho?.x ?? 0.30)
-        let altura = CGFloat(tamanho?.y ?? 0.45)
+        let altura = max(posicao?.y ?? tamanho?.y ?? 0.45, 0.05)
         let comprimento = CGFloat(tamanho?.z ?? 1.20)
         let no = SCNNode(geometry: SCNBox(width: largura, height: altura, length: comprimento, chamferRadius: 0.02))
         no.geometry?.firstMaterial = AvatarCena.material(cor: AvatarCena.corBanco)
+        if let posicao {
+            no.position = SCNVector3(Float(posicao.x), altura / 2, Float(posicao.z))
+        }
         return no
     }
 
@@ -86,12 +91,15 @@ enum AvatarObjetos {
     }
 
     /// Reposiciona o nó do objeto segundo as posicoes do quadro.
+    /// O banco é fixo (já colocado em `criar`): o tampo fica em `posicao.y`.
     static func posicionar(_ no: SCNNode, objeto: ObjetoCena, posicoes: [Ponto: Vetor3]) {
         switch objeto.tipo {
-        case .banco, .barraFixa:
+        case .banco:
+            break
+        case .barraFixa:
             if let posicao = objeto.posicao { no.position = posicao.scn }
         case .halter, .kettlebell:
-            colocarNaMao(no, objeto: objeto, posicoes: posicoes, alinharAntebraco: objeto.tipo == .halter)
+            colocarNaMao(no, objeto: objeto, posicoes: posicoes, eixoPerpendicular: objeto.tipo == .halter)
         case .barra, .puxador:
             colocarEntreOsPontos(no, objeto: objeto, posicoes: posicoes)
         }
@@ -110,17 +118,30 @@ enum AvatarObjetos {
         AvatarGeometria.orientarEixo(no, SIMD3<Float>(Float(b.x - a.x), Float(b.y - a.y), Float(b.z - a.z)))
     }
 
-    /// Halter/kettlebell na mao; o halter alinha com o antebraco (punho -> mao).
-    private static func colocarNaMao(_ no: SCNNode, objeto: ObjetoCena, posicoes: [Ponto: Vetor3], alinharAntebraco: Bool) {
+    /// Halter/kettlebell na mao. O halter tem a pegada atravessando a palma,
+    /// PERPENDICULAR ao antebraco (punho -> mao); o eixo do halter é o X do
+    /// mundo limpo do antebraco (ou o Z, se ficar ≈ 0).
+    private static func colocarNaMao(_ no: SCNNode, objeto: ObjetoCena, posicoes: [Ponto: Vetor3], eixoPerpendicular: Bool) {
         guard let mao = objeto.presoEm?.first, let posMao = posicoes[mao] else {
             if let posicao = objeto.posicao { no.position = posicao.scn }
             return
         }
         no.position = posMao.scn
-        guard alinharAntebraco else { return }
+        guard eixoPerpendicular else { return }
         let punho = mao == .maoE ? Ponto.punhoE : Ponto.punhoD
         guard let posPunho = posicoes[punho] else { return }
-        let eixo = SIMD3<Float>(Float(posMao.x - posPunho.x), Float(posMao.y - posPunho.y), Float(posMao.z - posPunho.z))
-        if simd_length(eixo) > 1e-6 { AvatarGeometria.orientarEixo(no, eixo) }
+        let antebraco = SIMD3<Float>(Float(posMao.x - posPunho.x), Float(posMao.y - posPunho.y), Float(posMao.z - posPunho.z))
+        guard simd_length(antebraco) > 1e-6 else { return }
+        let unidade = antebraco / simd_length(antebraco)
+        let eixo = perpendicular(unidade, ao: SIMD3<Float>(1, 0, 0)) ?? perpendicular(unidade, ao: SIMD3<Float>(0, 0, 1))
+        if let eixo { AvatarGeometria.orientarEixo(no, eixo) }
+    }
+
+    /// Componente de `candidato` perpendicular a `unidade`, normalizada; nil
+    /// se o candidato for quase paralelo (aí quem chama tenta outro eixo).
+    private static func perpendicular(_ unidade: SIMD3<Float>, ao candidato: SIMD3<Float>) -> SIMD3<Float>? {
+        var resto = candidato - unidade * simd_dot(unidade, candidato)
+        guard simd_length(resto) > 1e-4 else { return nil }
+        return resto / simd_length(resto)
     }
 }
