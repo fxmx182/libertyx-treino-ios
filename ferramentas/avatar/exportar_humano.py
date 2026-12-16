@@ -17,12 +17,51 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 if AQUI not in sys.path:
     sys.path.insert(0, AQUI)
 
+import bmesh
 import bpy
 
 from util_humanos import CACHE, RAIZ
 
 TEX = 1024  # limite de lado das texturas (pedido da tarefa)
 PASTA_ASSETS = os.path.join(RAIZ, "App", "Resources", "Avatar.scnassets")
+
+
+GRUPO_CORPO = "body"  # os vertices que de fato formam o corpo (o resto e auxiliar)
+
+
+def limpa_vertices(corpo):
+    """Apaga do `Human` os vertices de fora do `body` e os dos grupos `Delete.*`.
+
+    A geometria auxiliar do MPFB (HelperGeometry, JointCubes, helper-skirt,
+    helper-tights, helper-hair e os joint-*) mora na MESMA malha do corpo,
+    escondida no Blender pelos modificadores MASK com `invert`; sem eles o .dae
+    leva tudo (a "saia" marrom, a "peruca" e os cubos). Os vertices dos grupos
+    `Delete.<roupa>` sao a pele que fica embaixo da roupa e do sapato. Roda em
+    memoria: o .blend de origem nao e salvo.
+    """
+    malha = corpo.data
+    antes = len(malha.vertices)
+    indices = {grupo.index: grupo.name for grupo in corpo.vertex_groups}
+    apaga, sem_peso, fora = set(), 0, 0
+    for vertice in malha.vertices:
+        nomes = {indices[peso.group] for peso in vertice.groups if peso.weight > 0.0}
+        if not nomes:
+            sem_peso += 1
+        elif GRUPO_CORPO not in nomes:
+            fora += 1
+        if GRUPO_CORPO not in nomes or any(n.startswith("Delete.") for n in nomes):
+            apaga.add(vertice.index)
+    bpy.context.view_layer.objects.active = corpo
+    corpo.select_set(True)
+    bpy.ops.object.mode_set(mode="EDIT")
+    malha_bmesh = bmesh.from_edit_mesh(malha)
+    malha_bmesh.verts.ensure_lookup_table()
+    bmesh.ops.delete(malha_bmesh, geom=[malha_bmesh.verts[i] for i in apaga],
+                     context="VERTS")
+    bmesh.update_edit_mesh(malha)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    print(f"VERTICES {corpo.name}: {antes} -> {len(malha.vertices)} "
+          f"(fora do body={fora}, sem peso={sem_peso}, Delete.*={len(apaga) - fora - sem_peso})")
 
 
 def apaga_helpers():
@@ -119,11 +158,22 @@ def exporta_dae(rig, objetos):
     print(f"DAE {caminho} OSSOS={len(rig.data.bones)}")
 
 
+def corpo_de(objetos):
+    """A malha do corpo: a que tem o grupo `body` (o `Human` do MPFB)."""
+    corpo = next((obj for obj in objetos
+                  if any(g.name == GRUPO_CORPO for g in obj.vertex_groups)), None)
+    if corpo is None:
+        raise SystemExit("nenhuma malha com o grupo 'body'")
+    return corpo
+
+
 def main():
     argumentos = sys.argv[sys.argv.index("--") + 1:]
     sexo = argumentos[0]
     bpy.ops.wm.open_mainfile(filepath=os.path.join(CACHE, f"humano-{sexo}.blend"))
     apaga_helpers()
+    objetos = [obj for obj in bpy.data.objects if obj.type == "MESH"]
+    limpa_vertices(corpo_de(objetos))
     limpa_modificadores()
     objetos = [obj for obj in bpy.data.objects if obj.type == "MESH"]
     rig = next(obj for obj in bpy.data.objects if obj.type == "ARMATURE")
