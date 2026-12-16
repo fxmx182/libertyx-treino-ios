@@ -1,0 +1,62 @@
+{
+  "id": "levantamento-terra",
+  "nome": "Levantamento terra",
+  "musculosPrimarios": ["gluteos", "posteriores"],
+  "musculosSecundarios": ["quadriceps", "lombar", "abdomen", "trapezio"],
+  "equipamentos": ["barra"],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique com a barra no chão, encostada nas canelas, pés na largura do quadril.",
+    "Abaixe o quadril e segure a barra com os braços estendidos e as costas retas.",
+    "Empurre o chão com os pés e suba o tronco estendendo quadril e joelhos.",
+    "Termine em pé, com quadril e joelhos estendidos, sem jogar o tronco para trás.",
+    "Desça a barra controlada, empurrando o quadril para trás, até apoiá-la no chão."
+  ],
+  "dicas": [
+    "Costas retas o movimento todo, nunca arredondadas.",
+    "A barra sobe colada nas pernas, em linha reta vertical.",
+    "Empurre o chão com os pés em vez de puxar com a coluna.",
+    "Desça mais devagar do que subiu."
+  ],
+  "errosComuns": [
+    "Arredondar a lombar na descida.",
+    "Jogar o quadril para frente e virar um agachamento.",
+    "Dobrar os braços e puxar com as mãos.",
+    "Jogar o tronco para trás no topo."
+  ],
+  "respiracao": "Inspire fundo antes de puxar e expire na subida.",
+  "animacao": {
+    "duracao": 3.5,
+    "espelhar": true,
+    "ancora": "pes",
+    "quadros": [
+      {
+        "t": 0,
+        "articulacoes": {
+          "coxaE": [52, 10, 15], "joelhoE": [48], "tornozeloE": [0],
+          "coluna": [55], "peito": [55],
+          "ombroE": [0, 5, 0], "cotoveloE": [3]
+        }
+      },
+      {
+        "t": 0.45,
+        "articulacoes": {
+          "coxaE": [5, 10, 15], "joelhoE": [8], "tornozeloE": [3],
+          "coluna": [3], "peito": [3],
+          "ombroE": [0, 5, 0], "cotoveloE": [3]
+        }
+      },
+      {
+        "t": 1,
+        "articulacoes": {
+          "coxaE": [52, 10, 15], "joelhoE": [48], "tornozeloE": [0],
+          "coluna": [55], "peito": [55],
+          "ombroE": [0, 5, 0], "cotoveloE": [3]
+        }
+      }
+    ],
+    "objetos": [
+      { "tipo": "barra", "presoEm": ["maoE", "maoD"] }
+    ]
+  }
+}

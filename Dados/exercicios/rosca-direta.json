@@ -1,0 +1,61 @@
+{
+  "id": "rosca-direta",
+  "nome": "Rosca direta",
+  "musculosPrimarios": ["biceps"],
+  "musculosSecundarios": ["antebraco"],
+  "equipamentos": ["barra"],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique em pe, segure a barra com as maos na largura dos ombros e os bracos estendidos.",
+    "Cole os cotovelos ao corpo e trave os bracos.",
+    "Flexione os cotovelos e suba a barra ate a altura dos ombros.",
+    "Desça a barra devagar ate os bracos quase esticarem."
+  ],
+  "dicas": [
+    "Cotovelos parados, apontando para o chao.",
+    "So os cotovelos dobram; o tronco fica imóvel.",
+    "Desca mais devagar do que subiu.",
+    "Aperte o biceps no topo, sem pressa."
+  ],
+  "errosComuns": [
+    "Balançar o tronco para subir a barra.",
+    "Abrir os cotovelos para os lados.",
+    "Move o braco para frente junto com a barra.",
+    "Deixar a barra cair na descida."
+  ],
+  "respiracao": "Inspire ao descer a barra e expire ao subir.",
+  "animacao": {
+    "duracao": 3.0,
+    "espelhar": true,
+    "ancora": "pes",
+    "quadros": [
+      {
+        "t": 0,
+        "articulacoes": {
+          "coxaE": [5, 12, 12], "joelhoE": [8], "tornozeloE": [3],
+          "coluna": [3], "peito": [3],
+          "ombroE": [0, 8, 0], "cotoveloE": [5]
+        }
+      },
+      {
+        "t": 0.45,
+        "articulacoes": {
+          "coxaE": [5, 12, 12], "joelhoE": [8], "tornozeloE": [3],
+          "coluna": [3], "peito": [3],
+          "ombroE": [0, 8, 0], "cotoveloE": [140]
+        }
+      },
+      {
+        "t": 1,
+        "articulacoes": {
+          "coxaE": [5, 12, 12], "joelhoE": [8], "tornozeloE": [3],
+          "coluna": [3], "peito": [3],
+          "ombroE": [0, 8, 0], "cotoveloE": [5]
+        }
+      }
+    ],
+    "objetos": [
+      { "tipo": "barra", "presoEm": ["maoE", "maoD"] }
+    ]
+  }
+}

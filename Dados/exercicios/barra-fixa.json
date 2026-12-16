@@ -1,0 +1,63 @@
+{
+  "id": "barra-fixa",
+  "nome": "Barra fixa",
+  "musculosPrimarios": ["costas"],
+  "musculosSecundarios": ["biceps", "trapezio", "abdomen"],
+  "equipamentos": ["barraFixa"],
+  "nivel": "avancado",
+  "execucao": [
+    "Segure a barra com as maos mais abertas que os ombros, palmas para frente.",
+    "Penda-se com os bracos estendidos e os pes juntos, sem impulso.",
+    "Puxe o corpo com as costas, levando os cotovelos para baixo e para os lados.",
+    "Suba ate o queixo ficar acima da barra.",
+    "Desça controlado ate os bracos quase esticarem."
+  ],
+  "dicas": [
+    "Escapulas para baixo e peito aberto em todo o movimento.",
+    "Pes juntos e parados, sem balançar as pernas.",
+    "Desca mais devagar do que subiu.",
+    "Aperte as esculas no topo, sem jogar a cabeca para frente."
+  ],
+  "errosComuns": [
+    "Balançar as pernas e o tronco para dar impulso.",
+    "Subir so com o braco, sem usar as costas.",
+    "Cotovelos abrindo para os lados sem controle.",
+    "Descar no fim do movimento, soltando a tensao."
+  ],
+  "respiracao": "Inspire ao descer e expire ao subir.",
+  "animacao": {
+    "duracao": 3.2,
+    "espelhar": true,
+    "ancora": "maos",
+    "posicaoAncora": [0, 2.25, 0],
+    "quadros": [
+      {
+        "t": 0,
+        "articulacoes": {
+          "coxaE": [3, 3, 5], "joelhoE": [6], "tornozeloE": [3],
+          "coluna": [3], "peito": [0],
+          "ombroE": [175, 12, 0], "cotoveloE": [8]
+        }
+      },
+      {
+        "t": 0.45,
+        "articulacoes": {
+          "coxaE": [3, 3, 5], "joelhoE": [6], "tornozeloE": [3],
+          "coluna": [5], "peito": [0],
+          "ombroE": [172, 12, 0], "cotoveloE": [115]
+        }
+      },
+      {
+        "t": 1,
+        "articulacoes": {
+          "coxaE": [3, 3, 5], "joelhoE": [6], "tornozeloE": [3],
+          "coluna": [3], "peito": [0],
+          "ombroE": [175, 12, 0], "cotoveloE": [8]
+        }
+      }
+    ],
+    "objetos": [
+      { "tipo": "barraFixa", "posicao": [0, 2.25, 0] }
+    ]
+  }
+}

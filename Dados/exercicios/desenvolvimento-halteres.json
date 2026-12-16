@@ -1,0 +1,63 @@
+{
+  "id": "desenvolvimento-halteres",
+  "nome": "Desenvolvimento de halteres",
+  "musculosPrimarios": ["ombros"],
+  "musculosSecundarios": ["triceps"],
+  "equipamentos": ["halter"],
+  "nivel": "intermediario",
+  "execucao": [
+    "Sentado ou em pe, segure um halter em cada mao, palmas para dentro.",
+    "Desca ate os halteres ficarem na altura dos ombros, antebracos na vertical.",
+    "Empurre para cima estendendo os cotovelos.",
+    "Termine com os bracos quase estendidos acima da cabeca.",
+    "Desca controlado ate a altura dos ombros."
+  ],
+  "dicas": [
+    "Costas retas o movimento todo, sem empinar a lombar.",
+    "Cotovelos apontando para frente, na linha dos ombros.",
+    "Desca mais devagar do que subiu.",
+    "Abdome contra para o tronco nao jogar para tras."
+  ],
+  "errosComuns": [
+    "Empinar a lombar para levar o halter mais alto.",
+    "Descer os halteres abaixo da linha dos ombros.",
+    "Jogar a cabeca para frente na subida.",
+    "Usar peso grande demais e perder a forma."
+  ],
+  "respiracao": "Inspire na descida e expire na subida.",
+  "animacao": {
+    "duracao": 3.0,
+    "espelhar": true,
+    "ancora": "pes",
+    "quadros": [
+      {
+        "t": 0,
+        "articulacoes": {
+          "coxaE": [5, 12, 12], "joelhoE": [8], "tornozeloE": [3],
+          "coluna": [0], "peito": [0],
+          "ombroE": [-20, 20, 0], "cotoveloE": [140]
+        }
+      },
+      {
+        "t": 0.4,
+        "articulacoes": {
+          "coxaE": [5, 12, 12], "joelhoE": [8], "tornozeloE": [3],
+          "coluna": [5], "peito": [0],
+          "ombroE": [170, 15, 0], "cotoveloE": [15]
+        }
+      },
+      {
+        "t": 1,
+        "articulacoes": {
+          "coxaE": [5, 12, 12], "joelhoE": [8], "tornozeloE": [3],
+          "coluna": [0], "peito": [0],
+          "ombroE": [-20, 20, 0], "cotoveloE": [140]
+        }
+      }
+    ],
+    "objetos": [
+      { "tipo": "halter", "presoEm": ["maoE"] },
+      { "tipo": "halter", "presoEm": ["maoD"] }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "remada-curvada",
+  "nome": "Remada curvada",
+  "musculosPrimarios": ["costas"],
+  "musculosSecundarios": ["biceps", "lombar", "trapezio"],
+  "equipamentos": ["barra"],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique em pe, segure a barra com as maos um pouco mais abertas que os ombros.",
+    "Empurre o quadril para tras e incline o tronco, joelhos semiflexionados.",
+    "Mantenha as costas retas e o tronco parado o movimento todo.",
+    "Puxe a barra com os cotovelos para tras, ate a barra ficar perto da barriga.",
+    "Desça a barra controlada ate os bracos esticarem."
+  ],
+  "dicas": [
+    "O tronco nao se mexe: so cotovelos e maos trabalham.",
+    "Cotovelos rentes ao corpo, apontando para tras.",
+    "Aperte as escapulas no final do movimento.",
+    "Desca mais devagar do que subiu."
+  ],
+  "errosComuns": [
+    "Arredondar a lombar.",
+    "Içar o tronco a cada repeticao.",
+    "Puxar com o braco antes de a barra se mover.",
+    "Abrir os cotovelos para os lados."
+  ],
+  "respiracao": "Inspire ao descer a barra e expire ao puxar.",
+  "animacao": {
+    "duracao": 3.0,
+    "espelhar": true,
+    "ancora": "pes",
+    "quadros": [
+      {
+        "t": 0,
+        "articulacoes": {
+          "coxaE": [20, 12, 12], "joelhoE": [20], "tornozeloE": [5],
+          "coluna": [40], "peito": [35],
+          "ombroE": [0, 5, 0], "cotoveloE": [5]
+        }
+      },
+      {
+        "t": 0.45,
+        "articulacoes": {
+          "coxaE": [20, 12, 12], "joelhoE": [20], "tornozeloE": [5],
+          "coluna": [40], "peito": [35],
+          "ombroE": [-55, 10, 0], "cotoveloE": [110]
+        }
+      },
+      {
+        "t": 1,
+        "articulacoes": {
+          "coxaE": [20, 12, 12], "joelhoE": [20], "tornozeloE": [5],
+          "coluna": [40], "peito": [35],
+          "ombroE": [0, 5, 0], "cotoveloE": [5]
+        }
+      }
+    ],
+    "objetos": [
+      { "tipo": "barra", "presoEm": ["maoE", "maoD"] }
+    ]
+  }
+}

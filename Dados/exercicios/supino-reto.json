@@ -1,0 +1,69 @@
+{
+  "id": "supino-reto",
+  "nome": "Supino reto com barra",
+  "musculosPrimarios": ["peito"],
+  "musculosSecundarios": ["triceps", "ombros"],
+  "equipamentos": ["barra", "banco"],
+  "nivel": "intermediario",
+  "execucao": [
+    "Deite no banco com os olhos abaixo da barra e as costas bem apoiadas.",
+    "Segure a barra com as maos um pouco mais abertas que os ombros.",
+    "Tire a barra do suporte e pare com ela acima do peito.",
+    "Desça a barra encostando na linha do mamilo, com os antebracos na vertical.",
+    "Empurre para cima estendendo os cotovelos ate a barra ficar acima dos ombros."
+  ],
+  "dicas": [
+    "Escapulas juntas e peito aberto o movimento todo.",
+    "Cotovelos entre 45 e 75 graus do tronco, nunca a 90.",
+    "Desça a barra mais devagar do que subiu.",
+    "Mantenha o quadril e a parte de cima das costas colados no banco."
+  ],
+  "errosComuns": [
+    "Abrir os cotovelos a 90 graus, sobrecarregando o ombro.",
+    "Tirar o gluteo do banco para empurrar com o corpo.",
+    "Batida da barra no peito sem controle.",
+    "Subir a barra em arco, jogando-a para tras da cabeca."
+  ],
+  "respiracao": "Inspire na descida e expire na subida.",
+  "animacao": {
+    "duracao": 3.2,
+    "espelhar": true,
+    "ancora": "livre",
+    "quadros": [
+      {
+        "t": 0,
+        "raizPosicao": [0, 0.55, 0.15],
+        "raizRotacao": [-90, 0, 0],
+        "articulacoes": {
+          "coxaE": [-5, 12, 10], "joelhoE": [85],
+          "ombroE": [-45, 25, 0], "cotoveloE": [70],
+          "coluna": [0], "peito": [0]
+        }
+      },
+      {
+        "t": 0.4,
+        "raizPosicao": [0, 0.58, 0.10],
+        "raizRotacao": [-90, 0, 0],
+        "articulacoes": {
+          "coxaE": [-5, 12, 10], "joelhoE": [85],
+          "ombroE": [85, 20, 0], "cotoveloE": [5],
+          "coluna": [0], "peito": [0]
+        }
+      },
+      {
+        "t": 1,
+        "raizPosicao": [0, 0.55, 0.15],
+        "raizRotacao": [-90, 0, 0],
+        "articulacoes": {
+          "coxaE": [-5, 12, 10], "joelhoE": [85],
+          "ombroE": [-45, 25, 0], "cotoveloE": [70],
+          "coluna": [0], "peito": [0]
+        }
+      }
+    ],
+    "objetos": [
+      { "tipo": "banco", "posicao": [0, 0.45, 0.15] },
+      { "tipo": "barra", "presoEm": ["maoE", "maoD"] }
+    ]
+  }
+}

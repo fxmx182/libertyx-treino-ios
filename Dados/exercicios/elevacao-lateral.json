@@ -1,0 +1,63 @@
+{
+  "id": "elevacao-lateral",
+  "nome": "Elevacao lateral com halteres",
+  "musculosPrimarios": ["ombros"],
+  "musculosSecundarios": ["trapezio"],
+  "equipamentos": ["halter"],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique em pe, segure um halter em cada mao ao lado do corpo.",
+    "Cotovelos com uma leve flexao, parados em todo o movimento.",
+    "Suba os pelos lados ate os bracos ficarem na horizontal.",
+    "Pare na altura dos ombros, sem passar deles.",
+    "Desca os halteres devagar ate volta ao corpo."
+  ],
+  "dicas": [
+    "Suba so ate a linha dos ombros, nunca mais alto.",
+    "Cotovelos parados; quem move é o ombro.",
+    "Tronco reto e parado, olhando para frente.",
+    "Desca mais devagar do que subiu."
+  ],
+  "errosComuns": [
+    "Subir os bracos acima da linha dos ombros.",
+    "Balançar o tronco para usar impulso.",
+    "Dobrar o cotovelo e puxar com o antebraco.",
+    "Deixar os halteres cair na descida."
+  ],
+  "respiracao": "Inspire ao descer e expire ao subir.",
+  "animacao": {
+    "duracao": 3.0,
+    "espelhar": true,
+    "ancora": "pes",
+    "quadros": [
+      {
+        "t": 0,
+        "articulacoes": {
+          "coxaE": [5, 12, 12], "joelhoE": [8], "tornozeloE": [3],
+          "coluna": [3], "peito": [3],
+          "ombroE": [0, 5, 0], "cotoveloE": [15]
+        }
+      },
+      {
+        "t": 0.45,
+        "articulacoes": {
+          "coxaE": [5, 12, 12], "joelhoE": [8], "tornozeloE": [3],
+          "coluna": [3], "peito": [3],
+          "ombroE": [0, 85, 0], "cotoveloE": [15]
+        }
+      },
+      {
+        "t": 1,
+        "articulacoes": {
+          "coxaE": [5, 12, 12], "joelhoE": [8], "tornozeloE": [3],
+          "coluna": [3], "peito": [3],
+          "ombroE": [0, 5, 0], "cotoveloE": [15]
+        }
+      }
+    ],
+    "objetos": [
+      { "tipo": "halter", "presoEm": ["maoE"] },
+      { "tipo": "halter", "presoEm": ["maoD"] }
+    ]
+  }
+}

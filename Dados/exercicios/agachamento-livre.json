@@ -2,44 +2,56 @@
   "id": "agachamento-livre",
   "nome": "Agachamento Livre",
   "musculosPrimarios": ["quadriceps", "gluteos"],
-  "musculosSecundarios": ["posteriores", "lombar"],
+  "musculosSecundarios": ["posteriores", "lombar", "abdutores"],
   "equipamentos": ["barra"],
   "nivel": "intermediario",
   "execucao": [
-    "Pé na largura dos ombros, barra apoiada sobre os trapézios.",
-    "Empurre o quadril para trás e flexione joelhos e quadris.",
-    "Desça até as coxas ficarem paralelas ao chão.",
-    "Suba empurrando o chão com os pés."
+    "Fique com a barra apoiada sobre os trapézios, pegada um pouco mais aberta que os ombros.",
+    "Pés na largura dos ombros, dedos levemente para fora.",
+    "Empurre o quadril para trás e flexione joelhos e quadris ao mesmo tempo.",
+    "Desça até as coxas ficarem paralelas ao chão, com os calcanhares no chão.",
+    "Suba empurrando o chão com os pés, quadril e joelhos estendidos."
   ],
   "dicas": [
-    "Mantenha os calcanhares no chão o tempo todo.",
-    "Colunas neutra e olhar à frente.",
-    "Joelhos para fora, na direção dos pés."
+    "Joelhos apontando na direção dos pés, nunca para dentro.",
+    "Coluna neutra e olhar à frente o movimento todo.",
+    "Desça mais devagar do que subiu.",
+    "Respire fundo e segure o tronco rígido na descida."
   ],
   "errosComuns": [
     "Joelhos caindo para dentro.",
-    "Levantar o calcanhar.",
-    "Arredondar as costas."
+    "Levantar os calcanhares do chão.",
+    "Arredondar a lombar no fundo.",
+    "Subir primeiro o quadril, ficando o busto à frente."
   ],
-  "respiracao": "Inspire descendo e expire subindo.",
+  "respiracao": "Inspire na descida e expire na subida.",
   "animacao": {
-    "duracao": 4.0,
+    "duracao": 3.5,
     "espelhar": true,
     "ancora": "pes",
     "quadros": [
-      { "t": 0, "articulacoes": { "ombroE": [-40], "cotoveloE": [120] } },
       {
-        "t": 0.5,
+        "t": 0,
         "articulacoes": {
-          "coxaE": [80],
-          "joelhoE": [100],
-          "tornozeloE": [15],
-          "coluna": [20],
-          "ombroE": [-40],
-          "cotoveloE": [120]
+          "coxaE": [5, 15, 15], "joelhoE": [8], "tornozeloE": [5],
+          "coluna": [3], "peito": [3], "ombroE": [-20, 45, 0], "cotoveloE": [135]
         }
       },
-      { "t": 1, "articulacoes": { "ombroE": [-40], "cotoveloE": [120] } }
+      {
+        "t": 0.3125,
+        "articulacoes": {
+          "coxaE": [50, 15, 15], "joelhoE": [70], "tornozeloE": [20],
+          "coluna": [9], "peito": [9], "ombroE": [-20, 45, 0], "cotoveloE": [135]
+        }
+      },
+      {
+        "t": 0.625,
+        "articulacoes": {
+          "coxaE": [90, 15, 15], "joelhoE": [125], "tornozeloE": [30],
+          "coluna": [15], "peito": [15], "ombroE": [-20, 40, 0], "cotoveloE": [130]
+        }
+      },
+      { "t": 1 }
     ],
     "objetos": [
       { "tipo": "barra", "presoEm": ["maoE", "maoD"] }
