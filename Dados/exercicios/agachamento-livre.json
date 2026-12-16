@@ -1,0 +1,48 @@
+{
+  "id": "agachamento-livre",
+  "nome": "Agachamento Livre",
+  "musculosPrimarios": ["quadriceps", "gluteos"],
+  "musculosSecundarios": ["posteriores", "lombar"],
+  "equipamentos": ["barra"],
+  "nivel": "intermediario",
+  "execucao": [
+    "Pé na largura dos ombros, barra apoiada sobre os trapézios.",
+    "Empurre o quadril para trás e flexione joelhos e quadris.",
+    "Desça até as coxas ficarem paralelas ao chão.",
+    "Suba empurrando o chão com os pés."
+  ],
+  "dicas": [
+    "Mantenha os calcanhares no chão o tempo todo.",
+    "Colunas neutra e olhar à frente.",
+    "Joelhos para fora, na direção dos pés."
+  ],
+  "errosComuns": [
+    "Joelhos caindo para dentro.",
+    "Levantar o calcanhar.",
+    "Arredondar as costas."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "animacao": {
+    "duracao": 4.0,
+    "espelhar": true,
+    "ancora": "pes",
+    "quadros": [
+      { "t": 0, "articulacoes": { "ombroE": [-40], "cotoveloE": [120] } },
+      {
+        "t": 0.5,
+        "articulacoes": {
+          "coxaE": [80],
+          "joelhoE": [100],
+          "tornozeloE": [15],
+          "coluna": [20],
+          "ombroE": [-40],
+          "cotoveloE": [120]
+        }
+      },
+      { "t": 1, "articulacoes": { "ombroE": [-40], "cotoveloE": [120] } }
+    ],
+    "objetos": [
+      { "tipo": "barra", "presoEm": ["maoE", "maoD"] }
+    ]
+  }
+}

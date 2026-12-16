@@ -6,6 +6,22 @@ O avatar é o que ensina o usuário: **o movimento tem de mostrar a execução
 CORRETA**, como um bom personal trainer demonstraria. Este é o critério mais
 importante da tarefa.
 
+## Antes de tudo: melhorar a prévia (`ferramentas/previa.py`)
+
+Hoje o boneco sai minúsculo (eixos fixos de −2 a 2 m). Mude para:
+- limites calculados pela caixa que envolve TODOS os pontos e objetos de
+  todos os quadros, com 0,15 m de margem, a mesma em todos os quadros da
+  linha, e sempre incluindo o chão (y = 0);
+- figura maior (cada quadro com ~3 polegadas de altura, dpi 110), sem
+  marcas de eixo repetidas (só no primeiro quadro de cada linha);
+- linhas mais grossas (3 px), articulações como pontos, e a cabeça com um
+  traço curto apontando para onde o rosto olha (de `cabeca` para a frente),
+  para dar para ver se o avatar está de frente ou de costas;
+- barra desenhada como uma linha de 1,8 m centrada no meio das mãos (não só
+  entre as mãos), com um círculo de raio 0,22 m em cada ponta na vista de
+  lado só quando estiver de perfil (na vista de lado a anilha aparece como
+  círculo em volta do centro da barra).
+
 ## Os 8 exercícios
 
 | id | nome | âncora | objetos |

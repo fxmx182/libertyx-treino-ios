@@ -5,3 +5,4 @@ logs/
 *.ipa
 build/
 *.xcodeproj/
+previas/
