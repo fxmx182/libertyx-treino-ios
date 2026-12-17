@@ -46,7 +46,7 @@ final class CatalogoTests: XCTestCase {
         let catalogo = try Catalogo.carregar(pasta: pastaExercicios())
         let exercicio = try XCTUnwrap(catalogo.exercicio(id: "agachamento-livre"))
         XCTAssertEqual(exercicio.nome, "Agachamento livre")
-        XCTAssertEqual(exercicio.animacao.validar(), [])
+        XCTAssertEqual(exercicio.animacao?.validar(), [])
         XCTAssertEqual(catalogo.buscar(texto: "agachamento livre").map(\.id), ["agachamento-livre"])
     }
 }

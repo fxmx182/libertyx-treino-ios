@@ -85,10 +85,11 @@ final class ProporcoesTests: XCTestCase {
         for nome in nomes {
             let dados = try Data(contentsOf: exercicios.appendingPathComponent("\(nome).json"))
             let exercicio = try JSONDecoder().decode(Exercicio.self, from: dados)
+            let animacao = try XCTUnwrap(exercicio.animacao, "\(nome) precisa de animação")
             for sexo in ["padrao", "mulher", "homem"] {
                 let corpo = sexo == "padrao" ? Proporcoes.padrao
                     : try Proporcoes.carregar(url: pasta.appendingPathComponent("proporcoes-\(sexo).json"))
-                XCTAssertEqual(exercicio.animacao.validar(esqueleto: Esqueleto(proporcoes: corpo)), [],
+                XCTAssertEqual(animacao.validar(esqueleto: Esqueleto(proporcoes: corpo)), [],
                                "\(nome)/\(sexo) tem problemas")
             }
         }

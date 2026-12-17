@@ -23,8 +23,9 @@ final class ArquivosExerciciosTests: XCTestCase {
             let dados = try Data(contentsOf: pasta.appendingPathComponent("\(nome).json"))
             let exercicio = try JSONDecoder().decode(Exercicio.self, from: dados)
             XCTAssertEqual(exercicio.id, nome, "id de \(nome).json nao confere")
-            XCTAssertGreaterThanOrEqual(exercicio.animacao.quadros.count, 2, "\(nome) precisa de 2 quadros")
-            XCTAssertEqual(exercicio.animacao.validar(), [], "\(nome) tem problemas de validacao")
+            let animacao = try XCTUnwrap(exercicio.animacao, "\(nome) precisa de animação")
+            XCTAssertGreaterThanOrEqual(animacao.quadros.count, 2, "\(nome) precisa de 2 quadros")
+            XCTAssertEqual(animacao.validar(), [], "\(nome) tem problemas de validacao")
         }
     }
 }

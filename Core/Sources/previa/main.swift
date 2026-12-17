@@ -34,17 +34,22 @@ do {
     falhar("não foi possível ler \(caminho.lastPathComponent): \(error.localizedDescription)")
 }
 
+// A prévia precisa da animação; exercício sem ela não tem o que desenhar.
+guard let animacao = exercicio.animacao else {
+    falhar("\(caminho.lastPathComponent): o exercício não tem animação")
+}
+
 var quadrosJson: [[String: Any]] = []
 for i in 0..<numeroQuadros {
     let fracao = Double(i) / Double(numeroQuadros)
-    let instante = fracao * exercicio.animacao.duracao
-    let posicoes = exercicio.animacao.posicoes(em: instante, esqueleto: esqueleto)
+    let instante = fracao * animacao.duracao
+    let posicoes = animacao.posicoes(em: instante, esqueleto: esqueleto)
     var pontosJson: [String: [Double]] = [:]
     for (ponto, posicao) in posicoes {
         pontosJson[ponto.rawValue] = [posicao.x, posicao.y, posicao.z]
     }
     var objetosJson: [[String: Any]] = []
-    for objeto in exercicio.animacao.objetos {
+    for objeto in animacao.objetos {
         var alvos: [Vetor3] = []
         if let presos = objeto.presoEm, !presos.isEmpty {
             alvos = presos.map { posicoes[$0]! }
@@ -62,7 +67,7 @@ for i in 0..<numeroQuadros {
 let saida: [String: Any] = [
     "id": exercicio.id,
     "nome": exercicio.nome,
-    "problemas": exercicio.animacao.validar(esqueleto: esqueleto),
+    "problemas": animacao.validar(esqueleto: esqueleto),
     "segmentos": Esqueleto.segmentos.map { [$0.0.rawValue, $0.1.rawValue] },
     "quadros": quadrosJson,
 ]
