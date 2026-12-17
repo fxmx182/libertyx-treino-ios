@@ -1,0 +1,33 @@
+{
+  "id": "crossover-alto",
+  "nome": "Crossover na polia alta",
+  "musculosPrimarios": [
+    "peito"
+  ],
+  "musculosSecundarios": [
+    "ombros"
+  ],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique entre duas polias altas, um pé a frente do outro e o tronco um pouco inclinado.",
+    "Segure as manetes com as palmas para frente, braços estendidos ao lado do corpo.",
+    "Junte os braços na frente do abdômen em arco.",
+    "Volte controlando até os braços ficarem na linha do ombro."
+  ],
+  "dicas": [
+    "Polias ACIMA da cabeça: o foco e a parte de baixo do peitoral.",
+    "Cotovelos semiflexionados e fixos.",
+    "Fechando o movimento, pense em juntar o peitoral, não a mão."
+  ],
+  "errosComuns": [
+    "Puxar com o braço e deixar o peitoral de fora.",
+    "Inclinar o tronco demais e usar as costas.",
+    "Voltar rápido sem tensão."
+  ],
+  "respiracao": "Inspire voltando e expire juntando os braços.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

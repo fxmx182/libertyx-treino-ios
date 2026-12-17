@@ -1,0 +1,34 @@
+{
+  "id": "roda-abdominal",
+  "nome": "Roda abdominal",
+  "musculosPrimarios": [
+    "abdomen"
+  ],
+  "musculosSecundarios": [
+    "costas",
+    "ombros"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "avancado",
+  "execucao": [
+    "Apoie joelhos e mãos no chão com a roda na frente.",
+    "Enrole a coluna avançando a roda para frente, corpo em prancha.",
+    "Avance só até onde o abdômen segura a lombar.",
+    "Volte puxando com o abdômen até a posição inicial."
+  ],
+  "dicas": [
+    "Comece com pouco avanço e aumente aos poucos.",
+    "Lombar neutra: se arquear, reduza a amplitude.",
+    "Expire na ida, quando o abdômen estica."
+  ],
+  "errosComuns": [
+    "Avançar demais e arquear a lombar.",
+    "Deixar os joelhos saírem do chão.",
+    "Voltar com o impulso dos braços."
+  ],
+  "respiracao": "Expire na ida e inspire na volta.",
+  "seriesPadrao": 3,
+  "repeticoes": "6–10"
+}

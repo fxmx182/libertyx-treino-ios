@@ -1,0 +1,35 @@
+{
+  "id": "remada-baixa",
+  "nome": "Remada baixa na polia",
+  "musculosPrimarios": [
+    "costas"
+  ],
+  "musculosSecundarios": [
+    "biceps",
+    "lombar",
+    "antebraco"
+  ],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente-se no banco de frente para a polia baixa, joelhos flexionados e tronco ereto.",
+    "Segure a barra com as mãos um pouco mais fechadas que os ombros.",
+    "Puxe a barra até o abdômen, juntando as escápulas.",
+    "Volte devagar até os braços estenderem."
+  ],
+  "dicas": [
+    "Tronco parado: quem move é o cotovelo.",
+    "Barra desliza na linha do abdômen.",
+    "Peito aberto, ombros para baixo."
+  ],
+  "errosComuns": [
+    "Balançar o tronco para frente e para trás.",
+    "Puxar até o peito, mudando o exercício.",
+    "Deixar os ombros subirem na subida."
+  ],
+  "respiracao": "Inspire voltando e expire puxando.",
+  "seriesPadrao": 4,
+  "repeticoes": "8–12"
+}

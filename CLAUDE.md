@@ -43,4 +43,6 @@ código). Para listar arquivos: `find Core App Dados ferramentas tarefas -type f
 - `ferramentas/blender.sh script.py args` — Blender 4.2 sem janela (avatar humano).
 - `ferramentas/quadros.sh Dados/exercicios/x.json 48` — posições das juntas por
   quadro em `.cache-avatar/quadros/<id>.json`.
+- `ferramentas/acentuar.py` — mostra palavras sem acento nos JSON de exercícios
+  (`--gravar` corrige). Todo texto do app e dos dados é pt-BR COM acento.
 - `externos/` é só leitura (Blender e recursos baixados); não liste a pasta toda.

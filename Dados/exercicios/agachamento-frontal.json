@@ -1,0 +1,35 @@
+{
+  "id": "agachamento-frontal",
+  "nome": "Agachamento frontal",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "abdomen",
+    "lombar"
+  ],
+  "equipamentos": [
+    "barra"
+  ],
+  "nivel": "avancado",
+  "execucao": [
+    "Apoie a barra na frente do pescoço, segurada pelos dedos com os cotovelos altos.",
+    "Fique em pé com os pés na largura dos ombros e os pontas um pouco para fora.",
+    "Desça empurrando o quadril para trás, cotovelos altos.",
+    "Suba estendendo quadril e joelhos, respiração presa."
+  ],
+  "dicas": [
+    "Cotovelos altos o movimento todo: se caírem, a barra desce.",
+    "Desça até a coxa ficar paralela ao chão ou um pouco abaixo.",
+    "Calcanhares no chão o tempo todo."
+  ],
+  "errosComuns": [
+    "Cotovelo baixo, jogando o tronco para frente.",
+    "Arredondar a lombar na parte de baixo.",
+    "Subir nos dedos do pé."
+  ],
+  "respiracao": "Inspire na descida, prenda e expire na subida.",
+  "seriesPadrao": 3,
+  "repeticoes": "5–8"
+}

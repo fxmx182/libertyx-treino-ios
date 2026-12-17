@@ -26,6 +26,22 @@ final class SessaoDeExercicioSeriesTests: XCTestCase {
         XCTAssertEqual(sessao.resumo.series, 1)
     }
 
+    func testMudarParaBaixoEmSerieTerminaAExercicio() {
+        var sessao = SessaoDeExercicio(exercicioID: "x", totalDeSeries: 4, descanso: 60)
+        sessao.concluirSerie(repeticoes: 10, em: t0)
+        sessao.pularDescanso(em: t0.addingTimeInterval(1))
+        sessao.concluirSerie(repeticoes: 10, em: t0.addingTimeInterval(2))
+        sessao.pularDescanso(em: t0.addingTimeInterval(3))
+        XCTAssertEqual(sessao.fase, .emSerie, "voltou a fazer a serie 3")
+
+        sessao.mudarTotalDeSeries(2, em: t0.addingTimeInterval(4))
+        XCTAssertEqual(sessao.totalDeSeries, 2)
+        XCTAssertEqual(sessao.fase, .realizado)
+        XCTAssertEqual(sessao.fim, t0.addingTimeInterval(4))
+        XCTAssertNil(sessao.fimDoDescanso)
+        XCTAssertEqual(sessao.resumo.series, 2)
+    }
+
     func testMudarNuncaAbaixoDasSeriesFeitas() {
         var sessao = SessaoDeExercicio(exercicioID: "x", totalDeSeries: 3, descanso: 60)
         sessao.concluirSerie(repeticoes: 10, em: t0)

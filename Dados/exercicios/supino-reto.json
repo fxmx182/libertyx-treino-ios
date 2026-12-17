@@ -1,9 +1,17 @@
 {
   "id": "supino-reto",
   "nome": "Supino reto com barra",
-  "musculosPrimarios": ["peito"],
-  "musculosSecundarios": ["triceps", "ombros"],
-  "equipamentos": ["barra", "banco"],
+  "musculosPrimarios": [
+    "peito"
+  ],
+  "musculosSecundarios": [
+    "triceps",
+    "ombros"
+  ],
+  "equipamentos": [
+    "barra",
+    "banco"
+  ],
   "nivel": "intermediario",
   "execucao": [
     "Deite no banco com os olhos abaixo da barra e as costas bem apoiadas.",
@@ -15,16 +23,16 @@
   "dicas": [
     "Escápulas juntas e peito aberto o movimento todo.",
     "Cotovelos entre 45 e 75 graus do tronco, nunca a 90.",
-    "Desça a barra mais devagar do que subiu.",
-    "Mantenha o quadril e a parte de cima das costas colados no banco."
+    "Desça a barra mais devagar do que subiu."
   ],
   "errosComuns": [
     "Abrir os cotovelos a 90 graus, sobrecarregando o ombro.",
     "Tirar o glúteo do banco para empurrar com o corpo.",
-    "Quicar a barra no peito.",
-    "Subir a barra em arco, jogando-a para trás da cabeça."
+    "Quicar a barra no peito."
   ],
   "respiracao": "Inspire na descida e expire na subida.",
+  "seriesPadrao": 4,
+  "repeticoes": "8–12",
   "animacao": {
     "duracao": 3.2,
     "espelhar": true,
@@ -32,38 +40,159 @@
     "quadros": [
       {
         "t": 0,
-        "raizPosicao": [0, 0.51, 0.15],
-        "raizRotacao": [-90, 0, 0],
+        "raizPosicao": [
+          0,
+          0.51,
+          0.15
+        ],
+        "raizRotacao": [
+          -90,
+          0,
+          0
+        ],
         "articulacoes": {
-          "coxaE": [-5, 12, 10], "joelhoE": [85], "tornozeloE": [0],
-          "coluna": [0], "peito": [0]
+          "coxaE": [
+            -5,
+            12,
+            10
+          ],
+          "joelhoE": [
+            85
+          ],
+          "tornozeloE": [
+            0
+          ],
+          "coluna": [
+            0
+          ],
+          "peito": [
+            0
+          ]
         },
-        "alvos": { "maoE": { "posicao": [0.28, 0.61, -0.22], "cotovelo": [0.35, -0.45, -0.83] } }
+        "alvos": {
+          "maoE": {
+            "posicao": [
+              0.28,
+              0.61,
+              -0.22
+            ],
+            "cotovelo": [
+              0.35,
+              -0.45,
+              -0.83
+            ]
+          }
+        }
       },
       {
         "t": 0.5,
-        "raizPosicao": [0, 0.51, 0.15],
-        "raizRotacao": [-90, 0, 0],
+        "raizPosicao": [
+          0,
+          0.51,
+          0.15
+        ],
+        "raizRotacao": [
+          -90,
+          0,
+          0
+        ],
         "articulacoes": {
-          "coxaE": [-5, 12, 10], "joelhoE": [85], "tornozeloE": [0],
-          "coluna": [0], "peito": [0]
+          "coxaE": [
+            -5,
+            12,
+            10
+          ],
+          "joelhoE": [
+            85
+          ],
+          "tornozeloE": [
+            0
+          ],
+          "coluna": [
+            0
+          ],
+          "peito": [
+            0
+          ]
         },
-        "alvos": { "maoE": { "posicao": [0.28, 1.13, -0.34], "cotovelo": [0.35, -0.45, -0.83] } }
+        "alvos": {
+          "maoE": {
+            "posicao": [
+              0.28,
+              1.13,
+              -0.34
+            ],
+            "cotovelo": [
+              0.35,
+              -0.45,
+              -0.83
+            ]
+          }
+        }
       },
       {
         "t": 1,
-        "raizPosicao": [0, 0.51, 0.15],
-        "raizRotacao": [-90, 0, 0],
+        "raizPosicao": [
+          0,
+          0.51,
+          0.15
+        ],
+        "raizRotacao": [
+          -90,
+          0,
+          0
+        ],
         "articulacoes": {
-          "coxaE": [-5, 12, 10], "joelhoE": [85], "tornozeloE": [0],
-          "coluna": [0], "peito": [0]
+          "coxaE": [
+            -5,
+            12,
+            10
+          ],
+          "joelhoE": [
+            85
+          ],
+          "tornozeloE": [
+            0
+          ],
+          "coluna": [
+            0
+          ],
+          "peito": [
+            0
+          ]
         },
-        "alvos": { "maoE": { "posicao": [0.28, 0.61, -0.22], "cotovelo": [0.35, -0.45, -0.83] } }
+        "alvos": {
+          "maoE": {
+            "posicao": [
+              0.28,
+              0.61,
+              -0.22
+            ],
+            "cotovelo": [
+              0.35,
+              -0.45,
+              -0.83
+            ]
+          }
+        }
       }
     ],
     "objetos": [
-      { "tipo": "banco", "posicao": [0, 0.39, -0.10] },
-      { "tipo": "barra", "presoEm": ["maoE", "maoD"] }
+      {
+        "tipo": "banco",
+        "posicao": [
+          0,
+          0.39,
+          -0.1
+        ]
+      },
+      {
+        "tipo": "barra",
+        "presoEm": [
+          "maoE",
+          "maoD"
+        ]
+      }
     ]
   }
 }

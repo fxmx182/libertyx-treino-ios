@@ -1,0 +1,32 @@
+{
+  "id": "rosca-de-punho",
+  "nome": "Rosca de punho",
+  "musculosPrimarios": [
+    "antebraco"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "halter",
+    "banco"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Apoie o antebraço na coxa ou no banco, com a mão para cima segurando o halter.",
+    "Flexione o punho subindo o halter.",
+    "Segure um instante no topo.",
+    "Desça devagar até o punho alongar."
+  ],
+  "dicas": [
+    "O punho é quem move; o antebraço fica apoiado.",
+    "Amplitude completa: desça até sentir o alongamento.",
+    "Peso leve."
+  ],
+  "errosComuns": [
+    "Mover o braço inteiro em vez do punho.",
+    "Amplitude curta.",
+    "Peso pesado que força o punho."
+  ],
+  "respiracao": "Respire de forma normal e constante.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–20"
+}

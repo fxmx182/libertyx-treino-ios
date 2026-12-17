@@ -1,9 +1,18 @@
 {
   "id": "agachamento-livre",
   "nome": "Agachamento livre",
-  "musculosPrimarios": ["quadriceps", "gluteos"],
-  "musculosSecundarios": ["posteriores", "lombar", "adutores"],
-  "equipamentos": ["barra"],
+  "musculosPrimarios": [
+    "quadriceps",
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "posteriores",
+    "lombar",
+    "adutores"
+  ],
+  "equipamentos": [
+    "barra"
+  ],
   "nivel": "intermediario",
   "execucao": [
     "Fique com a barra apoiada sobre os trapézios, pegada um pouco mais aberta que os ombros.",
@@ -15,16 +24,16 @@
   "dicas": [
     "Joelhos apontando na direção dos pés, nunca para dentro.",
     "Coluna neutra e olhar à frente o movimento todo.",
-    "Desça mais devagar do que subiu.",
-    "Respire fundo e segure o tronco rígido na descida."
+    "Desça mais devagar do que subiu."
   ],
   "errosComuns": [
     "Joelhos caindo para dentro.",
     "Levantar os calcanhares do chão.",
-    "Arredondar a lombar no fundo.",
-    "Subir primeiro o quadril, ficando o busto à frente."
+    "Arredondar a lombar no fundo."
   ],
   "respiracao": "Inspire na descida e expire na subida.",
+  "seriesPadrao": 4,
+  "repeticoes": "5–8",
   "animacao": {
     "duracao": 3.5,
     "espelhar": true,
@@ -33,51 +42,177 @@
       {
         "t": 0,
         "articulacoes": {
-          "coxaE": [5, 10, 15], "joelhoE": [5], "tornozeloE": [3],
-          "coluna": [0], "peito": [0]
+          "coxaE": [
+            5,
+            10,
+            15
+          ],
+          "joelhoE": [
+            5
+          ],
+          "tornozeloE": [
+            3
+          ],
+          "coluna": [
+            0
+          ],
+          "peito": [
+            0
+          ]
         },
         "dobradica": 18,
-        "alvos": { "maoE": { "posicao": [0.42, 0.17, -0.08], "referencial": "tronco" } }
+        "alvos": {
+          "maoE": {
+            "posicao": [
+              0.42,
+              0.17,
+              -0.08
+            ],
+            "referencial": "tronco"
+          }
+        }
       },
       {
         "t": 0.25,
         "articulacoes": {
-          "coxaE": [50, 10, 15], "joelhoE": [70], "tornozeloE": [18],
-          "coluna": [0], "peito": [0]
+          "coxaE": [
+            50,
+            10,
+            15
+          ],
+          "joelhoE": [
+            70
+          ],
+          "tornozeloE": [
+            18
+          ],
+          "coluna": [
+            0
+          ],
+          "peito": [
+            0
+          ]
         },
         "dobradica": 40,
-        "alvos": { "maoE": { "posicao": [0.42, 0.17, -0.08], "referencial": "tronco" } }
+        "alvos": {
+          "maoE": {
+            "posicao": [
+              0.42,
+              0.17,
+              -0.08
+            ],
+            "referencial": "tronco"
+          }
+        }
       },
       {
         "t": 0.5,
         "articulacoes": {
-          "coxaE": [90, 10, 15], "joelhoE": [120], "tornozeloE": [30],
-          "coluna": [0], "peito": [0]
+          "coxaE": [
+            90,
+            10,
+            15
+          ],
+          "joelhoE": [
+            120
+          ],
+          "tornozeloE": [
+            30
+          ],
+          "coluna": [
+            0
+          ],
+          "peito": [
+            0
+          ]
         },
         "dobradica": 40,
-        "alvos": { "maoE": { "posicao": [0.42, 0.17, -0.08], "referencial": "tronco" } }
+        "alvos": {
+          "maoE": {
+            "posicao": [
+              0.42,
+              0.17,
+              -0.08
+            ],
+            "referencial": "tronco"
+          }
+        }
       },
       {
         "t": 0.8,
         "articulacoes": {
-          "coxaE": [50, 10, 15], "joelhoE": [70], "tornozeloE": [18],
-          "coluna": [0], "peito": [0]
+          "coxaE": [
+            50,
+            10,
+            15
+          ],
+          "joelhoE": [
+            70
+          ],
+          "tornozeloE": [
+            18
+          ],
+          "coluna": [
+            0
+          ],
+          "peito": [
+            0
+          ]
         },
         "dobradica": 40,
-        "alvos": { "maoE": { "posicao": [0.42, 0.17, -0.08], "referencial": "tronco" } }
+        "alvos": {
+          "maoE": {
+            "posicao": [
+              0.42,
+              0.17,
+              -0.08
+            ],
+            "referencial": "tronco"
+          }
+        }
       },
       {
         "t": 1,
         "articulacoes": {
-          "coxaE": [5, 10, 15], "joelhoE": [5], "tornozeloE": [3],
-          "coluna": [0], "peito": [0]
+          "coxaE": [
+            5,
+            10,
+            15
+          ],
+          "joelhoE": [
+            5
+          ],
+          "tornozeloE": [
+            3
+          ],
+          "coluna": [
+            0
+          ],
+          "peito": [
+            0
+          ]
         },
         "dobradica": 18,
-        "alvos": { "maoE": { "posicao": [0.42, 0.17, -0.08], "referencial": "tronco" } }
+        "alvos": {
+          "maoE": {
+            "posicao": [
+              0.42,
+              0.17,
+              -0.08
+            ],
+            "referencial": "tronco"
+          }
+        }
       }
     ],
     "objetos": [
-      { "tipo": "barra", "presoEm": ["maoE", "maoD"] }
+      {
+        "tipo": "barra",
+        "presoEm": [
+          "maoE",
+          "maoD"
+        ]
+      }
     ]
   }
 }

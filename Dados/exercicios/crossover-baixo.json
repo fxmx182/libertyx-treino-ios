@@ -1,0 +1,33 @@
+{
+  "id": "crossover-baixo",
+  "nome": "Crossover na polia baixa",
+  "musculosPrimarios": [
+    "peito"
+  ],
+  "musculosSecundarios": [
+    "ombros"
+  ],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique entre duas polias baixas, um pé a frente do outro.",
+    "Segure as manetes e abra os braços lateralmente.",
+    "Junte os braços subindo em arco até a altura do rosto.",
+    "Volte devagar até a linha do ombro."
+  ],
+  "dicas": [
+    "Polias ABAIXO: o trabalho desce para a parte de cima do peitoral.",
+    "Tronco parado, o movimento só no ombro.",
+    "Acabe o movimento acima, juntando o peitoral."
+  ],
+  "errosComuns": [
+    "Compensar com o tronco, puxando para trás.",
+    "Abrir pouco e não sentir o alongamento.",
+    "Subir com velocidade e perder o pico de tensão."
+  ],
+  "respiracao": "Inspire abrindo e expire juntando em arco.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

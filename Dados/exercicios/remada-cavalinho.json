@@ -1,0 +1,35 @@
+{
+  "id": "remada-cavalinho",
+  "nome": "Remada cavalinho (T-barra)",
+  "musculosPrimarios": [
+    "costas"
+  ],
+  "musculosSecundarios": [
+    "lombar",
+    "biceps",
+    "trapezio"
+  ],
+  "equipamentos": [
+    "barra"
+  ],
+  "nivel": "avancado",
+  "execucao": [
+    "Fique em V sobre a barra, pés para trás do suporte e tronco inclinado.",
+    "Segure a barra com as mãos um pouco mais largas que os ombros.",
+    "Puxe a barra em direção ao abdômen, peito estufado.",
+    "Desça controlando até os braços estenderem."
+  ],
+  "dicas": [
+    "Se não conseguir manter a coluna, use apoio no peito (T-barra com suporte).",
+    "Inclinação em torno de 45 graus, coluna neutra.",
+    "Puxada curta, até o abdômen."
+  ],
+  "errosComuns": [
+    "Inclinar mais o tronco e puxar com as lombar.",
+    "Arredondar as costas com peso pesado.",
+    "Subir a barra rápido, sem controle."
+  ],
+  "respiracao": "Inspire descendo e expire puxando.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–10"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "rosca-polia",
+  "nome": "Rosca na polia",
+  "musculosPrimarios": [
+    "biceps"
+  ],
+  "musculosSecundarios": [
+    "antebraco"
+  ],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique de frente para a polia baixa, com uma barra reta na mão.",
+    "Cole o cotovelo ao tronco e o tronco ereto.",
+    "Flexione o cotovelo subindo a barra até o ombro.",
+    "Volte devagar até o braço estender."
+  ],
+  "dicas": [
+    "A tensão e constante em toda a amplitude.",
+    "Cotovelo colado ao tronco.",
+    "Sem balançar o tronco."
+  ],
+  "errosComuns": [
+    "Inclinar o tronco para puxar.",
+    "Abrir o cotovelo para frente.",
+    "Usar peso pesado sem controle."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

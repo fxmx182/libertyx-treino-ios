@@ -1,0 +1,33 @@
+{
+  "id": "abducao-na-maquina",
+  "nome": "Abdução na máquina",
+  "musculosPrimarios": [
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "abdutores"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente-se na máquina de abdução com os pés apoiados nas almofadas externas.",
+    "Tronco ereto e costas coladas no encosto.",
+    "Empurre as almofadas para fora abrindo os joelhos.",
+    "Segure um instante e volte devagar."
+  ],
+  "dicas": [
+    "Incline o tronco um pouco a frente para focar o glúteo médio.",
+    "Não deixe as almofadas baterem na volta.",
+    "Peso moderado: é um exercício de isolamento."
+  ],
+  "errosComuns": [
+    "Usar peso pesado e balançar o tronco.",
+    "Voltar rápido sem tensão.",
+    "Assento na altura errada, almofada no quadril."
+  ],
+  "respiracao": "Inspire voltando e expire abrindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "15–20"
+}

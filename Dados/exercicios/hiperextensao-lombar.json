@@ -1,0 +1,34 @@
+{
+  "id": "hiperextensao-lombar",
+  "nome": "Hiperextensão lombar",
+  "musculosPrimarios": [
+    "lombar"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "posteriores"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Apoie o quadril na máquina e prenda os pés nos apoios.",
+    "Desça o tronco flexionando a coluna, braços na frente do peito.",
+    "Suba estendendo a coluna até o tronco ficar alinhado as pernas.",
+    "Segure um instante e desça devagar."
+  ],
+  "dicas": [
+    "Pare no alinhamento: passar da linha arqueia a lombar.",
+    "Quem move é a coluna, não os braços.",
+    "Peso leve e repetições moderadas."
+  ],
+  "errosComuns": [
+    "Hiperextender acima da linha do tronco.",
+    "Puxar com os braços e com o pescoço.",
+    "Descer rápido."
+  ],
+  "respiracao": "Expire subindo e inspire descendo.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

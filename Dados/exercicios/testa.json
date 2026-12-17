@@ -1,0 +1,32 @@
+{
+  "id": "testa",
+  "nome": "Testa com barra (skull crusher)",
+  "musculosPrimarios": [
+    "triceps"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "barra",
+    "banco"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Deite no banco e segure a barra com os braços estendidos acima do peito.",
+    "Flexione só os cotovelos, descendo a barra em direção a testa.",
+    "Encoste a barra leve na testa ou um pouco acima.",
+    "Empurre de volta até estender os cotovelos."
+  ],
+  "dicas": [
+    "Cotovelos paralelos, apontados para o teto.",
+    "Peso leve: o controle vale mais que a carga.",
+    "Se o cotovelo incomodar, troque pela corda."
+  ],
+  "errosComuns": [
+    "Abrir os cotovelos para os lados.",
+    "Descer a barra rápido na testa.",
+    "Estender demais o cotovelo na subida, forçando a articulação."
+  ],
+  "respiracao": "Inspire na descida e expire na subida.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

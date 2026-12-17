@@ -1,0 +1,32 @@
+{
+  "id": "frances",
+  "nome": "Tríceps francês com halter",
+  "musculosPrimarios": [
+    "triceps"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "halter",
+    "banco"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Sente-se no banco e segure um halter com as duas mãos acima do peito.",
+    "Flexione os cotovelos levando o halter por atrás da cabeça.",
+    "Desça o halter até sentir o tríceps alongar.",
+    "Empurre de volta até estender os cotovelos."
+  ],
+  "dicas": [
+    "Cotovelos fechados e paralelos.",
+    "Descer até o halter ficar atrás da cabeça, sem forçar o ombro.",
+    "Movimento lento na parte de baixo."
+  ],
+  "errosComuns": [
+    "Abrir os cotovelos para os lados.",
+    "Usar peso pesado e perder a amplitude.",
+    "Descer forçando o cotovelo além do que ele aguenta."
+  ],
+  "respiracao": "Inspire na descida e expire na subida.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

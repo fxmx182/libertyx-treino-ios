@@ -1,0 +1,33 @@
+{
+  "id": "abdominal-bicicleta",
+  "nome": "Abdominal bicicleta",
+  "musculosPrimarios": [
+    "obliquos"
+  ],
+  "musculosSecundarios": [
+    "abdomen"
+  ],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Deite de costas com as mãos ao lado do corpo e as pernas levantadas.",
+    "Leve o cotovelo direito em direção ao joelho esquerdo.",
+    "Volte e leve o cotovelo esquerdo ao joelho direito.",
+    "Alterne em ritmo constante, sem solta o tronco do chão."
+  ],
+  "dicas": [
+    "Gire o tronco, não só o cotovelo.",
+    "Lombar colada no chão.",
+    "Ritmo lento vale mais que repetições rápidas."
+  ],
+  "errosComuns": [
+    "Só mover o cotovelo sem girar.",
+    "Subir a cabeça e arquear a lombar.",
+    "Fazer rápido demais."
+  ],
+  "respiracao": "Expire a cada mudança de lado.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–20"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "russian-twist",
+  "nome": "Russian twist",
+  "musculosPrimarios": [
+    "obliquos"
+  ],
+  "musculosSecundarios": [
+    "abdomen"
+  ],
+  "equipamentos": [
+    "pesoCorporal",
+    "halter"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Sente-se no chão com joelhos flexionados e pés apoiados.",
+    "Incline o tronco um pouco para trás, mantendo a coluna firme.",
+    "Gire o tronco levando a carga de um lado ao outro.",
+    "Alterne os lados em ritmo constante."
+  ],
+  "dicas": [
+    "O giro vem do tronco, não dos braços.",
+    "Peito aberto, coluna neutra.",
+    "Se a lombar reclamar, sente num banco."
+  ],
+  "errosComuns": [
+    "Usar os braços para girar.",
+    "Girar rápido e perder a coluna.",
+    "Arredondar a lombar sem peito aberto."
+  ],
+  "respiracao": "Expire a cada mudança de lado.",
+  "seriesPadrao": 3,
+  "repeticoes": "16–24"
+}

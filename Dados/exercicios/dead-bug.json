@@ -1,0 +1,33 @@
+{
+  "id": "dead-bug",
+  "nome": "Dead bug",
+  "musculosPrimarios": [
+    "abdomen"
+  ],
+  "musculosSecundarios": [
+    "lombar"
+  ],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Deite de costas com braços para cima e joelhos flexionados a 90 graus.",
+    "Lombar colada no chão, apertando o abdômen.",
+    "Estenda o braço direito e a perna esquerda ao mesmo tempo.",
+    "Volte e troque de lado, sem deixar a lombar descolar."
+  ],
+  "dicas": [
+    "Movimento lento: se a lombar sai do chão, a repetição acabou.",
+    "Respire durante todo o movimento.",
+    "Amplitude só até onde o controle fica."
+  ],
+  "errosComuns": [
+    "Deixar a lombar descolar do chão.",
+    "Fazer rápido e perder o controle.",
+    "Estender braço e perna do mesmo lado."
+  ],
+  "respiracao": "Respire de forma normal e constante.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

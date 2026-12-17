@@ -1,0 +1,31 @@
+{
+  "id": "panturrilha-no-leg-press",
+  "nome": "Panturrilha no leg press",
+  "musculosPrimarios": [
+    "panturrilhas"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "No leg press, apoie só as pontas dos pés na parte de baixo da plataforma.",
+    "Joelhos retos, quadril colado no assento.",
+    "Empurre a plataforma com as pontas dos pés, estendendo o tornozelo.",
+    "Desça o calcanhar alongando e repita."
+  ],
+  "dicas": [
+    "Pés mais altos na plataforma trabalham mais os posteriores.",
+    "Amplitude completa, calcanhar desce bastante.",
+    "Carga alta e repetições moderadas."
+  ],
+  "errosComuns": [
+    "Flexionar o joelho empurrando com a ponta.",
+    "Amplitude curta.",
+    "Quicar a plataforma."
+  ],
+  "respiracao": "Respire de forma normal e constante.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–20"
+}

@@ -1,9 +1,15 @@
 {
   "id": "elevacao-lateral",
   "nome": "Elevação lateral com halteres",
-  "musculosPrimarios": ["ombros"],
-  "musculosSecundarios": ["trapezio"],
-  "equipamentos": ["halter"],
+  "musculosPrimarios": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "trapezio"
+  ],
+  "equipamentos": [
+    "halter"
+  ],
   "nivel": "iniciante",
   "execucao": [
     "Fique em pé, segure um halter em cada mão ao lado do corpo.",
@@ -15,16 +21,16 @@
   "dicas": [
     "Suba só até a linha dos ombros, nunca mais alto.",
     "Cotovelos parados; quem move é o ombro.",
-    "Tronco reto e parado, olhando para frente.",
-    "Desça mais devagar do que subiu."
+    "Tronco reto e parado, olhando para frente."
   ],
   "errosComuns": [
     "Subir os braços acima da linha dos ombros.",
     "Balançar o tronco para usar impulso.",
-    "Dobrar o cotovelo e puxar com o antebraço.",
-    "Deixar os halteres cair na descida."
+    "Dobrar o cotovelo e puxar com o antebraço."
   ],
   "respiracao": "Inspire ao descer e expire ao subir.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15",
   "animacao": {
     "duracao": 3.0,
     "espelhar": true,
@@ -33,31 +39,107 @@
       {
         "t": 0,
         "articulacoes": {
-          "coxaE": [5, 12, 12], "joelhoE": [8], "tornozeloE": [3],
-          "coluna": [3], "peito": [3],
-          "ombroE": [0, 5, 0], "cotoveloE": [15]
+          "coxaE": [
+            5,
+            12,
+            12
+          ],
+          "joelhoE": [
+            8
+          ],
+          "tornozeloE": [
+            3
+          ],
+          "coluna": [
+            3
+          ],
+          "peito": [
+            3
+          ],
+          "ombroE": [
+            0,
+            5,
+            0
+          ],
+          "cotoveloE": [
+            15
+          ]
         }
       },
       {
         "t": 0.45,
         "articulacoes": {
-          "coxaE": [5, 12, 12], "joelhoE": [8], "tornozeloE": [3],
-          "coluna": [3], "peito": [3],
-          "ombroE": [0, 85, 0], "cotoveloE": [15]
+          "coxaE": [
+            5,
+            12,
+            12
+          ],
+          "joelhoE": [
+            8
+          ],
+          "tornozeloE": [
+            3
+          ],
+          "coluna": [
+            3
+          ],
+          "peito": [
+            3
+          ],
+          "ombroE": [
+            0,
+            85,
+            0
+          ],
+          "cotoveloE": [
+            15
+          ]
         }
       },
       {
         "t": 1,
         "articulacoes": {
-          "coxaE": [5, 12, 12], "joelhoE": [8], "tornozeloE": [3],
-          "coluna": [3], "peito": [3],
-          "ombroE": [0, 5, 0], "cotoveloE": [15]
+          "coxaE": [
+            5,
+            12,
+            12
+          ],
+          "joelhoE": [
+            8
+          ],
+          "tornozeloE": [
+            3
+          ],
+          "coluna": [
+            3
+          ],
+          "peito": [
+            3
+          ],
+          "ombroE": [
+            0,
+            5,
+            0
+          ],
+          "cotoveloE": [
+            15
+          ]
         }
       }
     ],
     "objetos": [
-      { "tipo": "halter", "presoEm": ["maoE"] },
-      { "tipo": "halter", "presoEm": ["maoD"] }
+      {
+        "tipo": "halter",
+        "presoEm": [
+          "maoE"
+        ]
+      },
+      {
+        "tipo": "halter",
+        "presoEm": [
+          "maoD"
+        ]
+      }
     ]
   }
 }

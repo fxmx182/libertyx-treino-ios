@@ -1,0 +1,35 @@
+{
+  "id": "afundo",
+  "nome": "Afundo",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "posteriores"
+  ],
+  "equipamentos": [
+    "pesoCorporal",
+    "halter"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique em pé com um pé a frente do outro, na largura do quadril.",
+    "Desça flexionando os dois joelhos, o da frente sobre o pé.",
+    "Descer até o joelho de trás quase tocar o chão.",
+    "Suba empurrando o pé da frente e volte a posição inicial."
+  ],
+  "dicas": [
+    "Passo médio: nem curto nem longo demais.",
+    "Tronco ereto, olhar a frente.",
+    "Joelho da frente não passa muito da ponta do pé."
+  ],
+  "errosComuns": [
+    "Passo curto, jogando o peso no joelho da frente.",
+    "Joelho da frente caindo para dentro.",
+    "Perder o equilíbrio por usar peso cedo demais."
+  ],
+  "respiracao": "Inspire na descida e expire na subida.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

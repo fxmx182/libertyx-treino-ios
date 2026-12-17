@@ -1,0 +1,34 @@
+{
+  "id": "crucifixo-halteres",
+  "nome": "Crucifixo com halteres",
+  "musculosPrimarios": [
+    "peito"
+  ],
+  "musculosSecundarios": [
+    "ombros"
+  ],
+  "equipamentos": [
+    "halter",
+    "banco"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Deite no banco com um halter em cada mão, acima do peito.",
+    "Com os cotovelos flexionados e fixos, abra os braços para os lados.",
+    "Desça até sentir o peitoral alongar.",
+    "Feche os braços voltando ao ponto de partida, como se abraçasse uma barrica."
+  ],
+  "dicas": [
+    "O cotovelo não estica: a flexão fica fixa do começo ao fim.",
+    "Peso leve, foco no alongamento e na contração.",
+    "Escápulas juntas no banco."
+  ],
+  "errosComuns": [
+    "Dobrar o cotovelo puxando em vez de abrir o braço.",
+    "Usar peso pesado e perder a amplitude.",
+    "Descer mais abaixo do banco que o peitoral aguenta."
+  ],
+  "respiracao": "Inspire abrindo e expire fechando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–15"
+}

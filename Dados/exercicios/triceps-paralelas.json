@@ -1,0 +1,34 @@
+{
+  "id": "triceps-paralelas",
+  "nome": "Paralelas para tríceps",
+  "musculosPrimarios": [
+    "triceps"
+  ],
+  "musculosSecundarios": [
+    "peito",
+    "ombros"
+  ],
+  "equipamentos": [
+    "barraFixa"
+  ],
+  "nivel": "avancado",
+  "execucao": [
+    "Suba nas paralelas com o tronco bem reto e os braços estendidos.",
+    "Desça flexionando os cotovelos para trás, sem abrir os braços.",
+    "Descer até o cotovelo passar de 90 graus, tronco ainda reto.",
+    "Empurre de volta até estender os braços."
+  ],
+  "dicas": [
+    "Tronco reto e cotovelos fechados: o trabalho fica no tríceps.",
+    "Desça controlado, sem quicar.",
+    "Se o ombro reclamar, encurte a descida."
+  ],
+  "errosComuns": [
+    "Inclinar o tronco e transferir para o peito.",
+    "Abrir os cotovelos para os lados.",
+    "Descer profundo forçando o ombro."
+  ],
+  "respiracao": "Inspire na descida e expire na subida.",
+  "seriesPadrao": 3,
+  "repeticoes": "6–10"
+}

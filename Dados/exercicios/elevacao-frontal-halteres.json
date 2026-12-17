@@ -1,0 +1,33 @@
+{
+  "id": "elevacao-frontal-halteres",
+  "nome": "Elevação frontal com halteres",
+  "musculosPrimarios": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "peito"
+  ],
+  "equipamentos": [
+    "halter"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique em pé com um halter em cada mão na frente das coxas.",
+    "Suba um halter de cada vez até a altura do ombro, palma para fora.",
+    "Segure um instante no topo.",
+    "Desça devagar."
+  ],
+  "dicas": [
+    "Só até a altura do ombro: acima isso vira trabalho de trapézio.",
+    "Tronco parado, sem balançar.",
+    "Peso leve."
+  ],
+  "errosComuns": [
+    "Subir acima da linha do ombro.",
+    "Balançar o tronco e as pernas.",
+    "Peso pesado demais."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

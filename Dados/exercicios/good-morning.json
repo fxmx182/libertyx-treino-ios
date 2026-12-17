@@ -1,0 +1,34 @@
+{
+  "id": "good-morning",
+  "nome": "Good morning",
+  "musculosPrimarios": [
+    "posteriores"
+  ],
+  "musculosSecundarios": [
+    "lombar",
+    "gluteos"
+  ],
+  "equipamentos": [
+    "barra"
+  ],
+  "nivel": "avancado",
+  "execucao": [
+    "Passe a barra por atrás do pescoço, apoiada nas escápulas.",
+    "Fique em pé com os pés na largura do quadril e joelhos semiflexionados.",
+    "Incline o tronco para frente empurrando o quadril para trás.",
+    "Descer até o tronco ficar em torno de 45 graus e volte contraindo os posteriores."
+  ],
+  "dicas": [
+    "Barra leve: é um exercício de técnica, não de carga.",
+    "Quadril empurra para trás, o tronco inclina.",
+    "Joelho só semiflexionado, fixo."
+  ],
+  "errosComuns": [
+    "Inclinar mais o tronco do que a coluna aguenta.",
+    "Arredondar as costas.",
+    "Flexionar o joelho e virar um agachamento."
+  ],
+  "respiracao": "Inspire na descida, prenda e expire na subida.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–10"
+}

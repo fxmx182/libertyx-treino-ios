@@ -1,0 +1,34 @@
+{
+  "id": "agachamento-smith",
+  "nome": "Agachamento no Smith",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "gluteos"
+  ],
+  "equipamentos": [
+    "maquina",
+    "barra"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Posicione a barra na altura dos ombros e segure com a pegada do supino.",
+    "Recue a barra destravando a máquina e fique com os pés na largura dos ombros.",
+    "Desça empurrando o quadril para trás, seguindo a barra reta.",
+    "Empurre de volta até estender quadril e joelhos."
+  ],
+  "dicas": [
+    "Pés um pouco a frente da linha da barra: o Smith desce reto.",
+    "Desça até a coxa ficar paralela.",
+    "Calcanhares no chão."
+  ],
+  "errosComuns": [
+    "Pés muito atrás da barra, forçando o joelho.",
+    "Arredondar a lombar.",
+    "Subir nos dedos do pé."
+  ],
+  "respiracao": "Inspire na descida e expire empurrando.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

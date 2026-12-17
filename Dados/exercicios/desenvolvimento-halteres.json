@@ -1,9 +1,15 @@
 {
   "id": "desenvolvimento-halteres",
   "nome": "Desenvolvimento de halteres",
-  "musculosPrimarios": ["ombros"],
-  "musculosSecundarios": ["triceps"],
-  "equipamentos": ["halter"],
+  "musculosPrimarios": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "triceps"
+  ],
+  "equipamentos": [
+    "halter"
+  ],
   "nivel": "intermediario",
   "execucao": [
     "Sentado ou em pé, segure um halter em cada mão, palmas para dentro.",
@@ -15,16 +21,16 @@
   "dicas": [
     "Costas retas o movimento todo, sem empinar a lombar.",
     "Cotovelos um pouco à frente da linha dos ombros, embaixo dos halteres.",
-    "Desça mais devagar do que subiu.",
-    "Abdômen contraído para o tronco não jogar para trás."
+    "Desça mais devagar do que subiu."
   ],
   "errosComuns": [
     "Empinar a lombar para levar o halter mais alto.",
     "Descer os halteres abaixo da linha dos ombros.",
-    "Jogar a cabeça para frente na subida.",
-    "Usar peso grande demais e perder a forma."
+    "Jogar a cabeça para frente na subida."
   ],
   "respiracao": "Inspire na descida e expire na subida.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12",
   "animacao": {
     "duracao": 3.0,
     "espelhar": true,
@@ -33,31 +39,128 @@
       {
         "t": 0,
         "articulacoes": {
-          "coxaE": [5, 12, 12], "joelhoE": [8], "tornozeloE": [3],
-          "coluna": [0], "peito": [0]
+          "coxaE": [
+            5,
+            12,
+            12
+          ],
+          "joelhoE": [
+            8
+          ],
+          "tornozeloE": [
+            3
+          ],
+          "coluna": [
+            0
+          ],
+          "peito": [
+            0
+          ]
         },
-        "alvos": { "maoE": { "posicao": [0.32, 0.27, 0.07], "referencial": "tronco", "cotovelo": [0.5, -0.83, 0.26] } }
+        "alvos": {
+          "maoE": {
+            "posicao": [
+              0.32,
+              0.27,
+              0.07
+            ],
+            "referencial": "tronco",
+            "cotovelo": [
+              0.5,
+              -0.83,
+              0.26
+            ]
+          }
+        }
       },
       {
         "t": 0.5,
         "articulacoes": {
-          "coxaE": [5, 12, 12], "joelhoE": [8], "tornozeloE": [3],
-          "coluna": [0], "peito": [0]
+          "coxaE": [
+            5,
+            12,
+            12
+          ],
+          "joelhoE": [
+            8
+          ],
+          "tornozeloE": [
+            3
+          ],
+          "coluna": [
+            0
+          ],
+          "peito": [
+            0
+          ]
         },
-        "alvos": { "maoE": { "posicao": [0.32, 0.79, 0.07], "referencial": "tronco", "cotovelo": [0.5, -0.83, 0.26] } }
+        "alvos": {
+          "maoE": {
+            "posicao": [
+              0.32,
+              0.79,
+              0.07
+            ],
+            "referencial": "tronco",
+            "cotovelo": [
+              0.5,
+              -0.83,
+              0.26
+            ]
+          }
+        }
       },
       {
         "t": 1,
         "articulacoes": {
-          "coxaE": [5, 12, 12], "joelhoE": [8], "tornozeloE": [3],
-          "coluna": [0], "peito": [0]
+          "coxaE": [
+            5,
+            12,
+            12
+          ],
+          "joelhoE": [
+            8
+          ],
+          "tornozeloE": [
+            3
+          ],
+          "coluna": [
+            0
+          ],
+          "peito": [
+            0
+          ]
         },
-        "alvos": { "maoE": { "posicao": [0.32, 0.27, 0.07], "referencial": "tronco", "cotovelo": [0.5, -0.83, 0.26] } }
+        "alvos": {
+          "maoE": {
+            "posicao": [
+              0.32,
+              0.27,
+              0.07
+            ],
+            "referencial": "tronco",
+            "cotovelo": [
+              0.5,
+              -0.83,
+              0.26
+            ]
+          }
+        }
       }
     ],
     "objetos": [
-      { "tipo": "halter", "presoEm": ["maoE"] },
-      { "tipo": "halter", "presoEm": ["maoD"] }
+      {
+        "tipo": "halter",
+        "presoEm": [
+          "maoE"
+        ]
+      },
+      {
+        "tipo": "halter",
+        "presoEm": [
+          "maoD"
+        ]
+      }
     ]
   }
 }

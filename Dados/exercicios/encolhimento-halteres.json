@@ -1,0 +1,33 @@
+{
+  "id": "encolhimento-halteres",
+  "nome": "Encolhimento de ombros com halteres",
+  "musculosPrimarios": [
+    "trapezio"
+  ],
+  "musculosSecundarios": [
+    "antebraco"
+  ],
+  "equipamentos": [
+    "halter"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique em pé com um halter em cada mão, ao lado do corpo.",
+    "Suba os ombros em direção as orelhas, braços retos.",
+    "Segure um instante no topo.",
+    "Desça devagar."
+  ],
+  "dicas": [
+    "A amplitude vem do ombro, não do braço.",
+    "Pegada firme: o antebraço cansa antes das costas.",
+    "Cotovelos retos."
+  ],
+  "errosComuns": [
+    "Dobrar os cotovelos ao subir.",
+    "Subir girando os ombros.",
+    "Amplitude curta, sem descer o halter."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–15"
+}

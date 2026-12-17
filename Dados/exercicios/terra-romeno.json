@@ -1,0 +1,35 @@
+{
+  "id": "terra-romeno",
+  "nome": "Terra romeno",
+  "musculosPrimarios": [
+    "posteriores"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "lombar",
+    "antebraco"
+  ],
+  "equipamentos": [
+    "barra"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique em pé com a barra nas coxas, pés na largura do quadril.",
+    "Empurre o quadril para trás e desça a barra rentes as coxas.",
+    "Descer até a barra chegar no meio da canela, posteriores esticados.",
+    "Suba empurrando o quadril para frente e estendendo o quadril."
+  ],
+  "dicas": [
+    "Diferença do stiff: desce mais, quase até o chão.",
+    "Coluna neutra, escápulas juntas.",
+    "Barra sempre colada nas pernas."
+  ],
+  "errosComuns": [
+    "Arredondar a lombar ao descer.",
+    "Flexionar o joelho e virar um agachamento.",
+    "Solte a barra para frente, longe das pernas."
+  ],
+  "respiracao": "Inspire na descida, prenda e expire na subida.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "remada-unilateral-halter",
+  "nome": "Remada unilateral com halter",
+  "musculosPrimarios": [
+    "costas"
+  ],
+  "musculosSecundarios": [
+    "biceps",
+    "lombar"
+  ],
+  "equipamentos": [
+    "halter",
+    "banco"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Apoie uma mão e um joelho no banco, com o tronco paralelo ao chão.",
+    "Segure o halter na outra mão, braço pendurado.",
+    "Puxe o halter em direção ao quadril, cotovelo rente ao tronco.",
+    "Desça controlando até o braço estender."
+  ],
+  "dicas": [
+    "Escápulas juntas antes de dobrar o cotovelo.",
+    "Quadril parado, sem girar o tronco.",
+    "Olhares para frente, coluna neutra."
+  ],
+  "errosComuns": [
+    "Girar o tronco para puxar mais peso.",
+    "Puxar com o bíceps, abrindo o cotovelo.",
+    "Arredondar as costas."
+  ],
+  "respiracao": "Inspire descendo e expire puxando.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

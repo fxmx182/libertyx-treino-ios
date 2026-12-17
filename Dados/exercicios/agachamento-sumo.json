@@ -1,0 +1,36 @@
+{
+  "id": "agachamento-sumo",
+  "nome": "Agachamento sumô",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "posteriores",
+    "adutores"
+  ],
+  "equipamentos": [
+    "barra",
+    "halter"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique em pé com os pés bem largos, pontas para fora.",
+    "Segure a barra na frente do corpo com os braços estendidos, ou um halter no meio das pernas.",
+    "Desça empurrando o quadril para trás e abrindo os joelhos para fora.",
+    "Suba empurrando o chão com os pés, quadril e joelhos juntos."
+  ],
+  "dicas": [
+    "Joelhos acompanham a ponta do pé.",
+    "Peito alto, coluna neutra.",
+    "Descer até a coxa ficar paralela ao chão."
+  ],
+  "errosComuns": [
+    "Joelhos caindo para dentro.",
+    "Arredondar a lombar na parte de baixo.",
+    "Subir rápido e perder a tensão."
+  ],
+  "respiracao": "Inspire na descida, prenda e expire na subida.",
+  "seriesPadrao": 3,
+  "repeticoes": "6–10"
+}

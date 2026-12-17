@@ -1,0 +1,34 @@
+{
+  "id": "rosca-21",
+  "nome": "Rosca 21",
+  "musculosPrimarios": [
+    "biceps"
+  ],
+  "musculosSecundarios": [
+    "antebraco"
+  ],
+  "equipamentos": [
+    "barra"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique em pé com a barra na mão, cotovelos ao lado do tronco.",
+    "Faça 7 repetições na metade do movimento (barra até a linha do antebraço).",
+    "Descanse e faça 7 repetições na amplitude total.",
+    "Descanse e faça 7 repetições na metade de baixo (barra até o quadril).",
+    "Descansa e repita as 7 da metade em sequência, sem parar."
+  ],
+  "dicas": [
+    "Barra leve: o objetivo e queimar, não carregar peso.",
+    "Cotovelo fixo nas três fases.",
+    "Se falhar antes das 21, encerre a série."
+  ],
+  "errosComuns": [
+    "Usar peso que não da para completar as 21.",
+    "Balançar o tronco nas repetições.",
+    "Encurtar as amplitudes das fases."
+  ],
+  "respiracao": "Respire de forma constante, sem prender o ar.",
+  "seriesPadrao": 3,
+  "repeticoes": "21 repetições"
+}

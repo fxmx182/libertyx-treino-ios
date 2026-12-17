@@ -1,0 +1,31 @@
+{
+  "id": "abdominal-supra",
+  "nome": "Abdominal supra",
+  "musculosPrimarios": [
+    "abdomen"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Deite de costas com joelhos flexionados e pés no chão, mãos ao lado do corpo.",
+    "Enrole a coluna levantando as escápulas do chão.",
+    "Olhe para cima e para frente, queixo afastado do peito.",
+    "Desça devagar até as escápulas tocar o chão."
+  ],
+  "dicas": [
+    "Só as escápulas saem do chão: é um encolhimento de coluna.",
+    "Expire na subida, quando o abdômen contrai.",
+    "Não puxe o pescoço com as mãos."
+  ],
+  "errosComuns": [
+    "Puxar a cabeça com as mãos.",
+    "Subir sentando, usando o impulso.",
+    "Descer rápido sem controle."
+  ],
+  "respiracao": "Expire na subida e inspire na descida.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–20"
+}

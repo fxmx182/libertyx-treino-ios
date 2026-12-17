@@ -1,0 +1,31 @@
+{
+  "id": "aducao-com-elastico",
+  "nome": "Adução com elástico",
+  "musculosPrimarios": [
+    "adutores"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "elastico"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Prenda um elástico numa base baixa e amarre num dos tornozelos.",
+    "Fique de lado para a base, apoiado numa parede.",
+    "Cruze a perna da frente em direção a outra, dentro do arco do elástico.",
+    "Volte devagar controlando a tensão."
+  ],
+  "dicas": [
+    "Tronco ereto, quadril parado.",
+    "Amplitude curta e controlada.",
+    "Ótimo para aquecer antes do agachamento."
+  ],
+  "errosComuns": [
+    "Abrir o braço e girar o tronco para ajudar.",
+    "Voltar soltando o elástico.",
+    "Elástico muito leve, sem tensão no fim."
+  ],
+  "respiracao": "Inspire abrindo e expire cruzando a perna.",
+  "seriesPadrao": 3,
+  "repeticoes": "15–20"
+}

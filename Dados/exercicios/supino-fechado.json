@@ -1,0 +1,34 @@
+{
+  "id": "supino-fechado",
+  "nome": "Supino fechado (close grip)",
+  "musculosPrimarios": [
+    "triceps"
+  ],
+  "musculosSecundarios": [
+    "peito"
+  ],
+  "equipamentos": [
+    "barra",
+    "banco"
+  ],
+  "nivel": "avancado",
+  "execucao": [
+    "Deite no banco e segure a barra com as mãos na largura dos ombros ou um pouco mais fechadas.",
+    "Desça a barra encostando na linha do esterno, cotovelos rentes ao tronco.",
+    "Empurre para cima estendendo só os cotovelos.",
+    "Não trave o cotovelo no topo."
+  ],
+  "dicas": [
+    "Cotovelo rente ao tronco, apontado para o teto.",
+    "Punhos fortes: aqueça bem.",
+    "Pegada um pouco mais fechada que a do supino reto."
+  ],
+  "errosComuns": [
+    "Fechar a pegada demais e machucar o punho.",
+    "Abrir os cotovelos, jogando o peso para o peito.",
+    "Quicar a barra no peito."
+  ],
+  "respiracao": "Inspire na descida e expire na subida.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

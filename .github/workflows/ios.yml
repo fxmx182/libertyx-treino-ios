@@ -83,10 +83,11 @@ jobs:
         run: |
           APP="$RUNNER_TEMP/Treino.xcarchive/Products/Applications/LibertyXTreino.app"
           falta=0
-          for f in Assets.car Animacoes/anim-supino-reto-mulher.json exercicios \
-                   Avatar.scnassets/humano-mulher.dae Avatar.scnassets/humano-homem.dae; do
+          for f in Assets.car exercicios/supino-reto.json; do
             [ -e "$APP/$f" ] || { echo "::error title=Recurso faltando::$f"; falta=1; }
           done
+          N=$(ls "$APP/exercicios" | wc -l); echo "exercicios no app: $N"
+          [ "$N" -ge 100 ] || { echo "::error title=Catálogo::só $N exercícios no app"; falta=1; }
           ls "$APP" | head -40
           exit $falta
 

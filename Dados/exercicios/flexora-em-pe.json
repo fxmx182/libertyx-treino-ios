@@ -1,0 +1,33 @@
+{
+  "id": "flexora-em-pe",
+  "nome": "Flexora em pé",
+  "musculosPrimarios": [
+    "posteriores"
+  ],
+  "musculosSecundarios": [
+    "gluteos"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique em pé na máquina, apoiado nas alças, com uma perna de cada vez no apoio.",
+    "Flexione o joelho levando o apoio para trás, com o quadril parado.",
+    "Segure um instante contraído.",
+    "Volte devagar até quase estender."
+  ],
+  "dicas": [
+    "Quadril parado: não gire para levar o peso.",
+    "Tronco ereto, segure na máquina.",
+    "Descida lenta."
+  ],
+  "errosComuns": [
+    "Girar o quadril e usar a lombar.",
+    "Amplitude curta.",
+    "Equilíbrio ruim: escolha uma máquina com apoio."
+  ],
+  "respiracao": "Inspire voltando e expire flexionando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

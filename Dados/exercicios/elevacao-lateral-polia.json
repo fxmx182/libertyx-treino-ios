@@ -1,0 +1,33 @@
+{
+  "id": "elevacao-lateral-polia",
+  "nome": "Elevação lateral na polia",
+  "musculosPrimarios": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "trapezio"
+  ],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique de lado para a polia baixa, segurando a manete com o braço ao lado do corpo.",
+    "Suba o braço para o lado até a altura do ombro.",
+    "Segure um instante no topo.",
+    "Desça devagar."
+  ],
+  "dicas": [
+    "A polia baixa deixa tensão em toda a amplitude.",
+    "Suba até a linha do ombro, não acima.",
+    "Cotovelo semiflexionado e fixo."
+  ],
+  "errosComuns": [
+    "Subir acima do ombro, castigando o trapézio.",
+    "Balançar o tronco para levar o peso.",
+    "Usar peso pesado e encurtar a amplitude."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

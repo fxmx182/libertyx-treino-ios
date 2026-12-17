@@ -1,0 +1,31 @@
+{
+  "id": "panturrilha-em-pe-maquina",
+  "nome": "Panturrilha em pé na máquina",
+  "musculosPrimarios": [
+    "panturrilhas"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique em pé na máquina com os ombros sob a almofada e as pontas dos pés na plataforma.",
+    "Desça os calcanhares sentindo o alongamento.",
+    "Suba nas pontas dos pés o mais alto que der.",
+    "Segure um instante no topo e desça devagar."
+  ],
+  "dicas": [
+    "Amplitude completa: desça até o calcanhar ficar abaixo da linha da ponta do pé.",
+    "Joelho reto, sem flexionar.",
+    "Suba em 1 segundo, desça em 3."
+  ],
+  "errosComuns": [
+    "Quicar em vez de descer controlando.",
+    "Flexionar o joelho.",
+    "Amplitude curta na parte de baixo."
+  ],
+  "respiracao": "Respire de forma normal e constante.",
+  "seriesPadrao": 4,
+  "repeticoes": "12–20"
+}

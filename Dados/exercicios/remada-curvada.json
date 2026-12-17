@@ -1,9 +1,17 @@
 {
   "id": "remada-curvada",
   "nome": "Remada curvada",
-  "musculosPrimarios": ["costas"],
-  "musculosSecundarios": ["biceps", "lombar", "trapezio"],
-  "equipamentos": ["barra"],
+  "musculosPrimarios": [
+    "costas"
+  ],
+  "musculosSecundarios": [
+    "biceps",
+    "lombar",
+    "trapezio"
+  ],
+  "equipamentos": [
+    "barra"
+  ],
   "nivel": "intermediario",
   "execucao": [
     "Fique em pé, segure a barra com as mãos um pouco mais abertas que os ombros.",
@@ -15,16 +23,16 @@
   "dicas": [
     "O tronco não se mexe: só cotovelos e mãos trabalham.",
     "Cotovelos rentes ao corpo, apontando para trás.",
-    "Aperte as escápulas no final do movimento.",
-    "Desça mais devagar do que subiu."
+    "Aperte as escápulas no final do movimento."
   ],
   "errosComuns": [
     "Arredondar a lombar.",
     "Içar o tronco a cada repetição.",
-    "Puxar com os bíceps em vez de levar os cotovelos para trás.",
-    "Abrir os cotovelos para os lados."
+    "Puxar com os bíceps em vez de levar os cotovelos para trás."
   ],
   "respiracao": "Inspire ao descer a barra e expire ao puxar.",
+  "seriesPadrao": 4,
+  "repeticoes": "8–12",
   "animacao": {
     "duracao": 3.0,
     "espelhar": true,
@@ -33,33 +41,123 @@
       {
         "t": 0,
         "articulacoes": {
-          "coxaE": [15, 12, 12], "joelhoE": [20], "tornozeloE": [5],
-          "coluna": [3], "peito": [3]
+          "coxaE": [
+            15,
+            12,
+            12
+          ],
+          "joelhoE": [
+            20
+          ],
+          "tornozeloE": [
+            5
+          ],
+          "coluna": [
+            3
+          ],
+          "peito": [
+            3
+          ]
         },
         "dobradica": 50,
-        "alvos": { "maoE": { "posicao": [0.19, 0.52, 0.355], "cotovelo": [0.5, -0.3, -0.8] } }
+        "alvos": {
+          "maoE": {
+            "posicao": [
+              0.19,
+              0.52,
+              0.355
+            ],
+            "cotovelo": [
+              0.5,
+              -0.3,
+              -0.8
+            ]
+          }
+        }
       },
       {
         "t": 0.45,
         "articulacoes": {
-          "coxaE": [15, 12, 12], "joelhoE": [20], "tornozeloE": [5],
-          "coluna": [3], "peito": [3]
+          "coxaE": [
+            15,
+            12,
+            12
+          ],
+          "joelhoE": [
+            20
+          ],
+          "tornozeloE": [
+            5
+          ],
+          "coluna": [
+            3
+          ],
+          "peito": [
+            3
+          ]
         },
         "dobradica": 50,
-        "alvos": { "maoE": { "posicao": [0.22, 0.92, 0.10], "cotovelo": [0.5, -0.3, -0.8] } }
+        "alvos": {
+          "maoE": {
+            "posicao": [
+              0.22,
+              0.92,
+              0.1
+            ],
+            "cotovelo": [
+              0.5,
+              -0.3,
+              -0.8
+            ]
+          }
+        }
       },
       {
         "t": 1,
         "articulacoes": {
-          "coxaE": [15, 12, 12], "joelhoE": [20], "tornozeloE": [5],
-          "coluna": [3], "peito": [3]
+          "coxaE": [
+            15,
+            12,
+            12
+          ],
+          "joelhoE": [
+            20
+          ],
+          "tornozeloE": [
+            5
+          ],
+          "coluna": [
+            3
+          ],
+          "peito": [
+            3
+          ]
         },
         "dobradica": 50,
-        "alvos": { "maoE": { "posicao": [0.19, 0.52, 0.355], "cotovelo": [0.5, -0.3, -0.8] } }
+        "alvos": {
+          "maoE": {
+            "posicao": [
+              0.19,
+              0.52,
+              0.355
+            ],
+            "cotovelo": [
+              0.5,
+              -0.3,
+              -0.8
+            ]
+          }
+        }
       }
     ],
     "objetos": [
-      { "tipo": "barra", "presoEm": ["maoE", "maoD"] }
+      {
+        "tipo": "barra",
+        "presoEm": [
+          "maoE",
+          "maoD"
+        ]
+      }
     ]
   }
 }

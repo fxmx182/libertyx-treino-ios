@@ -1,0 +1,33 @@
+{
+  "id": "rosca-maquina",
+  "nome": "Rosca na máquina",
+  "musculosPrimarios": [
+    "biceps"
+  ],
+  "musculosSecundarios": [
+    "antebraco"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente-se na máquina com as costas apoiadas no encosto e as mãos nas alças.",
+    "Apoie os cotovelos no apoio, na altura do banco.",
+    "Flexione os cotovelos e puxe a carga até a altura dos ombros.",
+    "Desça devagar até os braços quase esticarem."
+  ],
+  "dicas": [
+    "Cotovelos parados no apoio: só o cotovelo dobra.",
+    "Costas coladas no encosto, sem balançar o tronco.",
+    "Desça mais devagar do que subiu."
+  ],
+  "errosComuns": [
+    "Tirar os cotovelos do apoio para puxar com o tronco.",
+    "Balançar o corpo para mover a carga.",
+    "Parar no meio do movimento."
+  ],
+  "respiracao": "Inspire ao descer a carga e expire ao puxar.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–15"
+}

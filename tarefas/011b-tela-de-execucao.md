@@ -3,6 +3,9 @@
 É o coração do app. Use a `SessaoDeExercicio` do Core (tarefa 010) e o tema
 da 011a. Tudo numa tela só, sem precisar rolar no iPhone comum.
 
+Crie a sessão ao abrir a tela com `inicio: .now` (senão o tempo total não
+conta a 1ª série).
+
 ## Layout de `ExercicioView`
 1. **Topo**: nome do exercício (grande), chips dos músculos, "3 × 8–12".
 2. **Centro — o anel** (≈ 260 pt):

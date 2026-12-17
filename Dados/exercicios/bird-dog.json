@@ -1,0 +1,34 @@
+{
+  "id": "bird-dog",
+  "nome": "Bird dog",
+  "musculosPrimarios": [
+    "lombar"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique em quatro apoios, mãos abaixo dos ombros e joelhos abaixo do quadril.",
+    "Aperte o abdômen e estenda o braço direito e a perna esquerda ao mesmo tempo.",
+    "Segure o tempo com o tronco paralelo ao chão.",
+    "Volte e troque de lado."
+  ],
+  "dicas": [
+    "Tronco parado: nem girando nem caindo para o lado.",
+    "Movimento lento, sem pressa.",
+    "Bom para quem tem a lombar sensível."
+  ],
+  "errosComuns": [
+    "Girar o quadril ao estender.",
+    "Arredondar a lombar.",
+    "Estender braço e perna do mesmo lado."
+  ],
+  "respiracao": "Respire de forma normal e constante.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

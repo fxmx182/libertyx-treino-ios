@@ -1,0 +1,34 @@
+{
+  "id": "rosca-inversa",
+  "nome": "Rosca inversa",
+  "musculosPrimarios": [
+    "antebraco"
+  ],
+  "musculosSecundarios": [
+    "biceps"
+  ],
+  "equipamentos": [
+    "barra",
+    "polia"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Segure a barra com as palmas para baixo e os cotovelos ao lado do tronco.",
+    "Suba a barra até a altura do antebraço, sem dobrar o cotovelo.",
+    "Segure um instante no topo.",
+    "Desça devagar."
+  ],
+  "dicas": [
+    "Pegada pronada: o trabalho e do antebraço.",
+    "Cotovelo fixo, movimento só no punho e no cotovelo.",
+    "Peso leve: é um exercício de isolamento."
+  ],
+  "errosComuns": [
+    "Dobrar o cotovelo e puxar com o bíceps.",
+    "Balançar o tronco.",
+    "Peso pesado com amplitude curta."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

@@ -71,13 +71,14 @@ public struct SessaoDeExercicio: Codable, Equatable {
         fim = nil
     }
 
-    /// Troca o total de séries. Fica entre `max(1, series.count)` e 20; se o
-    /// descanso em curso já cobre todas as séries, a sessão termina.
+    /// Troca o total de séries. Fica entre `max(1, series.count)` e 20; se as
+    /// séries já feitas cobrem o novo total, a sessão termina (em `.emSerie` e
+    /// durante o `.descansando`).
     public mutating func mudarTotalDeSeries(_ novoTotal: Int, em agora: Date) {
         let total = min(20, max(max(1, series.count), novoTotal))
         guard total != totalDeSeries else { return }
         totalDeSeries = total
-        if fase == .descansando, series.count >= total {
+        if (fase == .emSerie || fase == .descansando), series.count >= total {
             fase = .realizado
             fim = agora
             fimDoDescanso = nil

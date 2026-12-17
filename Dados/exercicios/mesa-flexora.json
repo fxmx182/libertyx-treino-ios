@@ -1,0 +1,33 @@
+{
+  "id": "mesa-flexora",
+  "nome": "Mesa flexora",
+  "musculosPrimarios": [
+    "posteriores"
+  ],
+  "musculosSecundarios": [
+    "panturrilhas"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Deite de barriga para baixo na mesa, com o tornozelo preso no apoio.",
+    "Segure as alças lateral e flexione os joelhos levando a barra até o glúteo.",
+    "Segure um instante contraído.",
+    "Volte devagar até quase estender o joelho."
+  ],
+  "dicas": [
+    "Quadril colado na mesa o movimento todo.",
+    "Aponte os pés para baixo, sem girar a perna.",
+    "Descida lenta, sem rebater."
+  ],
+  "errosComuns": [
+    "Tirar o quadril da mesa para levar o peso.",
+    "Flexionar rápido e sem controle.",
+    "Amplitude curta."
+  ],
+  "respiracao": "Inspire descendo e expire flexionando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–15"
+}

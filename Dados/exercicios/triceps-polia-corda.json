@@ -1,0 +1,31 @@
+{
+  "id": "triceps-polia-corda",
+  "nome": "Tríceps na polia com corda",
+  "musculosPrimarios": [
+    "triceps"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique de frente para a polia alta, segurando a corda com as palmas para dentro.",
+    "Empurre a corda para baixo até os braços estenderem.",
+    "No fim, abra as duas pontas da corda para fora.",
+    "Volte devagar até o cotovelo passar de 90 graus."
+  ],
+  "dicas": [
+    "Abrir a corda no fim contratando o tríceps.",
+    "Cotovelo colado ao tronco.",
+    "Descida controlada."
+  ],
+  "errosComuns": [
+    "Soltar o cotovelo do tronco.",
+    "Não abrir a corda no fim.",
+    "Peso pesado com balanço do tronco."
+  ],
+  "respiracao": "Inspire subindo e expire empurrando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–15"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "prancha-lateral",
+  "nome": "Prancha lateral",
+  "musculosPrimarios": [
+    "obliquos"
+  ],
+  "musculosSecundarios": [
+    "abdomen",
+    "abdutores"
+  ],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Deite de lado e apoie o antebraço no chão, cotovelo abaixo do ombro.",
+    "Estenda as pernas, alinhadas.",
+    "Levante o quadril, alinhando o corpo da cabeça aos pés.",
+    "Segure o tempo e troque de lado."
+  ],
+  "dicas": [
+    "Quadril alto o suficiente para o corpo ficar reto.",
+    "Empurre o chão com o cotovelo, não deixe o ombro cair.",
+    "Faça o mesmo tempo dos dois lados."
+  ],
+  "errosComuns": [
+    "Deixar o quadril cair.",
+    "Ombro colapsando em direção ao ouvido.",
+    "Trabalhar um lado muito mais que o outro."
+  ],
+  "respiracao": "Respire de forma normal e constante enquanto segura.",
+  "seriesPadrao": 3,
+  "repeticoes": "20–45 s",
+  "tipo": "tempo"
+}

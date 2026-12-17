@@ -1,0 +1,31 @@
+{
+  "id": "cadeira-extensora",
+  "nome": "Cadeira extensora",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente-se na cadeira extensora com o joelho na linha da máquina e o quadril colado.",
+    "Segure as alças laterais e apoie os pés no apoio inferior.",
+    "Estenda os joelhos levantando o peso.",
+    "Segure um instante no topo e desça devagar."
+  ],
+  "dicas": [
+    "Ajuste o encosto para o joelho ficar na dobradiça da máquina.",
+    "Não trave o joelho no topo.",
+    "Descida lenta: é onde o quadríceps trabalha."
+  ],
+  "errosComuns": [
+    "Dobradiça fora do joelho, causando dor.",
+    "Usar peso pesado e chutar o peso.",
+    "Amplitude curta na descida."
+  ],
+  "respiracao": "Inspire descendo e expire estendendo.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

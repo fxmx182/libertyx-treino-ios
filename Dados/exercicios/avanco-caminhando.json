@@ -1,0 +1,34 @@
+{
+  "id": "avanco-caminhando",
+  "nome": "Avanço caminhando",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "posteriores"
+  ],
+  "equipamentos": [
+    "halter"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique em pé com um halter em cada mão, pés na largura do quadril.",
+    "De um passo a frente e desça flexionando os dois joelhos.",
+    "Descer até o joelho de trás quase tocar o chão.",
+    "Suba e de outro passo, alternando as pernas."
+  ],
+  "dicas": [
+    "Passos constantes, sem parar entre eles.",
+    "Tronco ereto, olhar a frente.",
+    "Se faltar equilíbrio, apoie a mão numa parede."
+  ],
+  "errosComuns": [
+    "Passos curtos, jogando tudo no joelho.",
+    "Joelhos caindo para dentro.",
+    "Arredondar as costas sem halteres bem seguros."
+  ],
+  "respiracao": "Inspire na descida e expire na subida.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

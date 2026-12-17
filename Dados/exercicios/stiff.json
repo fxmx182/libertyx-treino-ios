@@ -1,0 +1,34 @@
+{
+  "id": "stiff",
+  "nome": "Stiff",
+  "musculosPrimarios": [
+    "posteriores"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "lombar"
+  ],
+  "equipamentos": [
+    "barra"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique em pé com a barra na frente das coxas, joelhos semiflexionados e fixos.",
+    "Empurre o quadril para trás, descendo a barra rentes as coxas.",
+    "Descer até a barra chegar perto do joelho, sentindo os posteriores alongarem.",
+    "Suba empurrando o quadril para frente, quadril e posteriores."
+  ],
+  "dicas": [
+    "Joelho semiflexionado e PARADO: é um movimento de quadril.",
+    "Coluna neutra o movimento todo.",
+    "Barra rente as coxas, sem se afastar."
+  ],
+  "errosComuns": [
+    "Flexionar o joelho e virar um agachamento.",
+    "Arredondar a lombar.",
+    "Descer além do ponto que a coluna aguenta."
+  ],
+  "respiracao": "Inspire na descida, prenda e expire na subida.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "pullover-polia",
+  "nome": "Pullover na polia",
+  "musculosPrimarios": [
+    "peito"
+  ],
+  "musculosSecundarios": [
+    "costas",
+    "triceps"
+  ],
+  "equipamentos": [
+    "polia",
+    "banco"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Deite no banco perpendicular a uma polia alta, segurando a barra com as mãos apoiadas no peito.",
+    "Com os braços quase estendidos, leve a barra por cima do peito para trás da cabeça.",
+    "Sinta o peitoral alongar lá embaixo.",
+    "Volte levando a barra até acima do peito, sem dobrar o cotovelo."
+  ],
+  "dicas": [
+    "O cotovelo fica quase travado: é um movimento de ombro.",
+    "Peso leve, foco em sentir a caixa torácica abrir.",
+    "Descida lenta, sem quicar na ponta de baixo."
+  ],
+  "errosComuns": [
+    "Dobrar o cotovelo e virar um remada deitado.",
+    "Peso pesado demais para a amplitude.",
+    "Levar a barra muito abaixo, forçando o ombro."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

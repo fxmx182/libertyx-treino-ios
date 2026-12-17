@@ -1,0 +1,34 @@
+{
+  "id": "superman",
+  "nome": "Superman",
+  "musculosPrimarios": [
+    "lombar"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "posteriores"
+  ],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Deite de barriga para baixo com os braços estendidos a frente.",
+    "Levante braços, peito e pernas do chão ao mesmo tempo.",
+    "Segure o tempo no topo, olhando para o chão.",
+    "Desça devagar sem quicar."
+  ],
+  "dicas": [
+    "Suba pouco: o objetivo e contrair, não levantar alto.",
+    "Queixo para baixo, pescoço neutro.",
+    "Se não der, levante só braços e pernas."
+  ],
+  "errosComuns": [
+    "Estourar o pescoço olhando para frente.",
+    "Subir com impulso rápido.",
+    "Quicar no chão entre as repetições."
+  ],
+  "respiracao": "Expire subindo e inspire descendo.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–15"
+}

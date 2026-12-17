@@ -1,0 +1,33 @@
+{
+  "id": "encolhimento-barra",
+  "nome": "Encolhimento de ombros com barra",
+  "musculosPrimarios": [
+    "trapezio"
+  ],
+  "musculosSecundarios": [
+    "antebraco"
+  ],
+  "equipamentos": [
+    "barra"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique em pé segurando a barra na frente das coxas.",
+    "Com os braços retos, suba os ombros em direção as orelhas.",
+    "Segure um instante no topo.",
+    "Desça devagar, deixando os ombros longos."
+  ],
+  "dicas": [
+    "Movimento só de ombro: cotovelo não dobra.",
+    "Suba reto, sem girar os ombros.",
+    "Segure 1 segundo no topo em cada repetição."
+  ],
+  "errosComuns": [
+    "Dobrar os cotovelos e puxar com as mãos.",
+    "Girar os ombros ao subir.",
+    "Usar peso pesado e perder a amplitude."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–15"
+}

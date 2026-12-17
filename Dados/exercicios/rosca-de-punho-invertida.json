@@ -1,0 +1,32 @@
+{
+  "id": "rosca-de-punho-invertida",
+  "nome": "Rosca de punho invertida",
+  "musculosPrimarios": [
+    "antebraco"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "barra",
+    "banco"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Apoie o antebraço no banco com a mão para baixo segurando a barra.",
+    "Suba o punho levantando a barra com o dorso da mão.",
+    "Segure um instante no topo.",
+    "Desça devagar."
+  ],
+  "dicas": [
+    "Pegada pronada: trabalha a parte de cima do antebraço.",
+    "Só o punho se move.",
+    "Peso leve e repetições mais altas."
+  ],
+  "errosComuns": [
+    "Levantar o braço inteiro.",
+    "Usar peso pesado demais.",
+    "Amplitude curta na descida."
+  ],
+  "respiracao": "Respire de forma normal e constante.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–20"
+}

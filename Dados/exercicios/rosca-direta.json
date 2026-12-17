@@ -1,9 +1,15 @@
 {
   "id": "rosca-direta",
   "nome": "Rosca direta",
-  "musculosPrimarios": ["biceps"],
-  "musculosSecundarios": ["antebraco"],
-  "equipamentos": ["barra"],
+  "musculosPrimarios": [
+    "biceps"
+  ],
+  "musculosSecundarios": [
+    "antebraco"
+  ],
+  "equipamentos": [
+    "barra"
+  ],
   "nivel": "iniciante",
   "execucao": [
     "Fique em pé, segure a barra com as mãos na largura dos ombros e os braços estendidos.",
@@ -14,16 +20,16 @@
   "dicas": [
     "Cotovelos parados, apontando para o chão.",
     "Só os cotovelos dobram; o tronco fica imóvel.",
-    "Desça mais devagar do que subiu.",
-    "Aperte o bíceps no topo, sem pressa."
+    "Desça mais devagar do que subiu."
   ],
   "errosComuns": [
     "Balançar o tronco para subir a barra.",
     "Abrir os cotovelos para os lados.",
-    "Levar o cotovelo para a frente junto com a barra.",
-    "Deixar a barra cair na descida."
+    "Levar o cotovelo para a frente junto com a barra."
   ],
   "respiracao": "Inspire ao descer a barra e expire ao subir.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12",
   "animacao": {
     "duracao": 3.0,
     "espelhar": true,
@@ -32,30 +38,102 @@
       {
         "t": 0,
         "articulacoes": {
-          "coxaE": [5, 12, 12], "joelhoE": [8], "tornozeloE": [3],
-          "coluna": [3], "peito": [3],
-          "ombroE": [0, 8, 0], "cotoveloE": [5]
+          "coxaE": [
+            5,
+            12,
+            12
+          ],
+          "joelhoE": [
+            8
+          ],
+          "tornozeloE": [
+            3
+          ],
+          "coluna": [
+            3
+          ],
+          "peito": [
+            3
+          ],
+          "ombroE": [
+            0,
+            8,
+            0
+          ],
+          "cotoveloE": [
+            5
+          ]
         }
       },
       {
         "t": 0.45,
         "articulacoes": {
-          "coxaE": [5, 12, 12], "joelhoE": [8], "tornozeloE": [3],
-          "coluna": [3], "peito": [3],
-          "ombroE": [0, 8, 0], "cotoveloE": [140]
+          "coxaE": [
+            5,
+            12,
+            12
+          ],
+          "joelhoE": [
+            8
+          ],
+          "tornozeloE": [
+            3
+          ],
+          "coluna": [
+            3
+          ],
+          "peito": [
+            3
+          ],
+          "ombroE": [
+            0,
+            8,
+            0
+          ],
+          "cotoveloE": [
+            140
+          ]
         }
       },
       {
         "t": 1,
         "articulacoes": {
-          "coxaE": [5, 12, 12], "joelhoE": [8], "tornozeloE": [3],
-          "coluna": [3], "peito": [3],
-          "ombroE": [0, 8, 0], "cotoveloE": [5]
+          "coxaE": [
+            5,
+            12,
+            12
+          ],
+          "joelhoE": [
+            8
+          ],
+          "tornozeloE": [
+            3
+          ],
+          "coluna": [
+            3
+          ],
+          "peito": [
+            3
+          ],
+          "ombroE": [
+            0,
+            8,
+            0
+          ],
+          "cotoveloE": [
+            5
+          ]
         }
       }
     ],
     "objetos": [
-      { "tipo": "barra", "presoEm": ["maoE", "maoD"] }
+      {
+        "tipo": "barra",
+        "presoEm": [
+          "maoE",
+          "maoD"
+        ]
+      }
     ]
   }
 }

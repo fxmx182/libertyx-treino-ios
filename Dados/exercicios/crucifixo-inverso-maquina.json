@@ -1,0 +1,34 @@
+{
+  "id": "crucifixo-inverso-maquina",
+  "nome": "Crucifixo inverso na máquina",
+  "musculosPrimarios": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "costas",
+    "trapezio"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente-se na máquina (voador inverso) com o peito apoiado no encosto e as mãos nas alças.",
+    "Abra os braços para os lados em arco.",
+    "Segure um instante com as escápulas juntas.",
+    "Volte devagar até as alças quase se tocarem."
+  ],
+  "dicas": [
+    "Peito apoiado no encosto: nada de puxar com o tronco.",
+    "Cotovelos semiflexionados e fixos.",
+    "Peso leve: é um exercício de isolamento."
+  ],
+  "errosComuns": [
+    "Tirar o peito do encosto e usar as costas.",
+    "Dobrar o cotovelo abrindo.",
+    "Peso pesado com amplitude curta."
+  ],
+  "respiracao": "Inspire fechando e expire abrindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

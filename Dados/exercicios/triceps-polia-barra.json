@@ -1,0 +1,31 @@
+{
+  "id": "triceps-polia-barra",
+  "nome": "Tríceps na polia com barra reta",
+  "musculosPrimarios": [
+    "triceps"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique de frente para a polia alta, com a barra reta na mão e os cotovelos colados ao tronco.",
+    "Empurre a barra para baixo até os braços quase estenderem.",
+    "Segure um instante com o tríceps contraído.",
+    "Volte devagar até o cotovelo passar de 90 graus."
+  ],
+  "dicas": [
+    "Cotovelo colado ao tronco do começo ao fim.",
+    "Tronco ereto, sem inclinar.",
+    "Na volta, deixe o antebraço subir um pouco."
+  ],
+  "errosComuns": [
+    "Soltar o cotovelo e usar o ombro.",
+    "Empurrar rápido sem controlar a volta.",
+    "Amplitude curta na descida."
+  ],
+  "respiracao": "Inspire subindo e expire empurrando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–15"
+}

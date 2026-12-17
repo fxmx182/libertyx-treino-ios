@@ -1,0 +1,34 @@
+{
+  "id": "barra-fixa-supinada",
+  "nome": "Barra fixa supinada",
+  "musculosPrimarios": [
+    "costas"
+  ],
+  "musculosSecundarios": [
+    "biceps",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "barraFixa"
+  ],
+  "nivel": "avancado",
+  "execucao": [
+    "Segure a barra com as palmas para cima, na largura dos ombros.",
+    "Endireite o corpo e aperte o abdômen.",
+    "Puxe o corpo até o queixo ficar acima da barra, cotovelos para trás.",
+    "Desça controlando até estender os braços."
+  ],
+  "dicas": [
+    "A pegada supinada pede mais do bíceps.",
+    "Desça até o final: braço quase reto.",
+    "Se não conseguir ainda, use elástico ou máquina assistida."
+  ],
+  "errosComuns": [
+    "Meia amplitude, sem descer os braços.",
+    "Balançar as pernas para subir.",
+    "Ombros colados nas orelhas."
+  ],
+  "respiracao": "Inspire descendo e expire puxando.",
+  "seriesPadrao": 3,
+  "repeticoes": "4–8"
+}

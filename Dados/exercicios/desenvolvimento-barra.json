@@ -1,0 +1,34 @@
+{
+  "id": "desenvolvimento-barra",
+  "nome": "Desenvolvimento militar com barra",
+  "musculosPrimarios": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "triceps",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "barra"
+  ],
+  "nivel": "avancado",
+  "execucao": [
+    "Fique em pé com a barra apoiada na frente do pescoço, pegada na largura dos ombros.",
+    "Aperte o abdômen e as glúteos, coluna neutra.",
+    "Empurre a barra para cima até os braços estenderem.",
+    "Desça controlando até a barra tocar o pescoço."
+  ],
+  "dicas": [
+    "Sem ajuda das pernas: em pé mesmo.",
+    "Cotovela um pouco a frente da barra, nunca a 90.",
+    "Se a lombar reclamar, faça sentado com encosto."
+  ],
+  "errosComuns": [
+    "Arquear a lombar para empurrar a barra.",
+    "Levar a barra muito para trás da cabeça.",
+    "Descer pouco, sem chegar ao pescoço."
+  ],
+  "respiracao": "Inspire na descida e expire na subida.",
+  "seriesPadrao": 3,
+  "repeticoes": "6–10"
+}

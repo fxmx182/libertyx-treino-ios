@@ -1,0 +1,32 @@
+{
+  "id": "triceps-coice",
+  "nome": "Tríceps coice",
+  "musculosPrimarios": [
+    "triceps"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "halter",
+    "banco"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Apoie uma mão e um joelho no banco, com o tronco paralelo ao chão.",
+    "Segure o halter na outra mão com o cotovelo flexionado a 90 graus.",
+    "Estenda o cotovelo para trás, levanto o halter sem mover o braço inteiro.",
+    "Volte devagar até o cotovelo voltar a 90 graus."
+  ],
+  "dicas": [
+    "Só o cotovelo se move: o braço fica parado.",
+    "Tronco paralelo ao chão, coluna neutra.",
+    "Segure 1 segundo no topo, contraído."
+  ],
+  "errosComuns": [
+    "Levantar o braço inteiro em vez de só o antebraço.",
+    "Arredondar a lombar.",
+    "Balançar o tronco para levar peso."
+  ],
+  "respiracao": "Inspire descendo e expire estendendo.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

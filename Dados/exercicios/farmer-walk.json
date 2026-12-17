@@ -1,0 +1,36 @@
+{
+  "id": "farmer-walk",
+  "nome": "Passeio do fazendeiro",
+  "musculosPrimarios": [
+    "antebraco"
+  ],
+  "musculosSecundarios": [
+    "trapezio",
+    "costas",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "halter",
+    "kettlebell"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Segure um halter ou kettlebell em cada mão, em pé e com os braços retos.",
+    "Estufe o peito e aperte o abdômen.",
+    "Caminhe em linha reta mantendo os pés em ritmo constante.",
+    "Solte as cargas ao parar, sem largar de repente."
+  ],
+  "dicas": [
+    "Ombros para baixo, longe das orelhas.",
+    "Passos curtos e ritmo constante.",
+    "Escolha uma distância de 20 a 40 metros por série."
+  ],
+  "errosComuns": [
+    "Curvar a lombar e arredondar as costas.",
+    "Ombros subindo perto das orelhas.",
+    "Correr e perder o controle da carga."
+  ],
+  "respiracao": "Respire de forma profunda e constante enquanto caminha.",
+  "seriesPadrao": 3,
+  "repeticoes": "30–45 m"
+}

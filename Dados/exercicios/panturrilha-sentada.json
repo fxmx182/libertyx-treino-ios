@@ -1,0 +1,31 @@
+{
+  "id": "panturrilha-sentada",
+  "nome": "Panturrilha sentado",
+  "musculosPrimarios": [
+    "panturrilhas"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente-se na máquina e ajuste a almofada sobre os joelhos.",
+    "Apoie as pontas dos pés na plataforma, calcanhares livres.",
+    "Desça os calcanhares alongando.",
+    "Suba nas pontas o mais alto que der, sem travar."
+  ],
+  "dicas": [
+    "Joelho flexionado isola o gastrocnêmio, que o em pé pega menos.",
+    "Amplitude completa.",
+    "Suba sem bater o osso do joelho."
+  ],
+  "errosComuns": [
+    "Amplitude curta.",
+    "Almofada muito alta, doendo no joelho.",
+    "Movimento rápido sem controle."
+  ],
+  "respiracao": "Respire de forma normal e constante.",
+  "seriesPadrao": 3,
+  "repeticoes": "15–20"
+}

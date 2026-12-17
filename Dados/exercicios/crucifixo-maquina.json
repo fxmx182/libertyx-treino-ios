@@ -1,0 +1,31 @@
+{
+  "id": "crucifixo-maquina",
+  "nome": "Crucifixo na máquina (peck deck)",
+  "musculosPrimarios": [
+    "peito"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente-se na máquina com as costas coladas no encosto e os braços nas almofadas.",
+    "Comece com as almofadas fechadas na frente do peito.",
+    "Abra os braços empurrando as almofadas para os lados.",
+    "Volte devagar até as almofadas se tocarem leve."
+  ],
+  "dicas": [
+    "Ajuste o assento para a almofada ficar na altura do peito.",
+    "Pare um instante aberto, contratando o peitoral.",
+    "Na volta, não deixe as almofadas baterem."
+  ],
+  "errosComuns": [
+    "Assento alto demais: as almofadas ficam no ombro.",
+    "Arco rápido na volta, sem controle.",
+    "Tirar as costas do encosto."
+  ],
+  "respiracao": "Inspire abrindo e expire fechando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–15"
+}

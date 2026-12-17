@@ -1,0 +1,32 @@
+{
+  "id": "triceps-unilateral-polia",
+  "nome": "Tríceps unilateral na polia",
+  "musculosPrimarios": [
+    "triceps"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "polia",
+    "halter"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique de frente para a polia alta, segurando a manete com um braço.",
+    "Cole o cotovelo ao tronco e o tronco ereto.",
+    "Empurre a manete para baixo até estender o cotovelo.",
+    "Volte devagar e troque de braço a cada repetição."
+  ],
+  "dicas": [
+    "Faz um braço por vez: da para sentir cada lado.",
+    "Cotovelo colado ao tronco.",
+    "Amplitude completa na volta."
+  ],
+  "errosComuns": [
+    "Soltar o cotovelo do tronco.",
+    "Inclinar o tronco para empurrar.",
+    "Voltar pouco, sem tensão."
+  ],
+  "respiracao": "Inspire subindo e expire empurrando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

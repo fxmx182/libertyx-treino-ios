@@ -1,0 +1,35 @@
+{
+  "id": "polichinelo",
+  "nome": "Polichinelo",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "panturrilhas",
+    "ombros"
+  ],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique em pé com os pés juntos e os braços ao lado do corpo.",
+    "Salte abrindo as pernas e subindo os braços acima da cabeça.",
+    "Salte voltando a fechar pernas e braços.",
+    "Repita em ritmo constante."
+  ],
+  "dicas": [
+    "Aterrissagem macia, com o joelho flexionado.",
+    "Ritmo constante para subir a frequência cardíaca.",
+    "Bom aquecimento antes de levantar peso."
+  ],
+  "errosComuns": [
+    "Aterrissar dura, com o joelho reto.",
+    "Braços muito baixos, sem subir acima da cabeça.",
+    "Parar entre as séries sem ritmo."
+  ],
+  "respiracao": "Respire de forma rápida e constante.",
+  "seriesPadrao": 3,
+  "repeticoes": "30–60 s",
+  "tipo": "tempo"
+}

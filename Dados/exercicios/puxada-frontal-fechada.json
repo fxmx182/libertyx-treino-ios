@@ -1,0 +1,34 @@
+{
+  "id": "puxada-frontal-fechada",
+  "nome": "Puxada frontal fechada",
+  "musculosPrimarios": [
+    "costas"
+  ],
+  "musculosSecundarios": [
+    "biceps"
+  ],
+  "equipamentos": [
+    "polia",
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente-se na máquina com as coxas presas.",
+    "Segure a barra com as mãos na largura dos ombros.",
+    "Puxe a barra até o peito, juntando as escápulas.",
+    "Volte controlando até os braços quase estenderem."
+  ],
+  "dicas": [
+    "Pegada fechada deixa usar mais carga.",
+    "Estufe o peito e mantenha as escápulas juntas no fim.",
+    "Barra sempre na frente do tronco, nunca atrás."
+  ],
+  "errosComuns": [
+    "Puxar atrás da cabeça, o que não existe na máquina.",
+    "Usar o peso do corpo para puxar, inclinando o tronco.",
+    "Subir deixando a barra bater nas polias."
+  ],
+  "respiracao": "Inspire subindo e expire puxando.",
+  "seriesPadrao": 4,
+  "repeticoes": "8–12"
+}

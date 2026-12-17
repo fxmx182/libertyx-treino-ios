@@ -1,0 +1,35 @@
+{
+  "id": "flexao-de-bracos",
+  "nome": "Flexão de braços",
+  "musculosPrimarios": [
+    "peito"
+  ],
+  "musculosSecundarios": [
+    "triceps",
+    "ombros",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Deite de barriga para baixo e apoie as mãos um pouco mais largas que os ombros.",
+    "Endireite o corpo da cabeça ao quadril, apertando o abdômen.",
+    "Desça o peito em direção ao chão flexionando os cotovelos.",
+    "Empurre de volta até estender os braços."
+  ],
+  "dicas": [
+    "Corpo reto como uma prancha, quadril não sobe nem desce.",
+    "Cotovelos para trás, em torno de 45 graus do tronco.",
+    "Se ficar difícil, apoie os joelhos no chão."
+  ],
+  "errosComuns": [
+    "Empinar o quadril e encurtar a amplitude.",
+    "Só descer a cabeça, sem descer o tronco.",
+    "Mãos muito fechadas, castigando o punho."
+  ],
+  "respiracao": "Inspire na descida e expire na subida.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–15"
+}

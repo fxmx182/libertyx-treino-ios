@@ -1,0 +1,33 @@
+{
+  "id": "coice-na-polia",
+  "nome": "Coice na polia",
+  "musculosPrimarios": [
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "posteriores"
+  ],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Prenda a tira no tornozelo e apoie-se numa máquina ou parede.",
+    "Recue alguns passos e fique de lado para a polia.",
+    "Empurre a perna para trás estendendo o quadril, sem girar o tronco.",
+    "Volte devagar sem deixar a perna descer."
+  ],
+  "dicas": [
+    "Só o quadril se move: o joelho fica parado.",
+    "Tronco ereto, apertando o abdômen.",
+    "Peso leve e repetições mais altas."
+  ],
+  "errosComuns": [
+    "Girar o tronco e usar a lombar.",
+    "Flexionar o joelho e virar outro exercício.",
+    "Peso pesado com amplitude curta."
+  ],
+  "respiracao": "Inspire voltando e expire empurrando para trás.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

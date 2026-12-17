@@ -1,0 +1,36 @@
+{
+  "id": "flexao-declinada",
+  "nome": "Flexão declinada",
+  "musculosPrimarios": [
+    "peito"
+  ],
+  "musculosSecundarios": [
+    "ombros",
+    "triceps",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "pesoCorporal",
+    "banco"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Apoie os pés num banco e as mãos no chão, um pouco a frente dos ombros.",
+    "Endireite o corpo inteiro, com o quadril mais alto que a cabeça.",
+    "Desça o peito até perto do chão.",
+    "Empurre de volta até estender os braços."
+  ],
+  "dicas": [
+    "O pés no banco deixa mais carga para o peito e o ombro.",
+    "Punho forte: aqueça antes.",
+    "Descer mais devagar que subir."
+  ],
+  "errosComuns": [
+    "Perder o apoio do pé e desalinhar o corpo.",
+    "Cotovelos muito abertos.",
+    "Quicar no chão em vez de descer controlando."
+  ],
+  "respiracao": "Inspire na descida e expire na subida.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

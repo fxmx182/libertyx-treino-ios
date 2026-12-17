@@ -1,0 +1,31 @@
+{
+  "id": "abdominal-infra",
+  "nome": "Abdominal infra",
+  "musculosPrimarios": [
+    "abdomen"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Deite de costas com as mãos embaixo do quadril ou presas num apoio.",
+    "Cole a lombar no chão e flexione a coluna lombar.",
+    "Leve os pés em direção ao quadril, quadril subindo um pouco.",
+    "Desça devagar sem deixar a lombar arquear."
+  ],
+  "dicas": [
+    "Quem move é a pelve, não as pernas.",
+    "Lombar colada no chão o tempo todo.",
+    "Se incomodar, dobre um joelho."
+  ],
+  "errosComuns": [
+    "Arquear a lombar ao descer as pernas.",
+    "Só levantar as pernas sem enrolar a pelve.",
+    "Fazer rápido com impulso."
+  ],
+  "respiracao": "Expire subindo e inspire descendo.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–20"
+}

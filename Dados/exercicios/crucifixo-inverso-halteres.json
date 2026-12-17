@@ -1,0 +1,34 @@
+{
+  "id": "crucifixo-inverso-halteres",
+  "nome": "Crucifixo inverso com halteres",
+  "musculosPrimarios": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "costas"
+  ],
+  "equipamentos": [
+    "halter",
+    "banco"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Apoie a testa num banco inclinado, com um halter em cada mão pendurada.",
+    "Com os cotovelos semiflexionados, abra os braços para os lados.",
+    "Segure um instante no topo.",
+    "Volte devagar até a posição inicial."
+  ],
+  "dicas": [
+    "Peito apoiado no banco protege a lombar.",
+    "Suba só até a linha do ombro.",
+    "Peso leve, movimento controlado."
+  ],
+  "errosComuns": [
+    "Dobrar o cotovelo e puxar.",
+    "Arredondar a lombar sem apoio.",
+    "Subir acima do ombro."
+  ],
+  "respiracao": "Inspire descendo e expire abrindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "kettlebell-swing",
+  "nome": "Kettlebell swing",
+  "musculosPrimarios": [
+    "posteriores"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "lombar",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "kettlebell"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique em pé com os pés largos e flexione os joelhos.",
+    "Empurre o quadril para trás e leve o kettlebell entre as pernas.",
+    "Empurre o chão com força, explosivo, levando o kettlebell até a altura do peito.",
+    "Deixe o kettlebell voltar e repita no mesmo ritmo."
+  ],
+  "dicas": [
+    "Quem move é o quadril: é um balanço, não um agachamento.",
+    "Braços retos, só guiam a carga.",
+    "O kettlebell chega até a altura do peito, não acima."
+  ],
+  "errosComuns": [
+    "Levantar com os braços, virando um remoto.",
+    "Agachar em vez de empurrar o quadril.",
+    "Arredondar a lombar no topo."
+  ],
+  "respiracao": "Expire na explosão e inspire voltando.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–20"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "rosca-martelo",
+  "nome": "Rosca martelo",
+  "musculosPrimarios": [
+    "biceps"
+  ],
+  "musculosSecundarios": [
+    "antebraco"
+  ],
+  "equipamentos": [
+    "halter"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique em pé com um halter em cada mão, palmas viradas para dentro.",
+    "Suba os halteres até o ombro sem girar o punho.",
+    "Segure um instante no topo.",
+    "Desça devagar, mantendo a palma para dentro."
+  ],
+  "dicas": [
+    "A pegada neutra foca o braquial e o antebraço.",
+    "Cotovelo fixo ao lado do tronco.",
+    "Peso um pouco maior que na rosca comum."
+  ],
+  "errosComuns": [
+    "Girar o punho na subida.",
+    "Abrir o cotovelo.",
+    "Balançar o corpo."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

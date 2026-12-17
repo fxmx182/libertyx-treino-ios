@@ -1,0 +1,36 @@
+{
+  "id": "terra-sumo",
+  "nome": "Terra sumô",
+  "musculosPrimarios": [
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "posteriores",
+    "quadriceps",
+    "adutores"
+  ],
+  "equipamentos": [
+    "barra",
+    "kettlebell"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique em pé com os pés bem largos, pontas para fora, e segure a barra no meio das pernas.",
+    "Flexione os joelhos e desça empurrando o quadril para trás, peito alto.",
+    "Puxe a barra rentes as pernas até ela chegar na altura do quadril.",
+    "Empurre o chão e estenda o quadril para subir, apertando os glúteos."
+  ],
+  "dicas": [
+    "Barra sempre colada nas pernas, subindo reto.",
+    "Joelhos abertos acompanhando a ponta do pé.",
+    "O trabalho e de quadril: empurre o chão, não puxe com as costas."
+  ],
+  "errosComuns": [
+    "Arredondar a lombar ao descer.",
+    "Puxar com as costas em vez de empurrar com as pernas.",
+    "Joelhos caindo para dentro na subida."
+  ],
+  "respiracao": "Inspire na descida, prenda e expire na subida.",
+  "seriesPadrao": 3,
+  "repeticoes": "5–8"
+}

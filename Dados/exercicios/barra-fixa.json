@@ -1,9 +1,17 @@
 {
   "id": "barra-fixa",
   "nome": "Barra fixa",
-  "musculosPrimarios": ["costas"],
-  "musculosSecundarios": ["biceps", "trapezio", "abdomen"],
-  "equipamentos": ["barraFixa"],
+  "musculosPrimarios": [
+    "costas"
+  ],
+  "musculosSecundarios": [
+    "biceps",
+    "trapezio",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "barraFixa"
+  ],
   "nivel": "avancado",
   "execucao": [
     "Segure a barra com as mãos mais abertas que os ombros, palmas para frente.",
@@ -15,50 +23,131 @@
   "dicas": [
     "Escápulas para baixo e peito aberto em todo o movimento.",
     "Pés juntos e parados, sem balançar as pernas.",
-    "Desça mais devagar do que subiu.",
-    "Aperte as escápulas no topo, sem jogar a cabeça para frente."
+    "Desça mais devagar do que subiu."
   ],
   "errosComuns": [
     "Balançar as pernas e o tronco para dar impulso.",
     "Subir só com o braço, sem usar as costas.",
-    "Cotovelos abrindo para os lados sem controle.",
-    "Relaxar os ombros embaixo, soltando a tensão."
+    "Cotovelos abrindo para os lados sem controle."
   ],
   "respiracao": "Inspire ao descer e expire ao subir.",
+  "seriesPadrao": 3,
+  "repeticoes": "4–8",
   "animacao": {
     "duracao": 3.2,
     "espelhar": true,
     "ancora": "maos",
-    "posicaoAncora": [0, 2.25, 0],
+    "posicaoAncora": [
+      0,
+      2.25,
+      0
+    ],
     "quadros": [
       {
         "t": 0,
         "articulacoes": {
-          "coxaE": [3, 3, 5], "joelhoE": [6], "tornozeloE": [3],
-          "coluna": [3], "peito": [0],
-          "ombroE": [175, 6, 0], "cotoveloE": [8]
+          "coxaE": [
+            3,
+            3,
+            5
+          ],
+          "joelhoE": [
+            6
+          ],
+          "tornozeloE": [
+            3
+          ],
+          "coluna": [
+            3
+          ],
+          "peito": [
+            0
+          ],
+          "ombroE": [
+            175,
+            6,
+            0
+          ],
+          "cotoveloE": [
+            8
+          ]
         }
       },
       {
         "t": 0.45,
-        "raizRotacao": [-12, 0, 0],
+        "raizRotacao": [
+          -12,
+          0,
+          0
+        ],
         "articulacoes": {
-          "coxaE": [3, 3, 5], "joelhoE": [6], "tornozeloE": [3],
-          "coluna": [5], "peito": [0],
-          "ombroE": [45, 60, 0], "cotoveloE": [160]
+          "coxaE": [
+            3,
+            3,
+            5
+          ],
+          "joelhoE": [
+            6
+          ],
+          "tornozeloE": [
+            3
+          ],
+          "coluna": [
+            5
+          ],
+          "peito": [
+            0
+          ],
+          "ombroE": [
+            45,
+            60,
+            0
+          ],
+          "cotoveloE": [
+            160
+          ]
         }
       },
       {
         "t": 1,
         "articulacoes": {
-          "coxaE": [3, 3, 5], "joelhoE": [6], "tornozeloE": [3],
-          "coluna": [3], "peito": [0],
-          "ombroE": [175, 6, 0], "cotoveloE": [8]
+          "coxaE": [
+            3,
+            3,
+            5
+          ],
+          "joelhoE": [
+            6
+          ],
+          "tornozeloE": [
+            3
+          ],
+          "coluna": [
+            3
+          ],
+          "peito": [
+            0
+          ],
+          "ombroE": [
+            175,
+            6,
+            0
+          ],
+          "cotoveloE": [
+            8
+          ]
         }
       }
     ],
     "objetos": [
-      { "tipo": "barraFixa", "posicao": [0, 2.25, 0] }
+      {
+        "tipo": "barraFixa",
+        "posicao": [
+          0,
+          2.25,
+          0
+        ]
+      }
     ]
   }
 }

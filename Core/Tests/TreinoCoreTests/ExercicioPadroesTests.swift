@@ -54,8 +54,9 @@ final class ExercicioPadroesTests: XCTestCase {
                 let dados = try Data(contentsOf: pasta.appendingPathComponent("supino-reto.json"))
                 let exercicio = try JSONDecoder().decode(Exercicio.self, from: dados)
                 XCTAssertNotNil(exercicio.animacao, "os arquivos antigos continuam com animacao")
-                XCTAssertEqual(exercicio.seriesPadrao, 3)
-                XCTAssertEqual(exercicio.repeticoes, "10–12")
+                // A tarefa 010b passou a trazer os campos no proprio JSON.
+                XCTAssertEqual(exercicio.seriesPadrao, 4)
+                XCTAssertEqual(exercicio.repeticoes, "8–12")
                 XCTAssertEqual(exercicio.tipo, .forca)
                 return
             }

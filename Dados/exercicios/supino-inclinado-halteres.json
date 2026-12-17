@@ -1,0 +1,35 @@
+{
+  "id": "supino-inclinado-halteres",
+  "nome": "Supino inclinado com halteres",
+  "musculosPrimarios": [
+    "peito"
+  ],
+  "musculosSecundarios": [
+    "triceps",
+    "ombros"
+  ],
+  "equipamentos": [
+    "halter",
+    "banco"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Deite no banco inclinado (30 a 45 graus) com um halter em cada mão.",
+    "Comece com os halteres acima do peito, palmas para frente.",
+    "Desça os halteres em arco, abrindo os cotovelos para os lados.",
+    "Suba juntando os halteres acima do peito, sem bater um no outro."
+  ],
+  "dicas": [
+    "Inclinação de 30 a 45 graus: mais que isso o trabalho vai para o ombro.",
+    "Desça até sentir o peitoral alongar, não abaixo do tronco.",
+    "Escapulas juntas o movimento todo."
+  ],
+  "errosComuns": [
+    "Banco inclinado alto demais, virando um desenvolvimento.",
+    "Cotovelos muito abertos, castigando o ombro.",
+    "Subir soltando o peitoral e empurrando com o ombro."
+  ],
+  "respiracao": "Inspire na descida e expire na subida.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

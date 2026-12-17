@@ -1,0 +1,32 @@
+{
+  "id": "panturrilha-unilateral-halter",
+  "nome": "Panturrilha unilateral com halter",
+  "musculosPrimarios": [
+    "panturrilhas"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "halter",
+    "banco"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique em pé com uma mão apoiada na parede e um halter na outra, ao lado do corpo.",
+    "Apoie a ponta do pé num degrau ou no chão, calcanhar livre.",
+    "Desça o calcanhar alongando a panturrilha.",
+    "Suba na ponta do pé o mais alto que der."
+  ],
+  "dicas": [
+    "Apoio na parede para não perder o equilíbrio.",
+    "Joelho reto.",
+    "Amplitude completa e ritmo lento."
+  ],
+  "errosComuns": [
+    "Usar o pé inteiro e não descer o calcanhar.",
+    "Soltar o apoio e equilibrar mal.",
+    "Movimento rápido."
+  ],
+  "respiracao": "Respire de forma normal e constante.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–20"
+}

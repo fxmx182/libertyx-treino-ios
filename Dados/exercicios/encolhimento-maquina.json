@@ -1,0 +1,31 @@
+{
+  "id": "encolhimento-maquina",
+  "nome": "Encolhimento de ombros na máquina",
+  "musculosPrimarios": [
+    "trapezio"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique em pé na máquina, com o apoio na altura dos ombros.",
+    "Segure as alças com os braços retos.",
+    "Suba os ombros em direção as orelhas.",
+    "Segure um instante e desça devagar."
+  ],
+  "dicas": [
+    "Ajuste a altura do apoio antes de começar.",
+    "Movimento vertical, sem girar.",
+    "Segure 1 segundo no topo."
+  ],
+  "errosComuns": [
+    "Dobrar os cotovelos para empurrar.",
+    "Usar o peso do corpo inclinando para baixo.",
+    "Amplitude curta."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

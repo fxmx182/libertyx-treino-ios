@@ -1,0 +1,31 @@
+{
+  "id": "crunch-na-polia",
+  "nome": "Crunch na polia",
+  "musculosPrimarios": [
+    "abdomen"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Apoie as costas numa polia baixa, com a corda sobre o pescoço, de joelhos na frente.",
+    "Segure a corda com as mãos ao lado da cabeça, cotovelos abertos.",
+    "Enrole a coluna flexionando o tronco em direção aos joelhos.",
+    "Volte devagar até as escápulas ficarem apoiadas."
+  ],
+  "dicas": [
+    "O peso permite progressão, igual a um abdominal com carga.",
+    "Só a coluna flexiona: braços só seguram a corda.",
+    "Cotovelo abre para os lados, não para frente."
+  ],
+  "errosComuns": [
+    "Puxar a cabeça com a corda.",
+    "Usar os braços e o quadril para levantar.",
+    "Peso pesado com amplitude curta."
+  ],
+  "respiracao": "Expire dobrando e inspire voltando.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

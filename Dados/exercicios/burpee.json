@@ -1,0 +1,35 @@
+{
+  "id": "burpee",
+  "nome": "Burpee",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "peito",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique em pé e agache até as mãos tocarem o chão, na frente dos pés.",
+    "Salte para trás ficando em prancha e faça uma flexão se o nível pedir.",
+    "Recue os pés para a posição de prancha, peito no chão.",
+    "Suba em pé e de um pequeno salto."
+  ],
+  "dicas": [
+    "Ritmo constante vale mais que velocidade solta.",
+    "Lombar neutra na prancha.",
+    "Iniciante: faça sem a flexão e sem o salto."
+  ],
+  "errosComuns": [
+    "Quicar a prancha com o quadril no chão.",
+    "Sem flexão e sem subida, virando um exercício só de perna.",
+    "Prender a respiração."
+  ],
+  "respiracao": "Respire de forma rápida e constante, sem prender o ar.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–15"
+}

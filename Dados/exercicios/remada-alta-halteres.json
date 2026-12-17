@@ -1,0 +1,33 @@
+{
+  "id": "remada-alta-halteres",
+  "nome": "Remada alta com halteres",
+  "musculosPrimarios": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "trapezio"
+  ],
+  "equipamentos": [
+    "halter"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique em pé com um halter em cada mão na frente das coxas.",
+    "Suba os braços para o lado até a altura do ombro, palmas para baixo.",
+    "Segure um instante no topo.",
+    "Desça devagar."
+  ],
+  "dicas": [
+    "Pare na linha do ombro: acima isso vira encolhimento.",
+    "Cotovelos semiflexionados.",
+    "Tronco ereto, sem balançar."
+  ],
+  "errosComuns": [
+    "Subir acima do ombro.",
+    "Dobrar os cotovelos e puxar.",
+    "Peso pesado com impulso do tronco."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

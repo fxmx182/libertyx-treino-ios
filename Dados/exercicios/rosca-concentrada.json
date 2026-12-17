@@ -1,0 +1,32 @@
+{
+  "id": "rosca-concentrada",
+  "nome": "Rosca concentrada",
+  "musculosPrimarios": [
+    "biceps"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "halter",
+    "banco"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente-se no banco e apoie o cotovelo na parte interna da coxa.",
+    "Segure o halter com o braço estendido e a palma para cima.",
+    "Flexione o cotovelo levando o halter até o ombro.",
+    "Desça devagar até o braço estender."
+  ],
+  "dicas": [
+    "O cotovelo apoiado impede o balanço.",
+    "Suba sem girar o punho.",
+    "Isola o bíceps: peso moderado."
+  ],
+  "errosComuns": [
+    "Tirar o cotovelo da coxa e usar o tronco.",
+    "Levar o cotovelo para frente.",
+    "Descer o halter batendo na perna."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

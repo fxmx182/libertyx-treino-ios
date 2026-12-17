@@ -42,6 +42,9 @@ O dono quer o app **simples, funcional e com design criativo**. O avatar sai.
      Tríceps, Pernas (quadríceps+posteriores+adutores/abdutores), Glúteos,
      Panturrilhas, Abdômen (abdômen+oblíquos+lombar), Antebraço/Trapézio,
      Corpo inteiro): ícone colorido, nome, "12 exercícios".
+     "Corpo inteiro" não tem `GrupoMuscular`: use a lista fixa de ids
+     `burpee`, `polichinelo`, `corda-naval`, `mountain-climber`,
+     `kettlebell-swing` (eles saem dos outros grupos do app).
      Esse agrupamento de "Pernas" etc. fica no Core
      (`Catalogo/GrupoDoApp.swift`, enum com os `GrupoMuscular` de cada um),
      com teste de que todo exercício cai em algum grupo.

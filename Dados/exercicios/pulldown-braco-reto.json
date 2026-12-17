@@ -1,0 +1,33 @@
+{
+  "id": "pulldown-braco-reto",
+  "nome": "Pulldown com braço reto",
+  "musculosPrimarios": [
+    "costas"
+  ],
+  "musculosSecundarios": [
+    "ombros"
+  ],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique de joelhos ou em pé na polia alta, segurando a barra com os braços estendidos.",
+    "Mantenha os braços retos e leve a barra em arco até a frente do quadril.",
+    "Puxe com as costas, estufando o peito.",
+    "Volte devagar até os braços ficarem acima da cabeça."
+  ],
+  "dicas": [
+    "Cotovelo travado: o movimento e de ombro, não de cotovelo.",
+    "Tronco quase reto, inclinando pouco.",
+    "Barra vai até a frente do quadril, não ao peito."
+  ],
+  "errosComuns": [
+    "Dobrar o cotovelo e virar uma puxada.",
+    "Inclinar o tronco e usar o peso do corpo.",
+    "Voltar pouco, sem abrir o ombro."
+  ],
+  "respiracao": "Inspire subindo e expire puxando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–15"
+}

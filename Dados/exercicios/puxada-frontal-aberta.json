@@ -1,0 +1,35 @@
+{
+  "id": "puxada-frontal-aberta",
+  "nome": "Puxada frontal aberta",
+  "musculosPrimarios": [
+    "costas"
+  ],
+  "musculosSecundarios": [
+    "biceps",
+    "ombros"
+  ],
+  "equipamentos": [
+    "polia",
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente-se na máquina e prenda as coxas no apoio.",
+    "Segure a barra com as mãos bem abertas, palmas para frente.",
+    "Puxe a barra até a parte alta do peito, estufando o peito.",
+    "Suba devagar até os braços quase estenderem."
+  ],
+  "dicas": [
+    "Pegada bem aberta foca a parte externa das costas.",
+    "Puxe com os cotovelos, não com as mãos.",
+    "Tronco quase reto, sem balançar."
+  ],
+  "errosComuns": [
+    "Inclinar o tronco para trás a cada repetição.",
+    "Deixar os ombros subirem nos ombros ouvidos.",
+    "Pegada larga demais, perdendo força."
+  ],
+  "respiracao": "Inspire subindo e expire puxando.",
+  "seriesPadrao": 4,
+  "repeticoes": "10–12"
+}

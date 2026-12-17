@@ -1,0 +1,33 @@
+{
+  "id": "cadeira-abdutora",
+  "nome": "Cadeira abdutora",
+  "musculosPrimarios": [
+    "abdutores"
+  ],
+  "musculosSecundarios": [
+    "gluteos"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente-se na máquina com os pés nas almofadas externas e as costas no encosto.",
+    "Tronco ereto, segure as alças laterais.",
+    "Empurre as almofadas para fora abrindo as pernas.",
+    "Segure um instante e volte devagar."
+  ],
+  "dicas": [
+    "Incline o tronco um pouco a frente para pegar mais glúteo.",
+    "Volte controlado, sem bater.",
+    "Repetições mais altas."
+  ],
+  "errosComuns": [
+    "Peso pesado com balanço do tronco.",
+    "Voltar sem tensão.",
+    "Almofada na altura errada do quadril."
+  ],
+  "respiracao": "Inspire voltando e expire abrindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "15–20"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "corda-naval",
+  "nome": "Corda naval",
+  "musculosPrimarios": [
+    "costas"
+  ],
+  "musculosSecundarios": [
+    "ombros",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "avancado",
+  "execucao": [
+    "Sente-se no chão com as pernas flexionadas e segure as pontas da corda naval.",
+    "Estenda os braços para trás, puxando a corda com as costas.",
+    "Recue os braços até a corda solta na frente.",
+    "Puxe de volta em ritmo constante, sem o corpo sair do lugar."
+  ],
+  "dicas": [
+    "Quadril fica no chão: só os braços se estendem.",
+    "Puxe com as escápulas, não com o bíceps.",
+    "Se faltar força, flexione um joelho."
+  ],
+  "errosComuns": [
+    "Deixar o quadril sair do chão.",
+    "Puxar só com os braços.",
+    "Ritmo solto, sem controle."
+  ],
+  "respiracao": "Respire de forma constante, sem prender o ar.",
+  "seriesPadrao": 3,
+  "repeticoes": "20–40 s",
+  "tipo": "tempo"
+}

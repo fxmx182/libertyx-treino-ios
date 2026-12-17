@@ -1,0 +1,34 @@
+{
+  "id": "desenvolvimento-arnold",
+  "nome": "Desenvolvimento Arnold",
+  "musculosPrimarios": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "triceps"
+  ],
+  "equipamentos": [
+    "halter",
+    "banco"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Sente-se no banco com um halter em cada mão, na frente do rosto, palmas para você.",
+    "Gire as palmas para fora enquanto empurra para cima.",
+    "Suba até quase estender os braços.",
+    "Volte girando as palmas de volta para você."
+  ],
+  "dicas": [
+    "O giro acompanha o empurrar, não é um movimento separado.",
+    "Cotovela a uns 45 graus do tronco.",
+    "Descida lenta, controlando o giro."
+  ],
+  "errosComuns": [
+    "Girar rápido demais sem controle.",
+    "Descer os halteres abaixo da linha do ombro.",
+    "Arquear a lombar."
+  ],
+  "respiracao": "Inspire na descida e expire empurrando.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

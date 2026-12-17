@@ -1,0 +1,35 @@
+{
+  "id": "face-pull",
+  "nome": "Face pull na polia",
+  "musculosPrimarios": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "costas",
+    "trapezio"
+  ],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Prenda uma corda numa polia na altura do rosto e segure com as duas mãos.",
+    "Recue alguns passos e fique com um pé a frente do outro.",
+    "Puxe a corda em direção ao rosto, abrindo os cotovelos para os lados.",
+    "Acabe com as mãos perto das orelhas e escápulas juntas.",
+    "Volte devagar."
+  ],
+  "dicas": [
+    "Polia na altura do rosto, nunca abaixo.",
+    "Cotovelos altos, na linha dos ombros.",
+    "Tronco parado: quem move é o cotovelo."
+  ],
+  "errosComuns": [
+    "Puxar para baixo, virando uma remada.",
+    "Usar peso pesado e girar o tronco.",
+    "Voltar sem tensão, deixando o braço ir só."
+  ],
+  "respiracao": "Inspire voltando e expire puxando.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

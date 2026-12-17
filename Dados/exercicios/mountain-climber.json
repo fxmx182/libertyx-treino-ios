@@ -1,0 +1,36 @@
+{
+  "id": "mountain-climber",
+  "nome": "Mountain climber",
+  "musculosPrimarios": [
+    "abdomen"
+  ],
+  "musculosSecundarios": [
+    "quadriceps",
+    "ombros",
+    "costas"
+  ],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique em prancha, mãos abaixo dos ombros e corpo alinhado.",
+    "Leve o joelho direito em direção ao peito.",
+    "Troque as pernas em ritmo constante, como se corresse no chão.",
+    "Mantenha o quadril baixo o tempo todo."
+  ],
+  "dicas": [
+    "Quadril baixo: se subir, vira um exercício de quadril.",
+    "Ritmo constante, respiração solta.",
+    "Aperte o abdômen para proteger a lombar."
+  ],
+  "errosComuns": [
+    "Empinar o quadril a cada troca.",
+    "Descarregar o peso nos ombros.",
+    "Prender a respiração."
+  ],
+  "respiracao": "Respire de forma rápida e constante.",
+  "seriesPadrao": 3,
+  "repeticoes": "30–45 s",
+  "tipo": "tempo"
+}

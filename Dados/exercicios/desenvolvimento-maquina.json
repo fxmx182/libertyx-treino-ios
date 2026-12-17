@@ -1,0 +1,33 @@
+{
+  "id": "desenvolvimento-maquina",
+  "nome": "Desenvolvimento na máquina",
+  "musculosPrimarios": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "triceps"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente-se na máquina com as costas coladas no encosto e os pés no chão.",
+    "Segure as alças na altura dos ombros.",
+    "Empurre para cima até quase estender os braços.",
+    "Desça devagar até as alças ficarem na linha do ombro."
+  ],
+  "dicas": [
+    "Ajuste o assento para as alças ficarem na altura do rosto.",
+    "Cotovelos a uns 45 graus do tronco.",
+    "Não deixe as alças baterem na volta."
+  ],
+  "errosComuns": [
+    "Assento alto demais, travando o ombro.",
+    "Tirar as costas do encosto.",
+    "Descer pouco, sem amplitude."
+  ],
+  "respiracao": "Inspire na descida e expire empurrando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

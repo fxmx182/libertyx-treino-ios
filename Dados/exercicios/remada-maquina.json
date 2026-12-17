@@ -1,0 +1,34 @@
+{
+  "id": "remada-maquina",
+  "nome": "Remada na máquina",
+  "musculosPrimarios": [
+    "costas"
+  ],
+  "musculosSecundarios": [
+    "biceps",
+    "trapezio"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente-se na máquina com os pés no apoio e as costas contra o encosto.",
+    "Segure os puxadores na largura dos ombros.",
+    "Puxe os puxadores em direção ao abdômen, juntando as escápulas.",
+    "Volte devagar até os braços quase estenderem."
+  ],
+  "dicas": [
+    "Ajuste o encosto para o puxador ficar na linha do abdômen.",
+    "Ombros para baixo, peito aberto.",
+    "Tronco parado: o movimento e de cotovelo."
+  ],
+  "errosComuns": [
+    "Puxar com os braços e não sentir as costas.",
+    "Balançar o tronco para frente e para trás.",
+    "Encosto na altura errada."
+  ],
+  "respiracao": "Inspire voltando e expire puxando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "step-up",
+  "nome": "Step-up (subida no banco)",
+  "musculosPrimarios": [
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "quadriceps",
+    "posteriores"
+  ],
+  "equipamentos": [
+    "halter",
+    "banco"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique de frente para um banco, com um halter em cada mão.",
+    "Pise no banco com um pé inteiro, o resto do pé no chão.",
+    "Suba empurrando esse pé, sem ajudar com a perna de trás.",
+    "Desça controlando e troque de perna."
+  ],
+  "dicas": [
+    "Altura do banco na altura do joelho: nem mais alto nem mais baixo.",
+    "Empurre pelo calcanhar do pé que está em cima.",
+    "Tronco ereto, olhar a frente."
+  ],
+  "errosComuns": [
+    "Empurrar com a perna de trás, só para subir.",
+    "Banco alto demais, forçando o quadril.",
+    "Descer sem controle."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "elevacao-pelvica",
+  "nome": "Elevação pélvica (hip thrust)",
+  "musculosPrimarios": [
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "posteriores",
+    "adutores"
+  ],
+  "equipamentos": [
+    "barra",
+    "banco"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Apoie a parte de cima das costas num banco, com a barra no quadril.",
+    "Pés apoiados no chão, na largura do quadril, joelhos em torno de 90 graus.",
+    "Empurre o quadril para cima apertando os glúteos.",
+    "No topo, segure um instante com o quadril estendido e desça devagar."
+  ],
+  "dicas": [
+    "O empurrão é dos glúteos, não da lombar.",
+    "Queixo para baixo, olhares a frente.",
+    "Pés um pouco mais longe do quadril trabalham mais o glúteo."
+  ],
+  "errosComuns": [
+    "Subir arqueando a lombar.",
+    "Joelhos caindo para dentro.",
+    "Pés muito longe, virando um terra romeno."
+  ],
+  "respiracao": "Inspire descendo e expire subindo, apertando o glúteo.",
+  "seriesPadrao": 4,
+  "repeticoes": "8–12"
+}

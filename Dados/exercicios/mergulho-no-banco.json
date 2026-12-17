@@ -1,0 +1,34 @@
+{
+  "id": "mergulho-no-banco",
+  "nome": "Mergulho no banco",
+  "musculosPrimarios": [
+    "triceps"
+  ],
+  "musculosSecundarios": [
+    "ombros"
+  ],
+  "equipamentos": [
+    "banco",
+    "pesoCorporal"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Apoie as mãos na borda do banco, na largura dos ombros, com o corpo para trás.",
+    "Estenda os braços e levante o quadril do banco.",
+    "Flexione os cotovelos descendo o quadril em direção ao chão.",
+    "Empurre de volta até estender os braços."
+  ],
+  "dicas": [
+    "Desça só o suficiente: quadril perto do chão, sem forçar o ombro.",
+    "Cotovelos para trás, paralelos.",
+    "Pés apoiados no chão ou no banco da frente."
+  ],
+  "errosComuns": [
+    "Descer demais e doer no ombro.",
+    "Afastar o corpo do banco e virar um exercício de ombro.",
+    "Amplitude curta, sem descer."
+  ],
+  "respiracao": "Inspire na descida e expire na subida.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–15"
+}

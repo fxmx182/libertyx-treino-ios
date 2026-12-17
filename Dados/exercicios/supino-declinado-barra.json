@@ -1,0 +1,34 @@
+{
+  "id": "supino-declinado-barra",
+  "nome": "Supino declinado com barra",
+  "musculosPrimarios": [
+    "peito"
+  ],
+  "musculosSecundarios": [
+    "triceps"
+  ],
+  "equipamentos": [
+    "barra",
+    "banco"
+  ],
+  "nivel": "avancado",
+  "execucao": [
+    "Prenda os pés no banco declinado e deite com a barra na mão.",
+    "Tire a barra do suporte e pare acima da parte de baixo do peito.",
+    "Desça a barra em direção ao peitoral inferior.",
+    "Empurre para cima até estender os cotovelos."
+  ],
+  "dicas": [
+    "Costas inteiramente apoiadas no banco.",
+    "Cotovelos um pouco mais fechados que no reto.",
+    "Se não tem banco declinado, faça o reto com peso maior."
+  ],
+  "errosComuns": [
+    "Soltar os pés do apoio e escorregar na descida.",
+    "Descer a barra no abdômen.",
+    "Usar peso que não da para controlar a descida."
+  ],
+  "respiracao": "Inspire na descida e expire na subida.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

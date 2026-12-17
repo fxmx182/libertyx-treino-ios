@@ -1,0 +1,34 @@
+{
+  "id": "leg-press-45",
+  "nome": "Leg press 45 graus",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "posteriores"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente-se na máquina 45 graus e prenda os pés na plataforma, na largura dos ombros.",
+    "Solte as alças e desça a plataforma flexionando joelhos e quadril.",
+    "Desça até o joelho ficar em torno de 90 graus, quadril ainda colado no assento.",
+    "Empurre a plataforma de volta sem travar o joelho."
+  ],
+  "dicas": [
+    "Quadril colado no assento: se desgruda, a descida foi longe demais.",
+    "Pés na plataforma inteira, não só na ponta.",
+    "Joelhos acompanhando a ponta do pé."
+  ],
+  "errosComuns": [
+    "Descer demais e o quadril descolar do assento.",
+    "Travar o joelho no topo.",
+    "Pés muito fechados na plataforma."
+  ],
+  "respiracao": "Inspire na descida e expire empurrando.",
+  "seriesPadrao": 4,
+  "repeticoes": "10–15"
+}

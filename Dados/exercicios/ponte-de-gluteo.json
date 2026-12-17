@@ -1,0 +1,35 @@
+{
+  "id": "ponte-de-gluteo",
+  "nome": "Ponte de glúteo",
+  "musculosPrimarios": [
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "posteriores",
+    "adutores"
+  ],
+  "equipamentos": [
+    "pesoCorporal",
+    "banco"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Deite de costas com os joelhos flexionados e os pés no chão, perto do quadril.",
+    "Empurre o quadril para cima apertando os glúteos.",
+    "No topo, o corpo fica reto do joelho ao ombro.",
+    "Segure um instante e desça devagar, sem encostar no chão."
+  ],
+  "dicas": [
+    "Aperte os glúteos no topo, não a lombar.",
+    "Pés paralelos, joelhos acompanhando.",
+    "Bom para sentir o glúteo antes de usar barra."
+  ],
+  "errosComuns": [
+    "Subir alto demais com a lombar.",
+    "Empurrar com as pernas em vez dos glúteos.",
+    "Solte o quadril no chão entre as repetições."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "cadeira-adutora",
+  "nome": "Cadeira adutora",
+  "musculosPrimarios": [
+    "adutores"
+  ],
+  "musculosSecundarios": [
+    "posteriores"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente-se na máquina com as costas coladas no encosto e os pés nas almofadas internas.",
+    "Tronco ereto, segure as alças laterais.",
+    "Empurre as almofadas para fora fechando as pernas.",
+    "Segure um instante e volte devagar."
+  ],
+  "dicas": [
+    "Volte devagar: a volta e onde o adutor trabalha.",
+    "Não deixe as almofadas baterem.",
+    "Peso moderado."
+  ],
+  "errosComuns": [
+    "Usar peso pesado e abrir as pernas com força.",
+    "Voltar rápido, sem tensão.",
+    "Tronco solto no encosto."
+  ],
+  "respiracao": "Inspire abrindo e expire fechando.",
+  "seriesPadrao": 3,
+  "repeticoes": "15–20"
+}

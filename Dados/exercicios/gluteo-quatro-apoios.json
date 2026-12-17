@@ -1,0 +1,34 @@
+{
+  "id": "gluteo-quatro-apoios",
+  "nome": "Glúteo quatro apoios",
+  "musculosPrimarios": [
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "abdutores"
+  ],
+  "equipamentos": [
+    "pesoCorporal",
+    "elastico"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique de quatro apoios, mãos abaixo dos ombros e joelhos abaixo do quadril.",
+    "Com o joelho flexionado, leve a perna para trás estendendo o quadril.",
+    "No topo, a perna fica alinhada ao tronco, sem arquear.",
+    "Volte devagar sem deixar o joelho encostar."
+  ],
+  "dicas": [
+    "Aperte o glúteo no topo; a lombar não arqueia.",
+    "Abra o joelho para fora para focar o glúteo médio.",
+    "Pode usar elástico nos tornozelos para aumentar a carga."
+  ],
+  "errosComuns": [
+    "Arquear a lombar ao subir demais.",
+    "Usar o impulso da perna em vez do glúteo.",
+    "Amplitude curta."
+  ],
+  "respiracao": "Inspire voltando e expire subindo a perna.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–20"
+}

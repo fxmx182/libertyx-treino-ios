@@ -1,0 +1,33 @@
+{
+  "id": "cadeira-flexora",
+  "nome": "Cadeira flexora",
+  "musculosPrimarios": [
+    "posteriores"
+  ],
+  "musculosSecundarios": [
+    "panturrilhas"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente-se na cadeira flexora com as coxas presas e os pés no apoio inferior.",
+    "Flexione os joelhos levando o apoio para baixo e para trás.",
+    "Segure um instante embaixo.",
+    "Volte devagar até quase estender."
+  ],
+  "dicas": [
+    "Ajuste o encosto para o joelho ficar na dobradiça da máquina.",
+    "Movimento lento na volta.",
+    "Não levante o quadril do assento."
+  ],
+  "errosComuns": [
+    "Dobradiça desalinhada com o joelho.",
+    "Empurrar com os braços e levantar do assento.",
+    "Amplitude curta."
+  ],
+  "respiracao": "Inspire voltando e expire flexionando.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

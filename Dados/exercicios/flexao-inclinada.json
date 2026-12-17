@@ -1,0 +1,35 @@
+{
+  "id": "flexao-inclinada",
+  "nome": "Flexão inclinada",
+  "musculosPrimarios": [
+    "peito"
+  ],
+  "musculosSecundarios": [
+    "ombros",
+    "triceps"
+  ],
+  "equipamentos": [
+    "pesoCorporal",
+    "banco"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Apoie as mãos numa barra baixa ou num banco, com o corpo inclinado.",
+    "Mantenha o corpo reto, da cabeça ao quadril.",
+    "Desça o peito em direção a barra flexionando os cotovelos.",
+    "Empurre de volta até estender os braços."
+  ],
+  "dicas": [
+    "Quanto mais inclinada, mais fácil: bom para quem esta começando.",
+    "Mãos na altura do peito, um pouco mais largas que os ombros.",
+    "Aperte o abdômen para não deixar o quadril cair."
+  ],
+  "errosComuns": [
+    "Deixar o quadril solto e quebrar a linha do corpo.",
+    "Descarregar o peso nos ombros.",
+    "Amplitude curta, sem chegar perto da barra."
+  ],
+  "respiracao": "Inspire na descida e expire na subida.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–15"
+}

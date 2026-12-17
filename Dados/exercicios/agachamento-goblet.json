@@ -1,0 +1,34 @@
+{
+  "id": "agachamento-goblet",
+  "nome": "Agachamento goblet",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "kettlebell"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Segure um kettlebell pelas chifres, colado ao peito.",
+    "Fique em pé com os pés na largura dos ombros, pontas um pouco para fora.",
+    "Desça empurrando o quadril para trás, cotovelos apoiados no kettlebell.",
+    "Suba estendendo quadril e joelhos."
+  ],
+  "dicas": [
+    "Kettlebell colado ao peito, cotovelos para baixo.",
+    "Calcanhares no chão.",
+    "Ótimo para aprender a descida antes da barra."
+  ],
+  "errosComuns": [
+    "Solte o kettlebell do peito, arredondando as costas.",
+    "Joelhos caindo para dentro.",
+    "Subir sem estender o quadril."
+  ],
+  "respiracao": "Inspire na descida e expire na subida.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "rosca-scott",
+  "nome": "Rosca Scott",
+  "musculosPrimarios": [
+    "biceps"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "barra",
+    "banco"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Sente-se no banco Scott e apoie bem o fundo do cotovelo no encosto.",
+    "Segure a barra com as mãos na largura dos ombros, palmas para cima.",
+    "Flexione o cotovelo subindo a barra até perto do ombro.",
+    "Desça devagar até quase estender o braço."
+  ],
+  "dicas": [
+    "O cotovelo fica preso no encosto: nada de balançar.",
+    "Não estenda o cotovelo no fim, para poupar a articulação.",
+    "Descida controlada, sem deixar a barra cair."
+  ],
+  "errosComuns": [
+    "Tirar o cotovelo do apoio e usar o tronco.",
+    "Travar o cotovelo na descida.",
+    "Peso pesado com amplitude curta."
+  ],
+  "respiracao": "Inspire na descida e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

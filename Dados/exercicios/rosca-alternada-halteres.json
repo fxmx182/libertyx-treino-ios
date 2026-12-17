@@ -1,0 +1,33 @@
+{
+  "id": "rosca-alternada-halteres",
+  "nome": "Rosca alternada com halteres",
+  "musculosPrimarios": [
+    "biceps"
+  ],
+  "musculosSecundarios": [
+    "antebraco"
+  ],
+  "equipamentos": [
+    "halter"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique em pé com um halter em cada mão ao lado do corpo, palmas para frente.",
+    "Suba um halter de cada vez até o ombro, girando a palma para cima.",
+    "Desça controlando enquanto o outro sobe.",
+    "Alterne os braços sem girar o tronco."
+  ],
+  "dicas": [
+    "Cotovelo parado ao lado do tronco.",
+    "Gire o punho na subida, palma para cima.",
+    "Descida lenta: é onde o músculo trabalha."
+  ],
+  "errosComuns": [
+    "Balançar o tronco para subir o peso.",
+    "Levar o cotovelo para frente.",
+    "Descer o halter sem controle."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

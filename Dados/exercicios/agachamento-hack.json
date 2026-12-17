@@ -1,0 +1,33 @@
+{
+  "id": "agachamento-hack",
+  "nome": "Agachamento no hack",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "gluteos"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique na máquina do hack com os pés na plataforma, na largura dos ombros.",
+    "Solte as alças e apoie as costas no encosto.",
+    "Desça a plataforma flexionando joelhos e quadril.",
+    "Empurre a plataforma de volta sem travar os joelhos."
+  ],
+  "dicas": [
+    "Pés mais altos na plataforma foca posteriores; mais baixos, quadríceps.",
+    "Desça até a coxa ficar paralela, controlando.",
+    "Não trave o joelho no topo."
+  ],
+  "errosComuns": [
+    "Travar o joelho com impacto na subida.",
+    "Tirar as costas do encosto.",
+    "Descarregar o peso para a ponta do pé."
+  ],
+  "respiracao": "Inspire na descida e expire empurrando.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

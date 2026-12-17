@@ -1,0 +1,35 @@
+{
+  "id": "prancha",
+  "nome": "Prancha",
+  "musculosPrimarios": [
+    "abdomen"
+  ],
+  "musculosSecundarios": [
+    "lombar",
+    "gluteos"
+  ],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Deite de barriga para baixo e apoie os antebraços no chão, cotovelos abaixo dos ombros.",
+    "Estenda as pernas atrás, apoiando as pontas dos pés.",
+    "Aperte abdômen e glúteos, alinhando o corpo da cabeça ao quadril.",
+    "Segure o tempo, respirando normal, sem deixar o quadril cair."
+  ],
+  "dicas": [
+    "Quadril na linha do tronco: nem alto nem caído.",
+    "Respire normalmente durante o tempo.",
+    "Se a lombar doer, reduza o tempo."
+  ],
+  "errosComuns": [
+    "Deixar o quadril cair e castigar a lombar.",
+    "Empinar o quadril e encurtar o exercício.",
+    "Prender a respiração."
+  ],
+  "respiracao": "Respire de forma normal e constante enquanto segura.",
+  "seriesPadrao": 3,
+  "repeticoes": "30–60 s",
+  "tipo": "tempo"
+}
