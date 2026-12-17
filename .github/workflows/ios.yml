@@ -70,12 +70,15 @@ jobs:
           echo "$ASC_KEY_P8_BASE64" | base64 --decode > "$HOME/.appstoreconnect/private_keys/AuthKey_$ASC_KEY_ID.p8"
 
       - name: Arquivar (assinado para a App Store)
+        env:
+          PERSONAL_CHAVE: ${{ secrets.PERSONAL_CHAVE }}
         run: |
           set -o pipefail
           xcodebuild -project LibertyXTreino.xcodeproj -scheme LibertyXTreino \
             -configuration Release -destination 'generic/platform=iOS' \
             -derivedDataPath build -archivePath "$RUNNER_TEMP/Treino.xcarchive" \
             CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            PERSONAL_CHAVE="$PERSONAL_CHAVE" \
             CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=TL99M32UV4 \
             CODE_SIGN_IDENTITY="Apple Distribution" \
             PROVISIONING_PROFILE_SPECIFIER="LibertyX Treino App Store" \
