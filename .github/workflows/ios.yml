@@ -78,6 +78,18 @@ jobs:
             archive 2>&1 | tee build.log | grep -E "error:|ARCHIVE" || true
           test -d "$RUNNER_TEMP/Treino.xcarchive" || exit 1
 
+      # O XcodeGen ignora em silêncio chave que não conhece: confere o que entrou.
+      - name: Conferir recursos no app
+        run: |
+          APP="$RUNNER_TEMP/Treino.xcarchive/Products/Applications/LibertyXTreino.app"
+          falta=0
+          for f in Assets.car Animacoes/anim-supino-reto-mulher.json exercicios \
+                   Avatar.scnassets/humano-mulher.dae Avatar.scnassets/humano-homem.dae; do
+            [ -e "$APP/$f" ] || { echo "::error title=Recurso faltando::$f"; falta=1; }
+          done
+          ls "$APP" | head -40
+          exit $falta
+
       - name: Anotar erros de compilacao
         if: failure()
         run: |

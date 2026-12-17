@@ -16,18 +16,21 @@ targets:
   LibertyXTreino:
     type: application
     platform: iOS
+    # XcodeGen não tem chave `resources:` em target: recurso entra em `sources`
+    # (o tipo do arquivo decide a fase; pasta com `type: folder` vai inteira).
     sources:
       - App/Sources
-    resources:
-      - App/Resources/Avatar.scnassets
       # Ícone do app (o ASSETCATALOG_COMPILER_APPICON_NAME abaixo aponta para ele).
       - App/Resources/Assets.xcassets
+      - App/Resources/Avatar.scnassets
       # Pasta dos 16 JSON de animação: chega ao app como `Animacoes/` no bundle.
       - path: App/Resources/Animacoes
         type: folder
+        buildPhase: resources
       # Pasta de referência: chega ao app como `exercicios/` no bundle.
       - path: Dados/exercicios
         type: folder
+        buildPhase: resources
     dependencies:
       - package: TreinoCore
         product: TreinoCore
