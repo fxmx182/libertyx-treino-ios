@@ -175,8 +175,8 @@ private func inteiro(do ler: @escaping () -> Int?,
 }
 
 /// Decimal: aceita vírgula ou ponto; 70 vira "70" e 72,5 vira "72.5".
-private func numero(do ler: @escaping () -> Double?,
-                    gravar: @escaping (Double?) -> Void) -> Binding<String> {
+private func vinculoNumerico(do ler: @escaping () -> Double?,
+                             gravar: @escaping (Double?) -> Void) -> Binding<String> {
     Binding(get: {
         guard let valor = ler() else { return "" }
         return valor == valor.rounded() ? String(Int(valor)) : String(valor)
