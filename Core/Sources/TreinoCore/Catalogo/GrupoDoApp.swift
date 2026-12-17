@@ -5,7 +5,8 @@ import Foundation
 /// adutores/abdutores; "Abdômen" junta abdômen, oblíquos e lombar).
 ///
 /// `corpoInteiro` não tem `GrupoMuscular`: é a lista fixa de `idsDeCorpoInteiro`
-/// (os cinco cardio), e esses exercícios saem dos outros cartões do app.
+/// (os cardio e os de corpo inteiro), e esses exercícios saem dos outros cartões
+/// do app.
 public enum GrupoDoApp: String, CaseIterable, Codable, Identifiable {
     case peito, costas, ombros, biceps, triceps
     case pernas, gluteos, panturrilhas, abdomen, bracos, corpoInteiro
@@ -45,14 +46,16 @@ public enum GrupoDoApp: String, CaseIterable, Codable, Identifiable {
         }
     }
 
-    /// Os cinco cardio: ficam só no cartão "Corpo inteiro".
+    /// Os cardio e de corpo inteiro: ficam só no cartão "Corpo inteiro".
     public static let idsDeCorpoInteiro: [String] = [
         "burpee", "polichinelo", "corda-naval", "mountain-climber", "kettlebell-swing",
+        "pular-corda", "remo-ergometro", "bicicleta-ergometrica", "esteira", "eliptico",
+        "escada", "thruster", "power-clean", "wall-ball", "empurrar-treno",
     ]
 
-    /// Cartão do exercício: os cardio primeiro (saem dos outros cartões), senão
-    /// o primeiro músculo primário que tiver cartão. `nil` só se o exercício não
-    /// tiver primário conhecido.
+    /// Cartão do exercício: os de corpo inteiro primeiro (saem dos outros
+    /// cartões), senão o primeiro músculo primário que tiver cartão. `nil` só se
+    /// o exercício não tiver primário conhecido.
     public static func grupoDo(_ exercicio: Exercicio) -> GrupoDoApp? {
         if idsDeCorpoInteiro.contains(exercicio.id) { return .corpoInteiro }
         for musculo in exercicio.musculosPrimarios {

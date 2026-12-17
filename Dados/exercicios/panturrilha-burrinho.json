@@ -1,0 +1,35 @@
+{
+  "id": "panturrilha-burrinho",
+  "nome": "Panturrilha burrinho (donkey)",
+  "musculosPrimarios": [
+    "panturrilhas"
+  ],
+  "musculosSecundarios": [
+    "posteriores",
+    "gluteos",
+    "lombar"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Apoie o peito no apoio da máquina burrinho com os pés no chão.",
+    "Quadril para fora e joelhos quase esticados.",
+    "Desça o calcanhar esticando a panturrilha.",
+    "Suba na ponta dos pés até quase travar e segure 1 segundo."
+  ],
+  "dicas": [
+    "Quadril para fora joga a tensão para a panturrilha.",
+    "Joelho não dobra: o movimento é só do tornozelo.",
+    "Calcanhar desce mais que a ponta sobe."
+  ],
+  "errosComuns": [
+    "Dobrar o joelho e trabalhar o posterior.",
+    "Quicar com amplitude curta.",
+    "Arredondar a lombar com carga pesada."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 4,
+  "repeticoes": "12–15"
+}

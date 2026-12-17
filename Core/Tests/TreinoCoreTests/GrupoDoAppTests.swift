@@ -1,8 +1,9 @@
 import XCTest
 @testable import TreinoCore
 
-/// O agrupamento da tela inicial: todo exercício cai em algum cartão, os cinco
-/// cardio ficam só em "Corpo inteiro" e cada `GrupoMuscular` tem um único cartão.
+/// O agrupamento da tela inicial: todo exercício cai em algum cartão, os 15 cardio
+/// e de corpo inteiro ficam só em "Corpo inteiro" e cada `GrupoMuscular` tem um
+/// único cartão.
 final class GrupoDoAppTests: XCTestCase {
     private func pasta() throws -> URL {
         var url = URL(fileURLWithPath: #filePath)
@@ -35,10 +36,10 @@ final class GrupoDoAppTests: XCTestCase {
 
     func testCorpoInteiroNaoTemGrupoMuscular() {
         XCTAssertTrue(GrupoDoApp.corpoInteiro.gruposMusculares.isEmpty)
-        XCTAssertEqual(GrupoDoApp.idsDeCorpoInteiro.count, 5)
+        XCTAssertEqual(GrupoDoApp.idsDeCorpoInteiro.count, 15)
     }
 
-    func testOsCincoCardioFicamNoCorpoInteiro() throws {
+    func testOsCardioFicamNoCorpoInteiro() throws {
         let exercicios = try catalogo().exercicios
         for id in GrupoDoApp.idsDeCorpoInteiro {
             let exercicio = try XCTUnwrap(exercicios.first { $0.id == id }, "falta \(id).json")
@@ -52,7 +53,7 @@ final class GrupoDoAppTests: XCTestCase {
         XCTAssertEqual(contagem.map(\.grupo), GrupoDoApp.allCases, "cartões fora de ordem")
         XCTAssertEqual(contagem.reduce(0) { $0 + $1.total }, catalogo.exercicios.count,
                        "a soma dos cartões não fecha com o catálogo")
-        XCTAssertEqual(contagem.first { $0.grupo == .corpoInteiro }?.total, 5)
+        XCTAssertEqual(contagem.first { $0.grupo == .corpoInteiro }?.total, 15)
         for item in contagem where item.grupo != .corpoInteiro {
             XCTAssertGreaterThan(item.total, 0, "\(item.grupo.nome) ficou vazio")
         }

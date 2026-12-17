@@ -1,0 +1,33 @@
+{
+  "id": "caminhada-lateral-elastico",
+  "nome": "Caminhada lateral com elástico",
+  "musculosPrimarios": [
+    "abdutores"
+  ],
+  "musculosSecundarios": [
+    "gluteos"
+  ],
+  "equipamentos": [
+    "elastico"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Ponha o elástico nos tornozelos e fique em pé, joelhos destravados.",
+    "Dê um passo para o lado mantendo a tensão do elástico.",
+    "Feche com o pé que ficou parado, sem cruzar as pernas.",
+    "Volte em passos curtos, sempre com o elástico esticado."
+  ],
+  "dicas": [
+    "Tronco reto e olhar à frente.",
+    "Passos curtos mantêm a tensão o tempo todo.",
+    "Não deixe os pés cruzarem na volta."
+  ],
+  "errosComuns": [
+    "Cruzar os pés e perder a tensão.",
+    "Abrir os pés na volta em vez de fechar.",
+    "Inclinar o tronco para o lado."
+  ],
+  "respiracao": "Respire de forma constante, sem prender o ar.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

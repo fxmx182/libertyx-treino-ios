@@ -1,0 +1,34 @@
+{
+  "id": "elevacao-pernas-deitado",
+  "nome": "Elevação de pernas deitado",
+  "musculosPrimarios": [
+    "abdomen"
+  ],
+  "musculosSecundarios": [
+    "obliquos",
+    "quadriceps"
+  ],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Deite de costas com a lombar colada no chão e as mãos sob o quadril.",
+    "Pernas esticadas ou joelhos dobrados a 90 graus.",
+    "Suba as pernas até a vertical, sem o quadril sair do chão.",
+    "Desça devagar até perto do chão e repita."
+  ],
+  "dicas": [
+    "Se a lombar desgrudar, dobre os joelhos.",
+    "Desça só até onde a lombar fica no chão.",
+    "Aperte o abdômen no fim, não balance as pernas."
+  ],
+  "errosComuns": [
+    "Quadril subindo e lombar doendo.",
+    "Descer além do ponto da lombar desgrudar.",
+    "Balançar as pernas com impulso."
+  ],
+  "respiracao": "Expire subindo e inspire descendo.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

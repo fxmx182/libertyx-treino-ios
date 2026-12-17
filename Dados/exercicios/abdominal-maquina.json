@@ -1,0 +1,33 @@
+{
+  "id": "abdominal-maquina",
+  "nome": "Abdominal na máquina",
+  "musculosPrimarios": [
+    "abdomen"
+  ],
+  "musculosSecundarios": [
+    "obliquos"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente na máquina de abdominal com as costas coladas no encosto.",
+    "Segure as alças e ajuste o apoio nos joelhos.",
+    "Flexione o tronco para frente enrolando a coluna, sem puxar com os braços.",
+    "Volte devagar, deixando a carga puxar."
+  ],
+  "dicas": [
+    "Olhar à frente e queixo recolhido.",
+    "Enrole a coluna, não flexione o quadril.",
+    "Carga só depois de controlar a volta."
+  ],
+  "errosComuns": [
+    "Puxar o apoio com os braços.",
+    "Flexionar só o quadril, sem enrolar a coluna.",
+    "Voltar soltando a carga."
+  ],
+  "respiracao": "Expire fechando e inspire abrindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

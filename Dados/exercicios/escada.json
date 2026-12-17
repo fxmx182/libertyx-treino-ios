@@ -1,0 +1,37 @@
+{
+  "id": "escada",
+  "nome": "Simulador de escada",
+  "musculosPrimarios": [
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "quadriceps",
+    "panturrilhas",
+    "posteriores",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique no meio da escada, com um degrau abaixo de cada pé.",
+    "Segure no corrimão leve, só para equilibrar.",
+    "Suba um degrau por vez, empurrando pelo calcanhar.",
+    "Desça sempre para o mesmo sentido, sem cruzar os pés."
+  ],
+  "dicas": [
+    "Empurre pelo calcanhar e use bem o glúteo.",
+    "Passo inteiro no degrau, sem ficar na ponta.",
+    "Comece devagar e aumente a velocidade."
+  ],
+  "errosComuns": [
+    "Depender do corrimão e parar de trabalhar as pernas.",
+    "Passo curto, só na ponta do pé.",
+    "Sentar no degrau e parar a máquina."
+  ],
+  "respiracao": "Respire de forma constante, sem prender o ar.",
+  "seriesPadrao": 3,
+  "repeticoes": "120–600 s",
+  "tipo": "tempo"
+}

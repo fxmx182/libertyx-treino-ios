@@ -1,0 +1,35 @@
+{
+  "id": "elevacao-joelhos-paralela",
+  "nome": "Elevação de joelhos na paralela",
+  "musculosPrimarios": [
+    "abdomen"
+  ],
+  "musculosSecundarios": [
+    "obliquos",
+    "lombar",
+    "antebraco"
+  ],
+  "equipamentos": [
+    "barraFixa"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Segure na paralela com os braços esticados e o corpo suspenso.",
+    "Prenda o abdômen e os oblíquos, costelas para baixo.",
+    "Suba os joelhos até a linha do quadril, sem balançar.",
+    "Desça controlando, sem deixar o corpo girar."
+  ],
+  "dicas": [
+    "Queixo recolhido e ombros ativos.",
+    "Suba expirando, apertando o abdômen.",
+    "Se ficar leve, segure um anilha entre os joelhos."
+  ],
+  "errosComuns": [
+    "Balançar o corpo com impulso do quadril.",
+    "Deixar as costelas para fora.",
+    "Descer rápido sem controle."
+  ],
+  "respiracao": "Expire subindo e inspire descendo.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

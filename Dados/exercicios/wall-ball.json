@@ -1,0 +1,36 @@
+{
+  "id": "wall-ball",
+  "nome": "Wall ball",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "abdomen",
+    "ombros",
+    "triceps"
+  ],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique com a bola na frente do quadril, pés na largura do quadril.",
+    "Agache até as coxas ficarem paralelas ao chão, peito aberto.",
+    "Suba empurrando o chão e arremesse a bola na parede à frente.",
+    "Receba a bola no agachamento e repita."
+  ],
+  "dicas": [
+    "A bolada é consequência do agachamento, não do braço.",
+    "Mire um ponto alto e fixo na parede.",
+    "Ritmo constante cansa mais que velocidade."
+  ],
+  "errosComuns": [
+    "Agachar curto e lançar com os braços.",
+    "Joelhos caindo para dentro.",
+    "Correr para trás em vez de agachar no lugar."
+  ],
+  "respiracao": "Inspire descendo e expire arremessando.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–20"
+}

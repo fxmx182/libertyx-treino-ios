@@ -1,0 +1,36 @@
+{
+  "id": "hip-thrust-unilateral",
+  "nome": "Elevação pélvica unilateral",
+  "musculosPrimarios": [
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "quadriceps",
+    "abdomen",
+    "obliquos"
+  ],
+  "equipamentos": [
+    "banco",
+    "pesoCorporal"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Apoie as escápulas no banco com um pé no chão e o outro pé para cima.",
+    "O pé de apoio fica na linha dos joelhos, quadril nível.",
+    "Empurre o quadril para cima só com a perna de apoio.",
+    "Segure 1 segundo no topo e desça sem deixar o quadril cair."
+  ],
+  "dicas": [
+    "Quadril reto: o lado livre não pode cair.",
+    "O pé de cima empurra o joelho para fora.",
+    "Faça as duas pernas, começando pela mais fraca."
+  ],
+  "errosComuns": [
+    "Quadril caindo para o lado livre.",
+    "Empurrar com a ponta dos pés.",
+    "Arredondar a lombar no topo."
+  ],
+  "respiracao": "Expire subindo e inspire descendo.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

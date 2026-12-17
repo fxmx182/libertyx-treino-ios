@@ -1,0 +1,35 @@
+{
+  "id": "agachamento-pendulo",
+  "nome": "Agachamento no pêndulo (máquina)",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "lombar",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "avancado",
+  "execucao": [
+    "Posicione os ombros sob a plataforma do pêndulo e segure a alça.",
+    "Desça dobrando o quadril para trás e os joelhos para frente.",
+    "Desça até as coxas ficarem paralelas ao chão, tronco ereto.",
+    "Suba com força pelos pés, quadril na linha dos ombros."
+  ],
+  "dicas": [
+    "A carga fica nas costas, não nos ombros: ajuste o apoio.",
+    "Tronco ereto, olhando à frente o tempo todo.",
+    "Comece leve: a máquina exige equilíbrio e coluna firme."
+  ],
+  "errosComuns": [
+    "Arredondar a lombar com carga pesada.",
+    "Joelhos travando para dentro no fundo.",
+    "Descer rápido usando o impulso da máquina."
+  ],
+  "respiracao": "Inspire descendo e expire subindo, preso no tronco.",
+  "seriesPadrao": 3,
+  "repeticoes": "6–10"
+}

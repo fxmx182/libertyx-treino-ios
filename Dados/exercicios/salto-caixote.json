@@ -1,0 +1,35 @@
+{
+  "id": "salto-caixote",
+  "nome": "Salto no caixote",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "panturrilhas",
+    "posteriores"
+  ],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique de frente para o caixote, pés na largura do quadril.",
+    "Flexione pouco os joelhos e gire os braços.",
+    "Salte subindo e caia com os dois pés no caixote, joelhos destravados.",
+    "Fique em pé e desça andando, sem saltar para trás."
+  ],
+  "dicas": [
+    "Comece com o caixote baixo e alto só quando a aterrissagem estiver calma.",
+    "Aterrissagem silenciosa: joelhos acompanhando os pés.",
+    "Qualidade da repetição vale mais que altura."
+  ],
+  "errosComuns": [
+    "Caír com joelhos para dentro e ruído.",
+    "Subir com impulso dos braços só.",
+    "Saltar para baixo do caixote em vez de descer andando."
+  ],
+  "respiracao": "Expire com força no salto e inspire ao descer do caixote.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "power-clean",
+  "nome": "Arremesso de força (power clean)",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "posteriores",
+    "gluteos",
+    "costas",
+    "trapezio",
+    "antebraco"
+  ],
+  "equipamentos": [
+    "barra"
+  ],
+  "nivel": "avancado",
+  "execucao": [
+    "Segure a barra no chão com pegada um pouco mais larga que o quadril.",
+    "Empurre o chão estendendo o quadril e os joelhos, barra colada nas pernas.",
+    "Puxe a barra rente ao corpo até a altura do quadril.",
+    "Receba a barra no ombro em meia sentada, joelhos para fora, e volte ao chão."
+  ],
+  "dicas": [
+    "A barra sobe rente ao corpo, sempre.",
+    "O quadril estende antes de os braços puxar.",
+    "Aprenda com barra leve ou o rack antes de carregar."
+  ],
+  "errosComuns": [
+    "Puxar com os braços e arredondar a lombar.",
+    "Deixar a barra longe do corpo.",
+    "Receber a barra com o tronco curvado."
+  ],
+  "respiracao": "Inspire no chão, expire no salto do quadril e inspire ao receber a barra.",
+  "seriesPadrao": 3,
+  "repeticoes": "3–6"
+}

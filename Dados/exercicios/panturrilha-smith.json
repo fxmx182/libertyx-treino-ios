@@ -1,0 +1,34 @@
+{
+  "id": "panturrilha-smith",
+  "nome": "Panturrilha em pé no Smith",
+  "musculosPrimarios": [
+    "panturrilhas"
+  ],
+  "musculosSecundarios": [
+    "quadriceps",
+    "gluteos"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique em pé na barra do Smith, ponta dos pés num degrau.",
+    "Solte as travas e desça o calcanhar esticando a panturrilha.",
+    "Suba na ponta dos pés até quase travar o joelho.",
+    "Segure 1 segundo no topo e desça devagar."
+  ],
+  "dicas": [
+    "Amplitude completa: descer mais que subir.",
+    "Joelho travado, sem dobrar para empurrar.",
+    "Ponta dos pés para fora foca o sóleo e o glúteo médio."
+  ],
+  "errosComuns": [
+    "Quicar com amplitude curta.",
+    "Dobrar o joelho na subida.",
+    "Descer rápido sem controle."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 4,
+  "repeticoes": "12–20"
+}

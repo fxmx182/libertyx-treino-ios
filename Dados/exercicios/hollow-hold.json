@@ -1,0 +1,36 @@
+{
+  "id": "hollow-hold",
+  "nome": "Hollow hold (canoa)",
+  "musculosPrimarios": [
+    "abdomen"
+  ],
+  "musculosSecundarios": [
+    "obliquos",
+    "quadriceps",
+    "lombar"
+  ],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Deite de costas e cole a lombar no chão.",
+    "Levante os ombros do chão e as pernas, joelhos flexionados.",
+    "Estique as pernas para frente, o mais baixo que conseguir.",
+    "Segure o tempo, respirando normal."
+  ],
+  "dicas": [
+    "Lombar colada é a condição do exercício.",
+    "Joelhos baixos e braços atrás da cabeça, se der.",
+    "Se a lombar desgrudar, dobre os joelhos."
+  ],
+  "errosComuns": [
+    "Segurar com a lombar desgrudada do chão.",
+    "Prender a respiração durante o tempo.",
+    "Empinar o quadril e encurtar o tempo."
+  ],
+  "respiracao": "Respire de forma normal e constante enquanto segura.",
+  "seriesPadrao": 3,
+  "repeticoes": "20–40 s",
+  "tipo": "tempo"
+}

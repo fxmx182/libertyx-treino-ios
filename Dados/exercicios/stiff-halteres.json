@@ -1,0 +1,35 @@
+{
+  "id": "stiff-halteres",
+  "nome": "Stiff com halteres",
+  "musculosPrimarios": [
+    "posteriores"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "lombar",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "halter"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique em pé com um halter na frente de cada perna, joelhos destravados.",
+    "Recue o quadril para trás com os halteres rentes às pernas.",
+    "Desça até os halteres passarem do joelho, sentindo o posterior esticar.",
+    "Suba empurrando o quadril para frente e apertando os glúteos."
+  ],
+  "dicas": [
+    "O movimento é do quadril, não da coluna.",
+    "Halter raspando a frente das pernas.",
+    "Desça só até onde a coluna fica neutra."
+  ],
+  "errosComuns": [
+    "Dobrar a coluna em vez do quadril.",
+    "Flexionar muito o joelho e virar um agachamento.",
+    "Descer além do ponto da lombar arredondar."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

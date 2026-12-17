@@ -1,0 +1,34 @@
+{
+  "id": "abdominal-canivete",
+  "nome": "Abdominal canivete (V-up)",
+  "musculosPrimarios": [
+    "abdomen"
+  ],
+  "musculosSecundarios": [
+    "obliquos",
+    "quadriceps"
+  ],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "avancado",
+  "execucao": [
+    "Deite de costas com os braços esticados atrás da cabeça.",
+    "Suba as pernas e o tronco ao mesmo tempo, em V.",
+    "Toque os pés com as mãos no topo, olhar à frente.",
+    "Desça os dois ao mesmo tempo, sem tocar o chão."
+  ],
+  "dicas": [
+    "Sobe o tronco e a perna juntos, num só movimento.",
+    "Lombar colada no chão na descida.",
+    "Amplitude menor e controle vale mais que altura."
+  ],
+  "errosComuns": [
+    "Subir só as pernas e puxar com os braços.",
+    "Arredondar a lombar na descida.",
+    "Descer rápido e perder a tensão."
+  ],
+  "respiracao": "Expire subindo e inspire descendo.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–15"
+}

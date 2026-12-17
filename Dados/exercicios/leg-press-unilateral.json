@@ -1,0 +1,34 @@
+{
+  "id": "leg-press-unilateral",
+  "nome": "Leg press unilateral",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "posteriores"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Sente no leg press com uma perna de cada vez na plataforma.",
+    "Segure o apoio lateral e desça a plataforma só com essa perna.",
+    "Desça até os joelhos passarem de 90 graus, quadril colado no banco.",
+    "Empurre voltando e troque a perna."
+  ],
+  "dicas": [
+    "Comece com menos carga que no bilateral.",
+    "Fique reto no tronco, sem girar para empurrar.",
+    "Faça a perna mais fraca primeiro."
+  ],
+  "errosComuns": [
+    "Usar carga alta e girar o quadril.",
+    "Empurrar com a perna de apoio na plataforma.",
+    "Amplitude curta para carregar mais peso."
+  ],
+  "respiracao": "Inspire descendo e expire empurrando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

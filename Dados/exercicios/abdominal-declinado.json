@@ -1,0 +1,33 @@
+{
+  "id": "abdominal-declinado",
+  "nome": "Abdominal no banco declinado",
+  "musculosPrimarios": [
+    "abdomen"
+  ],
+  "musculosSecundarios": [
+    "obliquos"
+  ],
+  "equipamentos": [
+    "banco"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Prenda os pés no banco declinado e deite as costas no encosto.",
+    "Cruze as mãos no peito ou atrás da cabeça, sem puxar.",
+    "Flexione o tronco enrolando a coluna até os ombros subirem.",
+    "Desça devagar, sem deixar a carga puxar."
+  ],
+  "dicas": [
+    "O declive aumenta a amplitude, não a carga.",
+    "Queixo recolhido e olhar para o teto.",
+    "Se o pescoço doer, cruze as mãos no peito."
+  ],
+  "errosComuns": [
+    "Puxar a cabeça com as mãos.",
+    "Flexionar só o quadril, sem enrolar a coluna.",
+    "Subir rápido e descer solto."
+  ],
+  "respiracao": "Expire subindo e inspire descendo.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

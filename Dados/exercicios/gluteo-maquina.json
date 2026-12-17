@@ -1,0 +1,34 @@
+{
+  "id": "gluteo-maquina",
+  "nome": "Glúteo na máquina (coice)",
+  "musculosPrimarios": [
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "posteriores",
+    "abdutores"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Apoie as mãos no painel e uma perna no apoio da máquina.",
+    "Tronco para frente, coluna neutra e abdômen preso.",
+    "Empurre o apoio para trás estendendo o quadril, sem girar o tronco.",
+    "Volte devagar sem deixar a perna tocar o chão."
+  ],
+  "dicas": [
+    "Ponta dos pés para fora abre mais o glúteo.",
+    "Movimento curto e forte: o quadril que sobe.",
+    "Tronco parado; só a perna se move."
+  ],
+  "errosComuns": [
+    "Girar o tronco e usar a lombar.",
+    "Empurrar com o joelho dobrado.",
+    "Carga alta com amplitude curta."
+  ],
+  "respiracao": "Expire estendendo e inspire voltando.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

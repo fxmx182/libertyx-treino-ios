@@ -1,0 +1,34 @@
+{
+  "id": "panturrilha-hack",
+  "nome": "Panturrilha no hack",
+  "musculosPrimarios": [
+    "panturrilhas"
+  ],
+  "musculosSecundarios": [
+    "quadriceps",
+    "gluteos"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Sente na máquina hack com a barra apoiada nos ombros.",
+    "Solte as travas e fique com a ponta dos pés num degrau.",
+    "Desça o calcanhar esticando a panturrilha.",
+    "Suba na ponta dos pés e segure 1 segundo no topo."
+  ],
+  "dicas": [
+    "Ponta dos pés para fora para pegar mais glúteo médio.",
+    "Joelho estendido: a carga não dobra a perna.",
+    "Desça até sentir o alongamento completo."
+  ],
+  "errosComuns": [
+    "Dobrar o joelho e aliviar a panturrilha.",
+    "Amplitude curta com carga pesada.",
+    "Subir rápido sem segurar no topo."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 4,
+  "repeticoes": "12–20"
+}

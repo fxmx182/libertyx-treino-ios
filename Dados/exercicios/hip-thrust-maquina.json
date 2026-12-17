@@ -1,0 +1,35 @@
+{
+  "id": "hip-thrust-maquina",
+  "nome": "Elevação pélvica na máquina",
+  "musculosPrimarios": [
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "quadriceps",
+    "posteriores",
+    "lombar"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Apoie as costas no banco e a barra da máquina na linha do quadril.",
+    "Pés afastados na largura do quadril, calcanhares no chão.",
+    "Empurre o quadril para cima apertando os glúteos.",
+    "Segure 1 segundo no topo com o quadril na linha dos joelhos e desça."
+  ],
+  "dicas": [
+    "Queixo recolhido e costelas para baixo.",
+    "Empurre pelo calcanhar, não pela ponta dos pés.",
+    "Barra apoiada na frente do quadril, não na barriga."
+  ],
+  "errosComuns": [
+    "Hiperextender a lombar no topo em vez de apertar o glúteo.",
+    "Joelhos caindo para dentro.",
+    "Pés muito longe, trabalhando só o quadríceps."
+  ],
+  "respiracao": "Expire subindo e inspire descendo.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

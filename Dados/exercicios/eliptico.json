@@ -1,0 +1,37 @@
+{
+  "id": "eliptico",
+  "nome": "Elíptico",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "posteriores",
+    "costas",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Suba nos pedais e segure nas alças fixas para equilibrar.",
+    "Comece com pouca resistência e pedalada redonda.",
+    "Aumente a resistência até as pernas trabalharem sem dor.",
+    "Alterne empurrando e puxando os pedais para usar as costas."
+  ],
+  "dicas": [
+    "Baixo impacto nas articulações: bom para quem sente dor.",
+    "Use as alças móveis para puxar e treinar as costas.",
+    "Pés inteiros no pedal, calcanhar não solta."
+  ],
+  "errosComuns": [
+    "Pedalar só no peso do corpo, sem resistência.",
+    "Segurar nas alças fixas e não trabalhar as costas.",
+    "Tronco curvado sobre o painel."
+  ],
+  "respiracao": "Respire de forma constante, sem prender o ar.",
+  "seriesPadrao": 3,
+  "repeticoes": "300–900 s",
+  "tipo": "tempo"
+}

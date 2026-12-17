@@ -1,0 +1,37 @@
+{
+  "id": "esteira",
+  "nome": "Esteira (caminhada ou corrida)",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "panturrilhas",
+    "posteriores",
+    "gluteos",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Comece com a esteira parada e segure nas laterais.",
+    "Ligue a velocidade baixa e suba para a esteira em passos curtos.",
+    "Caminhe ou corra com o olhar à frente e ombros relaxados.",
+    "Termine baixando a velocidade e caminhando para desacelerar."
+  ],
+  "dicas": [
+    "Passo curto na corrida protege joelho e canela.",
+    "Não segure no corrimão: muda a postura.",
+    "Inclinação aumenta o esforço sem aumentar a velocidade."
+  ],
+  "errosComuns": [
+    "Segurar no corrimão e caminhar com o tronco curvado.",
+    "Passo longo e calcanhar batendo duro.",
+    "Parar de repente no fim."
+  ],
+  "respiracao": "Respire de forma constante, sem prender o ar.",
+  "seriesPadrao": 3,
+  "repeticoes": "300–1200 s",
+  "tipo": "tempo"
+}

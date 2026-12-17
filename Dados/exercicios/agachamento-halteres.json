@@ -1,0 +1,34 @@
+{
+  "id": "agachamento-halteres",
+  "nome": "Agachamento com halteres",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "halter"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique em pé com um halter ao lado de cada corpo, palmas para dentro.",
+    "Recue o quadril e desça dobrando os joelhos, peito aberto.",
+    "Desça até as coxas ficarem paralelas ao chão.",
+    "Suba empurrando o chão com os pés e apertando os glúteos."
+  ],
+  "dicas": [
+    "Pés na largura do quadril, pontas um pouco para fora.",
+    "Olhar à frente e coluna neutra.",
+    "Halter mais leve no começo para acertar a técnica."
+  ],
+  "errosComuns": [
+    "Joelhos caindo para dentro.",
+    "Levantar o calcanhar e perder o equilíbrio.",
+    "Arredondar a lombar no fundo."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "agachamento-lateral",
+  "nome": "Agachamento lateral (cossack)",
+  "musculosPrimarios": [
+    "adutores"
+  ],
+  "musculosSecundarios": [
+    "quadriceps",
+    "gluteos",
+    "posteriores"
+  ],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique em pé com os pés bem afastados, pontas para fora.",
+    "Desça para um lado flexionando esse joelho e esticando a outra perna.",
+    "Desça até a coxa ficar paralela ao chão, calcanhar colado.",
+    "Empurre o chão e volte para o centro, trocando de lado."
+  ],
+  "dicas": [
+    "Tronco ereto, olhando à frente.",
+    "Joelho da perna que dobra acompanhando a ponta do pé.",
+    "Se o adutor doer, desça menos."
+  ],
+  "errosComuns": [
+    "Joelho caindo para dentro na descida.",
+    "Levantar o calcanhar da perna que dobra.",
+    "Usar impulso para voltar ao centro."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–10"
+}

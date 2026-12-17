@@ -1,0 +1,35 @@
+{
+  "id": "agachamento-pistol",
+  "nome": "Agachamento unilateral (pistol)",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "abdomen",
+    "obliquos"
+  ],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "avancado",
+  "execucao": [
+    "Fique em pé sobre uma perna só, o outro pé para fora do chão.",
+    "Estenda o braço à frente para equilibrar e desça na perna de apoio.",
+    "Desça até a coxa ficar paralela ao chão, calcanhar colado.",
+    "Suba estendendo o quadril e o joelho, sem cair para o lado."
+  ],
+  "dicas": [
+    "Segure num batente para aprender o movimento.",
+    "Calcanhar colado e tronco inclinado para frente.",
+    "Faça as duas pernas, começando pela mais fraca."
+  ],
+  "errosComuns": [
+    "Levantar o calcanhar e rolar para fora do pé.",
+    "Joelho caindo para dentro.",
+    "Descer rápido e subir puxando o batente."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "5–8"
+}

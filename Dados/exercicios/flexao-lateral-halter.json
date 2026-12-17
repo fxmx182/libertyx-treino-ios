@@ -1,0 +1,33 @@
+{
+  "id": "flexao-lateral-halter",
+  "nome": "Flexão lateral com halter",
+  "musculosPrimarios": [
+    "obliquos"
+  ],
+  "musculosSecundarios": [
+    "abdomen"
+  ],
+  "equipamentos": [
+    "halter"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique em pé com um halter na mão, braço colado ao corpo.",
+    "Incline o tronco para o lado do halter, quadril parado.",
+    "Desça até a mão passar do joelho, ombro para cima.",
+    "Volte apertando o oblíquo do lado oposto."
+  ],
+  "dicas": [
+    "Movimento de dobrar, não de girar.",
+    "Ombros nivelados: o lado que desce não sobe.",
+    "Halter leve no começo."
+  ],
+  "errosComuns": [
+    "Girar o tronco em vez de inclinar.",
+    "Dobrar para o lado sem esticar o outro.",
+    "Carga pesada e amplitude curta."
+  ],
+  "respiracao": "Expire descendo de lado e inspire voltando.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

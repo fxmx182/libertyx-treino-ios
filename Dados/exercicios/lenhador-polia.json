@@ -1,0 +1,35 @@
+{
+  "id": "lenhador-polia",
+  "nome": "Lenhador na polia (woodchopper)",
+  "musculosPrimarios": [
+    "obliquos"
+  ],
+  "musculosSecundarios": [
+    "abdomen",
+    "costas",
+    "ombros"
+  ],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique de frente para a polia alta com a alça nas duas mãos.",
+    "Pernas afastados, joelhos destravados e abdômen preso.",
+    "Gire o tronco e puxe a alça na diagonal, até o joelho oposto.",
+    "Volte controlando, sem deixar a polia puxar você."
+  ],
+  "dicas": [
+    "Os braços ficam retos: o giro vem do tronco.",
+    "Pés firmes e quadril acompanhando pouco.",
+    "Faça um lado antes de trocar."
+  ],
+  "errosComuns": [
+    "Puxar com os braços e dobrar os cotovelos.",
+    "Girar só a coluna, sem apertar o oblíquo.",
+    "Carga pesada e velocidade."
+  ],
+  "respiracao": "Expire puxando para baixo e inspire voltando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12 por lado"
+}

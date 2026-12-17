@@ -1,0 +1,35 @@
+{
+  "id": "pallof-press",
+  "nome": "Pallof press na polia",
+  "musculosPrimarios": [
+    "obliquos"
+  ],
+  "musculosSecundarios": [
+    "abdomen",
+    "gluteos",
+    "ombros"
+  ],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique de lado para a polia, com a alça nas duas mãos, perto do peito.",
+    "Pernas afastados, joelhos destravados e abdômen preso.",
+    "Empurre a polia para frente esticando os braços.",
+    "Volte devagar, sem deixar a polia girar o tronco."
+  ],
+  "dicas": [
+    "O exercício é resistir à rotação, não empurrar forte.",
+    "Ombros na linha do tronco o tempo todo.",
+    "Faça cada lado antes de trocar a posição."
+  ],
+  "errosComuns": [
+    "Deixar o tronco girar para a polia.",
+    "Usar carga alta e perder a posição.",
+    "Empurrar rápido sem controle na volta."
+  ],
+  "respiracao": "Expire empurrando e inspire voltando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12 por lado"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "empurrar-treno",
+  "nome": "Empurrar o trenó",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "posteriores",
+    "costas",
+    "ombros",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "avancado",
+  "execucao": [
+    "Fique atrás do trenó com as mãos nos apoios, tronco inclinado.",
+    "Pernas afastadas e joelhos destravados.",
+    "Empurre com passos curtos, extensão total do quadril.",
+    "Mantenha o abdômen preso e a cabeça no alinhamento da coluna."
+  ],
+  "dicas": [
+    "Passos curtos e fortes movem mais que passos longos.",
+    "Tronco inclinado, nunca curvado.",
+    "Comece leve e avance a carga só com técnica boa."
+  ],
+  "errosComuns": [
+    "Arredondar a lombar e olhar para o chão.",
+    "Passos longos e lentos, travando o quadril.",
+    "Carga pesada demais desde o começo."
+  ],
+  "respiracao": "Inspire e empurre; troque o ar a cada passo forte.",
+  "seriesPadrao": 4,
+  "repeticoes": "20–60 s",
+  "tipo": "tempo"
+}

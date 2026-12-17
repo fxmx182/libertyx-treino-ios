@@ -1,0 +1,37 @@
+{
+  "id": "remo-ergometro",
+  "nome": "Remo ergômetro",
+  "musculosPrimarios": [
+    "costas"
+  ],
+  "musculosSecundarios": [
+    "posteriores",
+    "quadriceps",
+    "abdomen",
+    "biceps"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Sente no remo com os pés nas presilhas e segure a alça.",
+    "Empurre com as pernas primeiro, tronco ainda para frente.",
+    "Abra as costas e puxe a alça até a barra baixa.",
+    "Volte na ordem inversa: braços, tronco, pernas."
+  ],
+  "dicas": [
+    "Pernas, tronco, braços — nessa ordem, sempre.",
+    "Puxe com as costas, não com o bíceps.",
+    "Ritmo constante dá mais treino que força solta."
+  ],
+  "errosComuns": [
+    "Puxar com os braços antes de abrir as costas.",
+    "Voltar dobrando o tronco rápido demais.",
+    "Recuar na máquina em vez de deslizar no assento."
+  ],
+  "respiracao": "Expire puxando e inspire voltando.",
+  "seriesPadrao": 3,
+  "repeticoes": "60–180 s",
+  "tipo": "tempo"
+}

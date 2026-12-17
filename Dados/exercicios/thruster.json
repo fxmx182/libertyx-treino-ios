@@ -1,0 +1,36 @@
+{
+  "id": "thruster",
+  "nome": "Thruster (agachamento com desenvolvimento)",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "ombros",
+    "triceps",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "barra"
+  ],
+  "nivel": "avancado",
+  "execucao": [
+    "Segure a barra no ombro, apoiada na frente do peito.",
+    "Agache até as coxas ficarem paralelas ao chão, peito aberto.",
+    "Suba empurrando o chão e já emende no desenvolvimento.",
+    "Trave os braços em cima e desça invertendo o caminho."
+  ],
+  "dicas": [
+    "Um movimento só: o quadril sobe e os braços sobem juntos.",
+    "Carga bem leve: a passada do agachamento cansa primeiro.",
+    "Descer a barra junto com a descida do agachamento."
+  ],
+  "errosComuns": [
+    "Carga pesada e amplitude curta no agachamento.",
+    "Desenvolver antes de o quadril estender.",
+    "Barra na frente em vez de apoiada no ombro."
+  ],
+  "respiracao": "Inspire descendo e expire subindo, expirando no topo.",
+  "seriesPadrao": 3,
+  "repeticoes": "6–10"
+}

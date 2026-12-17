@@ -1,0 +1,36 @@
+{
+  "id": "agachamento-sissy",
+  "nome": "Agachamento sissy",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "abdomen",
+    "posteriores"
+  ],
+  "equipamentos": [
+    "maquina",
+    "pesoCorporal"
+  ],
+  "nivel": "avancado",
+  "execucao": [
+    "Segure no apoio da máquina à frente do corpo, ombros para trás.",
+    "Empurre o quadril para frente e desça mantendo o tronco ereto.",
+    "Os joelhos vão à frente dos pés; desça até as coxas ficarem paralelas.",
+    "Volte empurrando o chão com a ponta dos pés."
+  ],
+  "dicas": [
+    "Vá devagar: o peso fica na frente do joelho.",
+    "Tronco bem ereto, quadril empurrado para frente.",
+    "Comece sem peso e com apoio firme."
+  ],
+  "errosComuns": [
+    "Descer rápido e castigar o joelho.",
+    "Curvar o tronco para frente.",
+    "Puxar o apoio em vez de descer com as pernas."
+  ],
+  "respiracao": "Inspire descendo e expire subindo, sem prender o ar.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

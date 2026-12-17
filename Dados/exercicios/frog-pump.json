@@ -1,0 +1,34 @@
+{
+  "id": "frog-pump",
+  "nome": "Ponte de glúteo com pés juntos (frog pump)",
+  "musculosPrimarios": [
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "posteriores",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Deite de costas com os joelhos dobrados e as solas dos pés juntas.",
+    "Talhões apoiados no chão, perto do quadril, pés para fora.",
+    "Empurre o quadril para cima apertando os glúteos.",
+    "Segure 2 segundos no topo e desça sem tocar o chão."
+  ],
+  "dicas": [
+    "Joelhos para fora, solas juntas o tempo todo.",
+    "Subida curta e forte, sem hiperextender a lombar.",
+    "Ótimo para aquecer e bombear o glúteo."
+  ],
+  "errosComuns": [
+    "Empurrar com a lombar em vez do glúteo.",
+    "Abrir os pés e virar ponte comum.",
+    "Descer rápido, sem tensão no topo."
+  ],
+  "respiracao": "Expire subindo e inspire descendo.",
+  "seriesPadrao": 3,
+  "repeticoes": "15–20"
+}

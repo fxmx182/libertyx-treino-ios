@@ -1,0 +1,34 @@
+{
+  "id": "extensao-quadril-banco",
+  "nome": "Extensão de quadril no banco (reverse hyper)",
+  "musculosPrimarios": [
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "posteriores",
+    "lombar"
+  ],
+  "equipamentos": [
+    "banco"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Deite na extensão de quadril com o quadril apoiado na borda do banco.",
+    "Segure as alças e deixe as pernas para baixo.",
+    "Suba as pernas até a linha do tronco apertando os glúteos.",
+    "Desça devagar, sem balançar."
+  ],
+  "dicas": [
+    "Queixo recolhido e costelas para baixo.",
+    "Movimento do quadril: as pernas ficam retas.",
+    "Ponta dos pés para fora joga mais para o glúteo."
+  ],
+  "errosComuns": [
+    "Hiperextender a lombar no topo.",
+    "Subir rápido com impulso das pernas.",
+    "Flexionar o joelho e encurtar o movimento."
+  ],
+  "respiracao": "Expire subindo e inspire descendo.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

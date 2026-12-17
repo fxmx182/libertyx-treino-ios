@@ -1,0 +1,35 @@
+{
+  "id": "afundo-smith",
+  "nome": "Afundo no Smith",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "posteriores",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Posicione a barra do Smith sobre os ombros e dê um passo à frente.",
+    "Desça o joelho de trás em direção ao chão, tronco ereto.",
+    "O joelho da frente fica sobre o tornozelo, sem passar muito dos pés.",
+    "Empurre o chão com o pé da frente e volte à posição inicial."
+  ],
+  "dicas": [
+    "O guia do Smith deixa o equilíbrio fora do exercício.",
+    "Passo um pouco maior trabalha mais o glúteo.",
+    "Faça cada perna, começando pela mais fraca."
+  ],
+  "errosComuns": [
+    "Passo curto e joelho passando muito dos pés.",
+    "Tronco inclinado para frente.",
+    "Joelho de trás batendo no chão."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–10"
+}

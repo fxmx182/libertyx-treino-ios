@@ -1,0 +1,36 @@
+{
+  "id": "pular-corda",
+  "nome": "Pular corda",
+  "musculosPrimarios": [
+    "panturrilhas"
+  ],
+  "musculosSecundarios": [
+    "quadriceps",
+    "abdomen",
+    "ombros"
+  ],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Segure as manilhas na altura do quadril e cotovelos perto do corpo.",
+    "Pule com os pés juntos, aterrissando na ponta dos pés.",
+    "Gire a corda com o punho, não com o braço inteiro.",
+    "Mantenha saltinhos baixos e ritmo constante."
+  ],
+  "dicas": [
+    "Saltos de 2 a 3 cm bastam.",
+    "Aterrisse suave, joelhos destravados.",
+    "Intercale 30 s de salto com 30 s de descanso."
+  ],
+  "errosComuns": [
+    "Saltar alto e cansar rápido.",
+    "Girar a corda com o braço inteiro.",
+    "Aterrissar dura com o calcanhar no chão."
+  ],
+  "respiracao": "Respire de forma rápida e constante, sem prender o ar.",
+  "seriesPadrao": 4,
+  "repeticoes": "30–60 s",
+  "tipo": "tempo"
+}

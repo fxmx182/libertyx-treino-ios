@@ -1,0 +1,36 @@
+{
+  "id": "bicicleta-ergometrica",
+  "nome": "Bicicleta ergométrica",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "posteriores",
+    "panturrilhas",
+    "gluteos"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Ajuste o assento para que o joelho fique quase estendido embaixo.",
+    "Prenda os pés nas presilhas e gire os pedais.",
+    "Empurre a resistência até a perna sentir esforço, sem dor.",
+    "Mantenha o tronco relaxado e a pedalada redonda."
+  ],
+  "dicas": [
+    "Assento alto demais dobra o quadril; baixo demais dói o joelho.",
+    "Ponta do pé para frente empurra melhor.",
+    "Trocar de resistência a cada 30 s aquece as pernas."
+  ],
+  "errosComuns": [
+    "Assento mal ajustado e joelho doendo.",
+    "Pedalar em quadrados com resistência pesada.",
+    "Tronco tenso nos ombros."
+  ],
+  "respiracao": "Respire de forma constante, sem prender o ar.",
+  "seriesPadrao": 3,
+  "repeticoes": "120–600 s",
+  "tipo": "tempo"
+}

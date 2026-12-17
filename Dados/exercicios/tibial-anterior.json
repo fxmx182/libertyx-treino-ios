@@ -1,0 +1,33 @@
+{
+  "id": "tibial-anterior",
+  "nome": "Elevação do tibial (ponta dos pés para cima)",
+  "musculosPrimarios": [
+    "panturrilhas"
+  ],
+  "musculosSecundarios": [
+    "abdomen"
+  ],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente com as costas na parede e as pernas esticadas à frente.",
+    "Prenda um elástico na ponta dos pés, se quiser mais carga.",
+    "Puxe a ponta dos pés para cima, só pelo tornozelo.",
+    "Desça devagar e repita, com o calcanhar no chão."
+  ],
+  "dicas": [
+    "Só o tornozelo se move: a canela fica parada.",
+    "Trabalha a frente da canela e protege o joelho.",
+    "Queima é normal; suba até 20 repetições."
+  ],
+  "errosComuns": [
+    "Dobrar o joelho para puxar.",
+    "Levantar a perna inteira em vez do pé.",
+    "Subir rápido sem controle na volta."
+  ],
+  "respiracao": "Expire subindo e inspire descendo.",
+  "seriesPadrao": 3,
+  "repeticoes": "15–20"
+}

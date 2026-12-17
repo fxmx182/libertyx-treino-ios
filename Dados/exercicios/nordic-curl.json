@@ -1,0 +1,35 @@
+{
+  "id": "nordic-curl",
+  "nome": "Flexão nórdica (nordic curl)",
+  "musculosPrimarios": [
+    "posteriores"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "quadriceps",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "avancado",
+  "execucao": [
+    "Apoie os joelhos no chão com os pés presos por um parceiro ou sob um banco.",
+    "Fique de joelhos com o corpo reto da cabeça ao quadril.",
+    "Desça o tronco para frente o mais devagar que conseguir.",
+    "Segure no fundo e volte o quanto der; se não der, empurre o chão."
+  ],
+  "dicas": [
+    "Quadril não dobra: o corpo é uma prancha de joelhos.",
+    "Comece descendo só metade da amplitude.",
+    "Fortalece o posterior e protege contra lesão."
+  ],
+  "errosComuns": [
+    "Deixar o quadril dobrar no fundo.",
+    "Descer rápido e cair de barriga no chão.",
+    "Usar os braços para segurar a queda."
+  ],
+  "respiracao": "Inspire na descida e expire voltando.",
+  "seriesPadrao": 3,
+  "repeticoes": "5–8"
+}

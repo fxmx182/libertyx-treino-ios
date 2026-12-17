@@ -1,0 +1,33 @@
+{
+  "id": "abducao-polia",
+  "nome": "Abdução de quadril em pé na polia",
+  "musculosPrimarios": [
+    "abdutores"
+  ],
+  "musculosSecundarios": [
+    "gluteos"
+  ],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Prenda o elástico na tornozeleira e fique de lado para a polia.",
+    "Segure no suporte, uma perna apoiada e o tronco reto.",
+    "Abra a perna de fora para o lado estendendo o quadril.",
+    "Volte devagar, sem deixar a perna balançar."
+  ],
+  "dicas": [
+    "Ponta do pé para frente ao abrir.",
+    "Tronco parado: não incline para o lado oposto.",
+    "Carga leve e controle na volta."
+  ],
+  "errosComuns": [
+    "Inclinar o tronco para fora na subida.",
+    "Abrir rápido e deixar a volta solta.",
+    "Ponta do pé girando para cima."
+  ],
+  "respiracao": "Expire abrindo e inspire fechando.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

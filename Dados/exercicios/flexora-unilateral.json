@@ -1,0 +1,34 @@
+{
+  "id": "flexora-unilateral",
+  "nome": "Mesa flexora unilateral",
+  "musculosPrimarios": [
+    "posteriores"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "panturrilhas"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Deite na mesa flexora com uma perna de cada vez no apoio.",
+    "Prenda o quadril no banco e segure as alças.",
+    "Flexione o joelho trazendo o apoio até perto do glúteo.",
+    "Volte devagar até quase esticar o joelho."
+  ],
+  "dicas": [
+    "Quadril preso: se levantar, a carga vai para a lombar.",
+    "Aperte os posteriores no fim da flexão.",
+    "Ponta dos pés neutra, sem girar."
+  ],
+  "errosComuns": [
+    "Levantar o quadril para puxar a carga.",
+    "Flexionar rápido e voltar soltando o peso.",
+    "Usar carga alta com amplitude curta."
+  ],
+  "respiracao": "Inspire voltando e expire flexionando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "extensora-unilateral",
+  "nome": "Cadeira extensora unilateral",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente na cadeira extensora com uma perna de cada vez no apoio.",
+    "Apoie as mãos nas alças laterais e quadril colado no banco.",
+    "Suba o apoio estendendo o joelho até quase travar.",
+    "Desça devagar, sem deixar o peso cair."
+  ],
+  "dicas": [
+    "Ponta dos pés para cima ao subir.",
+    "Segure 1 segundo no topo apertando o quadríceps.",
+    "Desça em 3 segundos: é a parte que mais trabalha."
+  ],
+  "errosComuns": [
+    "Subir com impulso e balançar o tronco.",
+    "Deixar o peso cair na descida.",
+    "Amplitude curta com carga alta."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

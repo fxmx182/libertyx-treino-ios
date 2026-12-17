@@ -1,0 +1,33 @@
+{
+  "id": "abducao-elastico",
+  "nome": "Abdução sentada com elástico",
+  "musculosPrimarios": [
+    "abdutores"
+  ],
+  "musculosSecundarios": [
+    "gluteos"
+  ],
+  "equipamentos": [
+    "elastico"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente em um banco com o elástico nos joelhos, pés apoiados.",
+    "Joelhos flexionados a 90 graus, tronco reto.",
+    "Abra os joelhos para fora contra o elástico.",
+    "Feche devagar, sem deixar os joelhos baterem."
+  ],
+  "dicas": [
+    "Incline o tronco um pouco à frente para apertar mais o glúteo.",
+    "Abra respirando e feche expirando.",
+    "Sentir o glúteo lateral, não a frente da coxa."
+  ],
+  "errosComuns": [
+    "Fechar os joelhos rápido demais.",
+    "Levantar do banco para empurrar.",
+    "Elástico muito pesado e amplitude curta."
+  ],
+  "respiracao": "Expire abrindo e inspire fechando.",
+  "seriesPadrao": 3,
+  "repeticoes": "15–20"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "abdominal-remador",
+  "nome": "Abdominal remador",
+  "musculosPrimarios": [
+    "abdomen"
+  ],
+  "musculosSecundarios": [
+    "obliquos",
+    "costas",
+    "triceps"
+  ],
+  "equipamentos": [
+    "halter",
+    "pesoCorporal"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique em prancha alta sobre dois halteres, mãos abaixo dos ombros.",
+    "Prenda o abdômen e os glúteos, quadril parado.",
+    "Apoie um halter e reme com o outro, girando pouco o quadril.",
+    "Volte e troque o lado."
+  ],
+  "dicas": [
+    "Quadril é a parte que não pode mexer.",
+    "Cotovelo vai para trás, ombro estável.",
+    "Pés afastados dão mais estabilidade."
+  ],
+  "errosComuns": [
+    "Girar o quadril para remar.",
+    "Deixar a lombar cair.",
+    "Halter pesando no ombro de apoio."
+  ],
+  "respiracao": "Expire subindo o halter e inspire voltando.",
+  "seriesPadrao": 3,
+  "repeticoes": "6–10 por lado"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "cadeirinha-isometrica",
+  "nome": "Cadeirinha na parede (isometria)",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "abdomen",
+    "posteriores"
+  ],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Encoste as costas na parede e desça como se fosse sentar numa cadeira.",
+    "Joelhos a 90 graus, coxas paralelas ao chão.",
+    "Pés afastados na largura do quadril, ponta colada no chão.",
+    "Segure o tempo, apertando os quadríceps."
+  ],
+  "dicas": [
+    "Joelhos a 90 graus, acima dos tornozelos.",
+    "Costas coladas na parede, sem desgrudar.",
+    "Comece com 30 s e aumente até 60 s."
+  ],
+  "errosComuns": [
+    "Joelhos passando dos pés.",
+    "Descer menos de 90 graus e aliviar o esforço.",
+    "Prender a respiração durante o tempo."
+  ],
+  "respiracao": "Respire de forma normal e constante enquanto segura.",
+  "seriesPadrao": 3,
+  "repeticoes": "30–60 s",
+  "tipo": "tempo"
+}
