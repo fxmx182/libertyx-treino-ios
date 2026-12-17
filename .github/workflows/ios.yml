@@ -3,6 +3,7 @@ name: iOS
 on:
   push:
     branches: [main]
+    paths-ignore: ['.github/workflows/capturas.yml', 'tarefas/**', 'auditoria/**', 'servidor/**']
   workflow_dispatch:
     inputs:
       testflight:
