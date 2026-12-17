@@ -39,7 +39,7 @@ struct TreinoApp: App {
             ZStack(alignment: .bottom) {
                 conteudoDaAba()
                 if mostraBarra {
-                    BarraDeAbas(abas: abas, selecionada: $aba)
+                    BarraDeAbas(abas: Self.abas, selecionada: $aba)
                         .padding(.horizontal, Tema.margem)
                         .padding(.bottom, 10)
                 }
@@ -62,7 +62,7 @@ struct TreinoApp: App {
         switch aba {
         case 0:
             InicioView(catalogo: catalogo, historico: historico, preferencias: preferencias,
-                       rota: $rotaTreinar)
+                       perfil: perfil, rota: $rotaTreinar)
         case 1:
             ConversasView(conversas: conversas, perfil: perfil, historico: historico,
                           rota: $rotaPersonal)

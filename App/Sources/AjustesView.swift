@@ -80,7 +80,7 @@ private struct CartaoDeTreino: View {
         .cartaoLX()
     }
 
-    private var ligacaoDoDescanso: Binding<Int> {
+    private var ligacaoDoDescanso: Binding<Double> {
         Binding(get: { preferencias.preferencias.descansoPadrao },
                 set: { preferencias.ajustarDescanso(para: $0) })
     }

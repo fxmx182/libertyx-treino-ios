@@ -166,12 +166,12 @@ private struct TrilhoDeDia: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            if !primeiro { Linha(vertical: 10) }
+            if !primeiro { Linha(altura: 10) }
             Circle()
                 .fill(Tema.ouro)
                 .frame(width: 8, height: 8)
                 .shadow(color: Tema.ouro.opacity(0.45), radius: 6)
-            if !ultimo { Linha(vertical: nil) }
+            if !ultimo { Linha(altura: nil) }
         }
         .frame(width: 8)
     }

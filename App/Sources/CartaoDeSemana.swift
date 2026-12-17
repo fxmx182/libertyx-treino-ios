@@ -72,7 +72,7 @@ struct CartaoDeSemana: View {
     private var grafico: some View {
         Chart(dias) { dia in
             BarMark(x: .value("Dia", dia.dia), y: .value("Séries", dia.series))
-                .foregroundStyle(dia.treinou ? Tema.degradeOuro : Color.white.opacity(0.07))
+                .foregroundStyle(dia.treinou ? AnyShapeStyle(Tema.degradeOuro) : AnyShapeStyle(Color.white.opacity(0.07)))
                 .cornerRadius(5)
         }
         .chartXAxis(.hidden)

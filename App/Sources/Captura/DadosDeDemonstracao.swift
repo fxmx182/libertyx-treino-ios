@@ -122,7 +122,7 @@ enum DadosDeDemonstracao {
     static func conversas(em agora: Date) -> ArquivoDeConversas {
         let primeira = conversaDePeito(em: agora)
         let segunda = conversaDeNutricao(em: agora)
-        let terceira = Conversa(criadaEm: agora.addingTimeInterval(-86_400 * 4),
+        var terceira = Conversa(criadaEm: agora.addingTimeInterval(-86_400 * 4),
                                 atualizadaEm: agora.addingTimeInterval(-86_400 * 4))
         terceira.titulo = "Como ajustar o descanso"
         return ArquivoDeConversas(conversas: [primeira, segunda, terceira])

@@ -14,9 +14,9 @@ struct CampoDeRegistro: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            CartaoDeValor(rotulo: ehTempo ? "Segundos" : "Reps", texto: $repeticoes,
+            CartaoDeValor(texto: $repeticoes, rotulo: ehTempo ? "Segundos" : "Reps",
                           passo: 1, decimal: false, sufixo: nil)
-            CartaoDeValor(rotulo: "Peso", texto: $peso, passo: 2.5, decimal: true,
+            CartaoDeValor(texto: $peso, rotulo: "Peso", passo: 2.5, decimal: true,
                           sufixo: "kg")
         }
     }
