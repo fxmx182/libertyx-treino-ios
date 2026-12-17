@@ -26,6 +26,10 @@
 	<false/>
 	<key>LibertyXTreinoBuild</key>
 	<string>dev</string>
+	<key>PersonalChave</key>
+	<string>$(PERSONAL_CHAVE)</string>
+	<key>PersonalURL</key>
+	<string>https://treino.maupass.uk</string>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UISupportedInterfaceOrientations</key>

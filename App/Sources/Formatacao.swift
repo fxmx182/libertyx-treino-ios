@@ -36,6 +36,21 @@ enum Formatacao {
         return dia.formatted(.dateTime.day().month(.abbreviated).year().locale(local))
     }
 
+    /// Data relativa da conversa: "agora", "8 min", "Ontem", "3 dias", "17 de dez.".
+    static func tempoRelativo(_ dia: Date, agora: Date = Date(),
+                              calendario: Calendar = Calendar.current) -> String {
+        let segundos = agora.timeIntervalSince(dia)
+        if segundos < 0 { return diaDoHistorico(dia, calendario: calendario) }
+        if segundos < 60 { return "agora" }
+        if segundos < 3600 { return "\(Int(segundos / 60)) min" }
+        if calendario.isDateInToday(dia) { return hora(dia) }
+        if calendario.isDateInYesterday(dia) { return "Ontem" }
+        let dias = calendario.dateComponents([.day], from: calendario.startOfDay(for: dia),
+                                             to: calendario.startOfDay(for: agora)).day ?? 0
+        if dias < 7 { return "\(dias) dias" }
+        return dia.formatted(.dateTime.day().month(.abbreviated).locale(local))
+    }
+
     /// Peso em kg com milhar pt-BR: "1.200 kg".
     static func quilos(_ valor: Double) -> String {
         let numero = formatadorNumeros.string(from: NSNumber(value: valor)) ?? String(format: "%.0f", valor)

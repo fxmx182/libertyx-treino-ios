@@ -44,3 +44,7 @@ targets:
         # O CI troca o número do build; a versão aparece no Info.plist.
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
+        # A chave do chat fica no Info.plist (`PersonalChave`); o CI passa o
+        # valor de verdade na linha de comando. Vazio = o chat avisa que não
+        # sabe onde falar com o servidor (a chave nunca fica no repositório).
+        PERSONAL_CHAVE: ""

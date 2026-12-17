@@ -23,6 +23,15 @@ test('o prompt traz o personal, o perfil e os treinos', () => {
   assert.match(prompt, /não substitui nutricionista/);
 });
 
+test('o prompt manda o formato de chat de celular', () => {
+  const prompt = montarPrompt({}, []);
+  assert.match(prompt, /chat de celular/);
+  assert.match(prompt, /sem tabelas/);
+  assert.match(prompt, /listas com '-'/, 'as listas do chat usam "-"');
+  assert.match(prompt, /\*\*negrito\*\*/);
+  assert.match(prompt, /sem títulos com #/);
+});
+
 test('o que falta no perfil fica marcado como não informado', () => {
   const prompt = montarPrompt(sanitizarPerfil({ nome: 'Ana' }));
   assert.match(prompt, /Peso: \(não informado\)/);

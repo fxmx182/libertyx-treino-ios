@@ -1,11 +1,13 @@
 import SwiftUI
 import TreinoCore
 
-/// Aba "Ajustes": descanso, séries, som e vibração (no JSON), versão e build.
+/// Aba "Ajustes": descanso, séries, som e vibração (no JSON), o perfil do
+/// Personal e o app (versão e build).
 ///
 /// Desde a tarefa 011a não tem mais o seletor Mulher/Homem: o avatar saiu do app.
 struct AjustesView: View {
     let preferencias: PreferenciasStore
+    let perfil: PerfilStore
 
     var body: some View {
         NavigationStack {
@@ -15,6 +17,7 @@ struct AjustesView: View {
                         .font(.largeTitle.weight(.bold))
                         .foregroundStyle(Tema.texto)
                     CartaoDeTreino(preferencias: preferencias)
+                    CartaoDoPerfil(perfil: perfil)
                     CartaoDoApp(versao: versao, carimbo: carimbo)
                 }
                 .padding(.horizontal)
@@ -87,6 +90,35 @@ private struct Alternativa: View {
             }
         }
         .tint(Tema.acento)
+    }
+}
+
+/// O perfil que o Personal usa: abre o formulário (mesmo da aba Personal).
+private struct CartaoDoPerfil: View {
+    let perfil: PerfilStore
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Perfil")
+                .font(.headline)
+                .foregroundStyle(Tema.texto)
+            NavigationLink {
+                PerfilView(perfil: perfil)
+            } label: {
+                HStack {
+                    Text("Meu perfil").foregroundStyle(Tema.texto)
+                    Spacer()
+                    Text(perfil.estaPreenchido ? "Preenchido" : "Vazio")
+                        .font(.caption)
+                        .foregroundStyle(Tema.textoSecundario)
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Tema.ouro)
+                }
+            }
+        }
+        .padding(18)
+        .cartao()
     }
 }
 
