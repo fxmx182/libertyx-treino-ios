@@ -1,0 +1,86 @@
+import Foundation
+import TreinoCore
+
+/// Textos em pt-BR das telas: saudação, data por extenso, hora, quilos e tempo.
+enum Formatacao {
+    static let local = Locale(identifier: "pt_BR")
+
+    /// "Bom dia", "Boa tarde" ou "Boa noite", pela hora do aparelho.
+    static func saudacao(em agora: Date = Date(),
+                         calendario: Calendar = Calendar.current) -> String {
+        switch calendario.component(.hour, from: agora) {
+        case 5..<12: return "Bom dia"
+        case 12..<18: return "Boa tarde"
+        default: return "Boa noite"
+        }
+    }
+
+    /// Data por extenso com a primeira letra maiúscula: "Quinta-feira, 17 de dezembro".
+    static func data(_ data: Date, estilo: Date.FormatStyle.DateStyle = .full) -> String {
+        let texto = Date.FormatStyle(locale: local).date(estilo).description(of: data)
+        return texto.prefix(1).uppercased() + texto.dropFirst()
+    }
+
+    /// Hora curta: "14:32".
+    static func hora(_ data: Date) -> String {
+        return Date.FormatStyle(locale: local).time(.short).description(of: data)
+    }
+
+    /// Cabeçalho do dia no histórico: "Hoje", "Ontem" ou a data.
+    static func diaDoHistorico(_ data: Date, calendario: Calendar = Calendar.current) -> String {
+        if calendario.isDateInToday(data) { return "Hoje" }
+        if calendario.isDateInYesterday(data) { return "Ontem" }
+        return data(data, estilo: .medium)
+    }
+
+    /// Peso em kg com milhar pt-BR: "1.200 kg".
+    static func quilos(_ valor: Double) -> String {
+        let numero = formatadorNumeros.string(from: NSNumber(value: valor)) ?? String(format: "%.0f", valor)
+        return "\(numero) kg"
+    }
+
+    /// Tempo do treino: "12 min" até uma hora; depois "1:05:30".
+    static func tempo(_ segundos: TimeInterval) -> String {
+        let total = max(0, Int(segundos.rounded()))
+        let horas = total / 3600
+        let minutos = (total % 3600) / 60
+        if horas == 0 { return "\(minutos) min" }
+        let segundosRestantes = total % 60
+        return String(format: "%d:%02d:%02d", horas, minutos, segundosRestantes)
+    }
+
+    /// Descanso no estilo do timer: "1:00", "1:15", "5:00".
+    static func descanso(_ segundos: TimeInterval) -> String {
+        let total = max(0, Int(segundos.rounded()))
+        return String(format: "%d:%02d", total / 60, total % 60)
+    }
+
+    /// "1 exercício" / "12 exercícios", "1 série" / "4 séries".
+    static func contagem(_ total: Int, singular: String, plural: String) -> String {
+        return "\(total) \(total == 1 ? singular : plural)"
+    }
+
+    /// Séries do ajuste: "Do exercício" quando é nil.
+    static func series(_ numero: Int?) -> String {
+        guard let numero else { return "Do exercício" }
+        return contagem(numero, "série", "séries")
+    }
+
+    /// Soma peso × repetição das séries (o volume do registro).
+    static func volume(_ series: [SerieFeita]) -> Double {
+        return series.reduce(0) { $0 + ($1.volume ?? 0) }
+    }
+
+    private static let formatadorNumeros: NumberFormatter = {
+        let formatador = NumberFormatter()
+        formatador.locale = Locale(identifier: "pt_BR")
+        formatador.numberStyle = .decimal
+        formatador.maximumFractionDigits = 0
+        return formatador
+    }()
+}
+
+/// O nível do exercício em pt-BR com a primeira letra maiúscula.
+extension Nivel {
+    var nome: String { rawValue.capitalized }
+}

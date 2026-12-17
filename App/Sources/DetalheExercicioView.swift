@@ -1,135 +1,161 @@
 import SwiftUI
 import TreinoCore
 
-/// Detalhe do exercício: avatar 3D no topo (~45% da tela), controles e as
-/// seções de texto.
+/// Detalhe do exercício, sem o avatar (a tela de execução vem na tarefa 011b):
+/// cabeçalho com o sugerido e as seções de texto.
 struct DetalheExercicioView: View {
     let exercicio: Exercicio
-    @AppStorage("corpo") private var corpo = "mulher"
-    @State private var tocando = true
-    @State private var velocidade = 1.0
-    @State private var lado = false
 
     var body: some View {
-        GeometryReader { geo in
-            ScrollView {
-                VStack(alignment: .leading, spacing: 22) {
-                    // `.id(corpo)` recria a vista SceneKit quando o corpo muda
-                    // em Ajustes (o SCNView existente não troca de modelo).
-                    HumanoView(exercicio: exercicio, corpo: corpo, tocando: tocando,
-                               velocidade: velocidade, lado: lado)
-                        .id(corpo)
-                        .frame(height: geo.size.height * 0.45)
-                        .clipShape(RoundedRectangle(cornerRadius: 16))
-                    Controles(tocando: $tocando, velocidade: $velocidade, lado: $lado)
-                    Secao(texto: "Músculos") { SecaoMusculos(exercicio: exercicio) }
-                    Secao(texto: "Execução") {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Cabecalho(exercicio: exercicio)
+                Secao(texto: "Como fazer") {
+                    VStack(alignment: .leading, spacing: 8) {
                         ForEach(Array(exercicio.execucao.enumerated()), id: \.offset) { indice, passo in
                             HStack(alignment: .top, spacing: 8) {
-                                Text("\(indice + 1).").foregroundStyle(.secondary)
+                                Text("\(indice + 1).")
+                                    .font(.subheadline)
+                                    .foregroundStyle(Tema.textoSecundario)
                                 Text(passo)
+                                    .font(.subheadline)
+                                    .foregroundStyle(Tema.texto)
                             }
                         }
                     }
-                    Secao(texto: "Dicas") { ListaDePontos(itens: exercicio.dicas, simbolo: "checkmark") }
-                    Secao(texto: "Erros comuns") { ListaDePontos(itens: exercicio.errosComuns, simbolo: "xmark") }
-                    Secao(texto: "Respiração") { Text(exercicio.respiracao) }
                 }
-                .padding()
+                Secao(texto: "Dicas") { ListaDePontos(itens: exercicio.dicas, simbolo: "checkmark") }
+                Secao(texto: "Erros comuns") {
+                    ListaDePontos(itens: exercicio.errosComuns, simbolo: "xmark")
+                }
+                Secao(texto: "Respiração") {
+                    Text(exercicio.respiracao)
+                        .font(.subheadline)
+                        .foregroundStyle(Tema.texto)
+                }
+                Secao(texto: "Músculos") { ChipsDeMusculos(exercicio: exercicio) }
             }
+            .padding(.horizontal)
+            .padding(.top, 12)
+            .padding(.bottom, 28)
         }
+        .fundoDeTela()
         .navigationTitle(exercicio.nome)
         .navigationBarTitleDisplayMode(.inline)
+        // A tela inicial esconde a barra; aqui o título e o voltar precisam aparecer.
+        .toolbar(.visible, for: .navigationBar)
     }
 }
 
-/// Tocar/pausar, velocidade 0,5× / 1× e frente/lado da câmera.
-private struct Controles: View {
-    @Binding var tocando: Bool
-    @Binding var velocidade: Double
-    @Binding var lado: Bool
+/// Nome, nível e o sugerido "3 × 8–12" em número grande.
+private struct Cabecalho: View {
+    let exercicio: Exercicio
 
     var body: some View {
-        HStack(spacing: 12) {
-            Button {
-                tocando.toggle()
-            } label: {
-                Label(tocando ? "Pausar" : "Tocar", systemImage: tocando ? "pause.fill" : "play.fill")
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                Text("\(exercicio.seriesPadrao) × \(exercicio.repeticoes)")
+                    .font(.system(size: 30, weight: .bold, design: .rounded))
+                    .monospacedDigit()
+                    .foregroundStyle(Tema.texto)
+                Spacer(minLength: 0)
             }
-            .buttonStyle(.borderedProminent)
-
-            Picker("Velocidade", selection: $velocidade) {
-                Text("0,5×").tag(0.5)
-                Text("1×").tag(1.0)
+            HStack(spacing: 8) {
+                Etiqueta(texto: exercicio.nivel.nome)
+                Etiqueta(texto: exercicio.tipo.nome)
             }
-            .pickerStyle(.segmented)
-            .frame(width: 130)
-
-            Button {
-                lado.toggle()
-            } label: {
-                Label(lado ? "Lado" : "Frente", systemImage: "camera.rotate")
-            }
-            .buttonStyle(.bordered)
+            ChipsDeEquipamento(equipamentos: exercicio.equipamentos)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(18)
+        .cartao()
     }
 }
 
-/// Título de seção + conteúdo.
+/// Título da seção + conteúdo, num cartão.
 private struct Secao<Conteudo: View>: View {
     let texto: String
     @ViewBuilder var conteudo: Conteudo
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(texto).font(.headline)
+        VStack(alignment: .leading, spacing: 10) {
+            Text(texto)
+                .font(.headline)
+                .foregroundStyle(Tema.texto)
             conteudo
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(18)
+        .cartao()
     }
 }
 
-/// Primários em tom forte, secundários em tom mais fraco (mesmas cores do avatar).
-private struct SecaoMusculos: View {
-    let exercicio: Exercicio
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            LinhaMusculos(musculos: exercicio.musculosPrimarios,
-                          cor: Color(uiColor: AvatarCena.corPrimaria), peso: .semibold)
-            if !exercicio.musculosSecundarios.isEmpty {
-                LinhaMusculos(musculos: exercicio.musculosSecundarios,
-                              cor: Color(uiColor: AvatarCena.corSecundaria), peso: .regular)
-            }
-        }
-    }
-}
-
-private struct LinhaMusculos: View {
-    let musculos: [GrupoMuscular]
-    let cor: Color
-    let peso: Font.Weight
-
-    var body: some View {
-        HStack(spacing: 8) {
-            Circle().fill(cor).frame(width: 10, height: 10)
-            Text(musculos.isEmpty ? "nenhum" : musculos.map(\.nome).joined(separator: ", "))
-                .fontWeight(peso)
-        }
-        .font(.subheadline)
-    }
-}
-
+/// Lista com um símbolo antes de cada item.
 private struct ListaDePontos: View {
     let itens: [String]
     let simbolo: String
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 6) {
             ForEach(itens, id: \.self) { item in
                 Label(item, systemImage: simbolo)
                     .font(.subheadline)
+                    .foregroundStyle(Tema.texto.opacity(0.9))
+                    .labelStyle(.titleAndIcon)
             }
         }
+    }
+}
+
+/// Primários e secundários em cápsulas (os secundários mais apagados).
+private struct ChipsDeMusculos: View {
+    let exercicio: Exercicio
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            LinhaDeMusculos(titulo: "Principais", musculos: exercicio.musculosPrimarios, forte: true)
+            if !exercicio.musculosSecundarios.isEmpty {
+                LinhaDeMusculos(titulo: "Também", musculos: exercicio.musculosSecundarios, forte: false)
+            }
+        }
+    }
+}
+
+private struct LinhaDeMusculos: View {
+    let titulo: String
+    let musculos: [GrupoMuscular]
+    let forte: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(titulo)
+                .font(.caption)
+                .foregroundStyle(Tema.textoSecundario)
+            HStack(spacing: 6) {
+                ForEach(musculos, id: \.self) { musculo in
+                    Etiqueta(texto: musculo.nome, forte: forte)
+                }
+                if musculos.isEmpty {
+                    Text("nenhum")
+                        .font(.caption)
+                        .foregroundStyle(Tema.textoSecundario)
+                }
+            }
+        }
+    }
+}
+
+/// Cápsula pequena de texto (nível, tipo, músculo).
+private struct Etiqueta: View {
+    let texto: String
+    var forte = false
+
+    var body: some View {
+        Text(texto)
+            .font(.caption.weight(.medium))
+            .foregroundStyle(forte ? Tema.texto : Tema.textoSecundario)
+            .padding(.vertical, 4)
+            .padding(.horizontal, 9)
+            .background(Color.white.opacity(forte ? 0.1 : 0.06), in: Capsule())
     }
 }

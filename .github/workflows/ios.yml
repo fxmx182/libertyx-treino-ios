@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      testflight:
+        description: "Enviar ao TestFlight (falso = só compilar e conferir)"
+        type: boolean
+        default: true
 
 jobs:
   core:
@@ -110,6 +115,7 @@ jobs:
           PY
 
       - name: Exportar e enviar ao TestFlight
+        if: github.event_name == 'push' || inputs.testflight
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
