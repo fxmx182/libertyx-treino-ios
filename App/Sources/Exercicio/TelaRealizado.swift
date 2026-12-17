@@ -31,11 +31,11 @@ struct TelaRealizado: View {
                 volumeDoResumo
                 Spacer(minLength: 0)
                 Button("Concluir", action: concluir)
-                    .buttonStyle(BotaoOuro)
+                    .buttonStyle(BotaoOuro())
                     .accessibilityLabel("Concluir e voltar para a lista")
                 if podeMaisUmaSerie {
                     Button("Fazer mais uma série", action: maisUmaSerie)
-                        .buttonStyle(BotaoDeContorno)
+                        .buttonStyle(BotaoDeContorno())
                 }
             }
             .padding(.horizontal, 20)

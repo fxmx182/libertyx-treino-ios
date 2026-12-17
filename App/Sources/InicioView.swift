@@ -140,7 +140,7 @@ private struct ResultadosDeBusca: View {
     var body: some View {
         let resultados = catalog.buscar(texto: texto)
         VStack(alignment: .leading, spacing: 10) {
-            Text(Formatacao.contagem(resultados.count, "exercício", "exercícios"))
+            Text(Formatacao.contagem(resultados.count, singular: "exercício", plural: "exercícios"))
                 .font(.footnote)
                 .foregroundStyle(Tema.textoSecundario)
             ForEach(resultados) { exercicio in

@@ -39,7 +39,7 @@ struct Confete: View {
         var tinta = contexto
         tinta.opacity = max(0, 1 - progresso * 1.1)
         let cor = indice.isMultiple(of: 2) ? Tema.ouro : Tema.textoSecundario
-        tinta.fill(Path(ellipseIn: retangulo), withStyle: .color(cor))
+        tinta.fill(Path(ellipseIn: retangulo), with: .color(cor))
     }
 
     /// Pseudo-aleatório determinável (0...1) a partir do índice: sem `random()`.

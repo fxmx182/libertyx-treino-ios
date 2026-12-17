@@ -51,7 +51,7 @@ extension ExercicioView {
     /// "Recomeçar": sessão de novo, do zero, com o descanso e as séries dos ajustes.
     func recomecar() {
         NotificacaoDeDescanso.cancelar()
-        sessao = ExercicioView.sessaoNovas(exercicio: exercicio, preferencias: preferencias)
+        sessao = Self.sessaoNovas(exercicio: exercicio, preferencias: preferencias)
         telaRealizado = false
         usarSugestao()
     }

@@ -19,7 +19,7 @@ final class PreferenciasStore {
     func carregar() {
         guard FileManager.default.fileExists(atPath: arquivo.path) else { return }
         do {
-            let dados = Data(contentsOf: arquivo)
+            let dados = try Data(contentsOf: arquivo)
             preferencias = try JSONDecoder().decode(PreferenciasDeTreino.self, from: dados)
         } catch {
             preferencias = PreferenciasDeTreino()

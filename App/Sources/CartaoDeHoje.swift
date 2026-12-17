@@ -60,6 +60,6 @@ private struct Chama: View {
 
     private var texto: String {
         if dias == 0 { return "🔥 treine hoje para começar" }
-        return "🔥 \(Formatacao.contagem(dias, "dia", "dias")) seguidos"
+        return "🔥 \(Formatacao.contagem(dias, singular: "dia", plural: "dias")) seguidos"
     }
 }

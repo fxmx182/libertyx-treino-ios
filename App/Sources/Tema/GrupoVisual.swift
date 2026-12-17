@@ -3,8 +3,11 @@ import TreinoCore
 
 /// Cor e SF Symbol de cada cartão de grupo. Tons quentes e frios que casam com
 /// o ouro; um símbolo por cartão (todos existem no iOS 17).
+///
+/// `corDoGrupo` leva o sufixo porque `cor(_:)` já é a função global do hex: com o
+/// mesmo nome a chamada de dentro virava recursão (Int → GrupoDoApp).
 enum GrupoVisual {
-    static func cor(_ grupo: GrupoDoApp) -> Color {
+    static func corDoGrupo(_ grupo: GrupoDoApp) -> Color {
         switch grupo {
         case .peito: return cor(0xE0603F)         // terracota
         case .costas: return cor(0x2E9AB0)        // petróleo

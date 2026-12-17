@@ -73,7 +73,7 @@ private struct Cabecalho: View {
             Text("Histórico")
                 .font(.largeTitle.weight(.bold))
                 .foregroundStyle(Tema.texto)
-            Text(Formatacao.contagem(totalDeExercicios, "registro", "registros"))
+            Text(Formatacao.contagem(totalDeExercicios, singular: "registro", plural: "registros"))
                 .font(.subheadline)
                 .foregroundStyle(Tema.textoSecundario)
         }
@@ -106,7 +106,7 @@ private struct DiaDeHistorico: View {
     private var resumoDoDia: String {
         let series = registros.reduce(0) { $0 + $1.series.count }
         let volume = registros.reduce(0.0) { $0 + Formatacao.volume($1.series) }
-        var partes = [Formatacao.contagem(series, "série", "séries")]
+        var partes = [Formatacao.contagem(series, singular: "série", plural: "séries")]
         if volume > 0 { partes.append(Formatacao.quilos(volume)) }
         return partes.joined(separator: " · ")
     }
@@ -140,7 +140,7 @@ private struct LinhaDeRegistro: View {
     }
 
     private var resumo: String {
-        var partes = [Formatacao.contagem(registro.series.count, "série", "séries")]
+        var partes = [Formatacao.contagem(registro.series.count, singular: "série", plural: "séries")]
         let repeticoes = registro.series.reduce(0) { $0 + ($1.repeticoes ?? 0) }
         if repeticoes > 0 { partes.append("\(repeticoes) reps") }
         let volume = Formatacao.volume(registro.series)

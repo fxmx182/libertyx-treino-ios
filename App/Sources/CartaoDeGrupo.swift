@@ -15,7 +15,7 @@ struct CartaoDeGrupo: View {
                 .foregroundStyle(Tema.texto)
                 .lineLimit(2)
                 .multilineTextAlignment(.leading)
-            Text(Formatacao.contagem(total, "exercício", "exercícios"))
+            Text(Formatacao.contagem(total, singular: "exercício", plural: "exercícios"))
                 .font(.caption)
                 .foregroundStyle(Tema.textoSecundario)
         }
@@ -30,7 +30,7 @@ private struct IconeDoGrupo: View {
     let grupo: GrupoDoApp
 
     var body: some View {
-        let cor = GrupoVisual.cor(grupo)
+        let cor = GrupoVisual.corDoGrupo(grupo)
         ZStack {
             RoundedRectangle(cornerRadius: 12, style: .continuous).fill(cor.opacity(0.18))
             Image(systemName: GrupoVisual.simbolo(grupo))

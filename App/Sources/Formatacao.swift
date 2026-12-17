@@ -16,21 +16,24 @@ enum Formatacao {
     }
 
     /// Data por extenso com a primeira letra maiúscula: "Quinta-feira, 17 de dezembro".
-    static func data(_ data: Date, estilo: Date.FormatStyle.DateStyle = .full) -> String {
-        let texto = Date.FormatStyle(locale: local).date(estilo).description(of: data)
+    ///
+    /// O parâmetro se chama `dia` (e não `data`) para não esconder a função: com o
+    /// mesmo nome, `data(...)` dentro do arquivo virava chamada de um `Date`.
+    static func data(_ dia: Date) -> String {
+        let texto = dia.formatted(.dateTime.weekday(.wide).day().month(.wide).locale(local))
         return texto.prefix(1).uppercased() + texto.dropFirst()
     }
 
     /// Hora curta: "14:32".
-    static func hora(_ data: Date) -> String {
-        return Date.FormatStyle(locale: local).time(.short).description(of: data)
+    static func hora(_ dia: Date) -> String {
+        return dia.formatted(.dateTime.hour().minute().locale(local))
     }
 
-    /// Cabeçalho do dia no histórico: "Hoje", "Ontem" ou a data.
-    static func diaDoHistorico(_ data: Date, calendario: Calendar = Calendar.current) -> String {
-        if calendario.isDateInToday(data) { return "Hoje" }
-        if calendario.isDateInYesterday(data) { return "Ontem" }
-        return data(data, estilo: .medium)
+    /// Cabeçalho do dia no histórico: "Hoje", "Ontem" ou "17 de dez. de 2026".
+    static func diaDoHistorico(_ dia: Date, calendario: Calendar = Calendar.current) -> String {
+        if calendario.isDateInToday(dia) { return "Hoje" }
+        if calendario.isDateInYesterday(dia) { return "Ontem" }
+        return dia.formatted(.dateTime.day().month(.abbreviated).year().locale(local))
     }
 
     /// Peso em kg com milhar pt-BR: "1.200 kg".
@@ -91,7 +94,7 @@ enum Formatacao {
     /// Séries do ajuste: "Do exercício" quando é nil.
     static func series(_ numero: Int?) -> String {
         guard let numero else { return "Do exercício" }
-        return contagem(numero, "série", "séries")
+        return contagem(numero, singular: "série", plural: "séries")
     }
 
     /// Soma peso × repetição das séries (o volume do registro).

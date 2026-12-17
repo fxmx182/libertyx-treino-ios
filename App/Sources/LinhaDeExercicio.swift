@@ -40,7 +40,8 @@ struct LinhaDeExercicio: View {
 }
 
 /// Até duas etiquetas de equipamento e o "+N" quando tem mais.
-private struct ChipsDeEquipamento: View {
+/// `internal`: o `DetalheExercicioView` usa este chip de outro arquivo.
+struct ChipsDeEquipamento: View {
     let equipamentos: [Equipamento]
 
     var body: some View {

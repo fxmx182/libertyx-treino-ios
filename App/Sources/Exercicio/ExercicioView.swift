@@ -9,28 +9,30 @@ import TreinoCore
 /// cada 0,25 s e é ele quem chama `sessao.atualizar(em:)` quando o descanso chega
 /// ao fim — assim o descanso continua certo mesmo com o app em segundo plano. As
 /// ações dos botões estão em `AcoesDoExercicio.swift`.
+/// Os estados que as ações mexem (`AcoesDoExercicio.swift`) são `internal` — sem
+/// `private` — porque a `extension` que os usa está em outro arquivo.
 struct ExercicioView: View {
     let exercicio: Exercicio
     let historico: HistoricoStore
     let preferencias: PreferenciasStore
 
-    @Environment(\.dismiss) private var fechar
-    @State private var sessao: SessaoDeExercicio
-    @State private var repeticoes = ""
-    @State private var peso = ""
+    @Environment(\.dismiss) var fechar
+    @State var sessao: SessaoDeExercicio
+    @State var repeticoes = ""
+    @State var peso = ""
     @State private var mostraGuia = false
     @State private var perguntaSair = false
-    @State private var telaRealizado = false
+    @State var telaRealizado = false
     /// Pulso quando o descanso acaba (o anel e a bolinha da série).
-    @State private var pulso = false
+    @State var pulso = false
 
     /// A sessão nasce aqui com `inicio: .now` (o tempo total conta a 1ª série).
     init(exercicio: Exercicio, historico: HistoricoStore, preferencias: PreferenciasStore) {
         self.exercicio = exercicio
         self.historico = historico
         self.preferencias = preferencias
-        _sessao = State(initialValue: sessaoNovas(exercicio: exercicio,
-                                                 preferencias: preferencias))
+        _sessao = State(initialValue: Self.sessaoNovas(exercicio: exercicio,
+                                                       preferencias: preferencias))
         let sugestao = SugestaoDeSeries.de(anterior: nil,
                                            historico: historico.ultimoRegistro(de: exercicio.id))
         _repeticoes = State(initialValue: Formatacao.repeticoesParaCampo(sugestao.repeticoes))
@@ -132,10 +134,10 @@ struct ExercicioView: View {
         switch sessao.fase {
         case .emSerie:
             Button("Concluir série \(sessao.serieAtual)", action: concluirSerie)
-                .buttonStyle(BotaoOuro)
+                .buttonStyle(BotaoOuro())
         case .descansando:
             Button("Pular descanso", action: pular)
-                .buttonStyle(BotaoDeContorno)
+                .buttonStyle(BotaoDeContorno())
         case .realizado:
             EmptyView()
         }

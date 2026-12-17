@@ -67,7 +67,7 @@ private struct CabecalhoDoGrupo: View {
     let total: Int
 
     var body: some View {
-        let cor = GrupoVisual.cor(grupo)
+        let cor = GrupoVisual.corDoGrupo(grupo)
         HStack(spacing: 12) {
             ZStack {
                 RoundedRectangle(cornerRadius: 14, style: .continuous).fill(cor.opacity(0.18))
@@ -80,7 +80,7 @@ private struct CabecalhoDoGrupo: View {
                 Text(grupo.nome)
                     .font(.largeTitle.weight(.bold))
                     .foregroundStyle(Tema.texto)
-                Text(Formatacao.contagem(total, "exercício", "exercícios"))
+                Text(Formatacao.contagem(total, singular: "exercício", plural: "exercícios"))
                     .font(.subheadline)
                     .foregroundStyle(Tema.textoSecundario)
             }
