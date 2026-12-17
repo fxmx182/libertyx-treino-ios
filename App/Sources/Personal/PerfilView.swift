@@ -64,14 +64,14 @@ private struct CartaoDeVoce: View {
             }
             Campo(rotulo: "Peso (kg)") {
                 TextField("kg",
-                          text: numero(do: { perfil.perfil.pesoKg },
+                          text: vinculoNumerico(do: { perfil.perfil.pesoKg },
                                        gravar: { valor in perfil.mudando { $0.pesoKg = valor } }))
                     .keyboardType(.decimalPad)
                     .campo()
             }
             Campo(rotulo: "Altura (cm)") {
                 TextField("cm",
-                          text: numero(do: { perfil.perfil.alturaCm },
+                          text: vinculoNumerico(do: { perfil.perfil.alturaCm },
                                        gravar: { valor in perfil.mudando { $0.alturaCm = valor } }))
                     .keyboardType(.decimalPad)
                     .campo()
