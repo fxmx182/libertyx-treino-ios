@@ -16,12 +16,10 @@ jobs:
         run: cd Core && swift test
 
   ios:
-    name: App iOS
+    name: App iOS para o TestFlight
     runs-on: xcode-27
     needs: core
-    timeout-minutes: 30
-    permissions:
-      contents: write
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
@@ -36,20 +34,49 @@ jobs:
       - name: Carimbar o build no Info.plist
         run: /usr/libexec/PlistBuddy -c "Set :LibertyXTreinoBuild ${GITHUB_SHA:0:7}" App/Info.plist
 
-      - name: Compilar
+      # Chaveiro só deste job, apagado no fim.
+      - name: Preparar certificado, perfil e chave da API
+        env:
+          DIST_P12_BASE64: ${{ secrets.DIST_P12_BASE64 }}
+          DIST_P12_PASSWORD: ${{ secrets.DIST_P12_PASSWORD }}
+          APPSTORE_PROFILE_BASE64: ${{ secrets.APPSTORE_PROFILE_BASE64 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+        run: |
+          set -euo pipefail
+          KC="$RUNNER_TEMP/assinatura.keychain-db"
+          KCP="$(openssl rand -hex 16)"
+          security create-keychain -p "$KCP" "$KC"
+          security set-keychain-settings -lut 21600 "$KC"
+          security unlock-keychain -p "$KCP" "$KC"
+          echo "$DIST_P12_BASE64" | base64 --decode > "$RUNNER_TEMP/dist.p12"
+          security import "$RUNNER_TEMP/dist.p12" -P "$DIST_P12_PASSWORD" -A -t cert -f pkcs12 -k "$KC"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KCP" "$KC" >/dev/null
+          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          rm "$RUNNER_TEMP/dist.p12"
+          echo "KEYCHAIN=$KC" >> "$GITHUB_ENV"
+          echo "$APPSTORE_PROFILE_BASE64" | base64 --decode > "$RUNNER_TEMP/perfil.mobileprovision"
+          UUID=$(security cms -D -i "$RUNNER_TEMP/perfil.mobileprovision" | plutil -extract UUID raw -)
+          for d in "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles" \
+                   "$HOME/Library/MobileDevice/Provisioning Profiles"; do
+            mkdir -p "$d"; cp "$RUNNER_TEMP/perfil.mobileprovision" "$d/$UUID.mobileprovision"
+          done
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          echo "$ASC_KEY_P8_BASE64" | base64 --decode > "$HOME/.appstoreconnect/private_keys/AuthKey_$ASC_KEY_ID.p8"
+
+      - name: Arquivar (assinado para a App Store)
         run: |
           set -o pipefail
           xcodebuild -project LibertyXTreino.xcodeproj -scheme LibertyXTreino \
-            -configuration Release -sdk iphoneos -derivedDataPath build \
-            CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
-            build 2>&1 | tee build.log
-
-      - name: Assinar ad-hoc
-        run: |
-          set -euo pipefail
-          APP="build/Build/Products/Release-iphoneos/LibertyXTreino.app"
-          test -d "$APP" || { echo "::error::App não encontrado em $APP"; exit 1; }
-          codesign --force --sign - --timestamp=none "$APP"
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath build -archivePath "$RUNNER_TEMP/Treino.xcarchive" \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=TL99M32UV4 \
+            CODE_SIGN_IDENTITY="Apple Distribution" \
+            PROVISIONING_PROFILE_SPECIFIER="LibertyX Treino App Store" \
+            OTHER_CODE_SIGN_FLAGS="--keychain $KEYCHAIN" \
+            archive 2>&1 | tee build.log | grep -E "error:|ARCHIVE" || true
+          test -d "$RUNNER_TEMP/Treino.xcarchive" || exit 1
 
       - name: Anotar erros de compilacao
         if: failure()
@@ -61,31 +88,46 @@ jobs:
                   texto = arq.read()
           except OSError:
               texto = ""
-          linhas = [l.strip() for l in texto.splitlines() if "error:" in l]
+          linhas = sorted({l.strip() for l in texto.splitlines() if "error:" in l})
           if not linhas:
               print("::warning title=Sem erros no log::build.log nao tinha linhas com error:")
               sys.exit(0)
-          # Anotacao do GitHub: % e quebras de linha escapados ANTES de juntar.
           escapadas = [l.replace("%", "%25").replace("\r", "%0D") for l in linhas]
-          texto_final = "%0A".join(escapadas)[:6000]
-          print("::error title=Erros de compilacao (%d)::%s" % (len(linhas), texto_final))
+          print("::error title=Erros de compilacao (%d)::%s" % (len(linhas), "%0A".join(escapadas)[:6000]))
           PY
 
-      - name: Empacotar o IPA
-        run: |
-          set -euo pipefail
-          APP="build/Build/Products/Release-iphoneos/LibertyXTreino.app"
-          test -d "$APP" || { echo "::error::App não encontrado em $APP"; exit 1; }
-          mkdir -p Payload
-          cp -R "$APP" Payload/LibertyXTreino.app
-          zip -qry LibertyXTreino.ipa Payload
-
-      - name: Publicar no release latest
+      - name: Exportar e enviar ao TestFlight
         env:
-          GH_TOKEN: ${{ github.token }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
         run: |
-          gh release delete latest --cleanup-tag --yes || true
-          gh release create latest LibertyXTreino.ipa \
-            --target "${{ github.sha }}" \
-            --title "LibertyX Treino - build ${GITHUB_SHA:0:7}" \
-            --notes "Build automatico do commit ${GITHUB_SHA} (sem assinatura de desenvolvedor; assine ad-hoc ao instalar)."
+          set -o pipefail
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>TL99M32UV4</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>signingCertificate</key><string>Apple Distribution</string>
+            <key>provisioningProfiles</key><dict>
+              <key>com.mauricio.libertyx.treino</key><string>LibertyX Treino App Store</string>
+            </dict>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+            <key>uploadSymbols</key><true/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Treino.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
+            -authenticationKeyPath "$HOME/.appstoreconnect/private_keys/AuthKey_$ASC_KEY_ID.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" 2>&1 | tee export.log
+          grep -qiE "EXPORT SUCCEEDED|Upload succeeded|Uploaded" export.log || {
+            echo "::error title=TestFlight::$(grep -iE 'error' export.log | head -5 | tr '\n' ' ')"
+            exit 1
+          }
+          echo "::notice title=TestFlight::Build ${{ github.run_number }} enviado"
+
+      - name: Apagar o chaveiro
+        if: always()
+        run: security delete-keychain "$KEYCHAIN" 2>/dev/null || true
