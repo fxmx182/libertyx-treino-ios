@@ -52,9 +52,10 @@ struct LinhaDeInfo: View {
 }
 
 /// As opções do Picker: "Não informado" (o valor `nil`) e cada caso do enum.
+/// `T` é Hashable (os enums do Core com rawValue são) e a seleção é `T?`.
 @ViewBuilder
-func opcoes<T>(_ vazio: T?, casos: [T], nome: @escaping (T) -> String) -> some View {
-    Text("Não informado").tag(vazio)
+func opcoes<T: Hashable>(_ vazio: T?, casos: [T], nome: @escaping (T) -> String) -> some View {
+    Text("Não informado").tag(nil as T?)
     ForEach(casos, id: \.self) { caso in
         Text(nome(caso)).tag(Optional(caso))
     }

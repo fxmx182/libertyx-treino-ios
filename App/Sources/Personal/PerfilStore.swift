@@ -49,6 +49,12 @@ final class PerfilStore {
 
     // MARK: - O que as telas usam
 
+    /// Mexe em uma parte do perfil: o formulário escreve campo por campo sem
+    /// expor o setter de `perfil`. Gravar no disco continua sendo `salvar()`.
+    func mudando(_ muda: (inout PerfilDoAluno) -> Void) {
+        muda(&perfil)
+    }
+
     /// Tem alguma coisa escrita (o app oferece o perfil quando ainda não tem).
     var estaPreenchido: Bool {
         let p = perfil

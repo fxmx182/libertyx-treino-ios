@@ -44,7 +44,10 @@ struct CampoDeMensagem: View {
                 Button(action: enviar) {
                     Image(systemName: "arrow.up.circle.fill")
                         .font(.system(size: 34))
-                        .foregroundStyle(pronto ? Tema.degradeOuro : Tema.textoSecundario.opacity(0.5))
+                        // Ouro (degradê) quando dá para mandar; cinza quando não.
+                        .foregroundStyle(pronto
+                            ? AnyShapeStyle(Tema.degradeOuro)
+                            : AnyShapeStyle(Tema.textoSecundario.opacity(0.5)))
                 }
                 .buttonStyle(.plain)
                 .disabled(!pronto)

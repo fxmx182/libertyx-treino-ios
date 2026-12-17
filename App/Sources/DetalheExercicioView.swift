@@ -10,7 +10,7 @@ struct DetalheExercicioView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Cabecalho(exercicio: exercicio)
-                Secao(texto: "Como fazer") {
+                SecaoDeTexto(texto: "Como fazer") {
                     VStack(alignment: .leading, spacing: 8) {
                         ForEach(Array(exercicio.execucao.enumerated()), id: \.offset) { indice, passo in
                             HStack(alignment: .top, spacing: 8) {
@@ -24,16 +24,16 @@ struct DetalheExercicioView: View {
                         }
                     }
                 }
-                Secao(texto: "Dicas") { ListaDePontos(itens: exercicio.dicas, simbolo: "checkmark") }
-                Secao(texto: "Erros comuns") {
+                SecaoDeTexto(texto: "Dicas") { ListaDePontos(itens: exercicio.dicas, simbolo: "checkmark") }
+                SecaoDeTexto(texto: "Erros comuns") {
                     ListaDePontos(itens: exercicio.errosComuns, simbolo: "xmark")
                 }
-                Secao(texto: "Respiração") {
+                SecaoDeTexto(texto: "Respiração") {
                     Text(exercicio.respiracao)
                         .font(.subheadline)
                         .foregroundStyle(Tema.texto)
                 }
-                Secao(texto: "Músculos") { ChipsDeMusculos(exercicio: exercicio) }
+                SecaoDeTexto(texto: "Músculos") { ChipsDeMusculos(exercicio: exercicio) }
             }
             .padding(.horizontal)
             .padding(.top, 12)
@@ -72,8 +72,9 @@ private struct Cabecalho: View {
     }
 }
 
-/// Título da seção + conteúdo, num cartão.
-private struct Secao<Conteudo: View>: View {
+/// Título da seção + conteúdo, num cartão. (`SecaoDeTexto`, e não `Secao`: o
+/// formulário do perfil em `Personal/CamposDoPerfil.swift` já tem um `Secao`.)
+private struct SecaoDeTexto<Conteudo: View>: View {
     let texto: String
     @ViewBuilder var conteudo: Conteudo
 

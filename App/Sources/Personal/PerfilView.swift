@@ -45,34 +45,34 @@ private struct CartaoDeVoce: View {
         Secao(titulo: "Você") {
             Campo(rotulo: "Nome") {
                 TextField("Como te chamar?",
-                          text: texto(perfil, do: { perfil.perfil.nome },
-                                      gravar: { perfil.perfil.nome = $0 })).campo()
+                          text: texto(do: { perfil.perfil.nome },
+                                      gravar: { valor in perfil.mudando { $0.nome = valor } })).campo()
             }
             Campo(rotulo: "Idade") {
                 TextField("anos",
-                          text: inteiro(perfil, do: { perfil.perfil.idade },
-                                        gravar: { perfil.perfil.idade = $0 }))
+                          text: inteiro(do: { perfil.perfil.idade },
+                                        gravar: { valor in perfil.mudando { $0.idade = valor } }))
                     .keyboardType(.numberPad)
                     .campo()
             }
             Campo(rotulo: "Sexo") {
-                Picker("Sexo", selection: escolha(perfil, do: { perfil.perfil.sexo },
-                                                 gravar: { perfil.perfil.sexo = $0 })) {
+                Picker("Sexo", selection: escolha(do: { perfil.perfil.sexo },
+                                                 gravar: { valor in perfil.mudando { $0.sexo = valor } })) {
                     opcoes(SexoDoAluno?.none, casos: SexoDoAluno.allCases, nome: nomeDo)
                 }
                 .campo()
             }
             Campo(rotulo: "Peso (kg)") {
                 TextField("kg",
-                          text: numero(perfil, do: { perfil.perfil.pesoKg },
-                                       gravar: { perfil.perfil.pesoKg = $0 }))
+                          text: numero(do: { perfil.perfil.pesoKg },
+                                       gravar: { valor in perfil.mudando { $0.pesoKg = valor } }))
                     .keyboardType(.decimalPad)
                     .campo()
             }
             Campo(rotulo: "Altura (cm)") {
                 TextField("cm",
-                          text: numero(perfil, do: { perfil.perfil.alturaCm },
-                                       gravar: { perfil.perfil.alturaCm = $0 }))
+                          text: numero(do: { perfil.perfil.alturaCm },
+                                       gravar: { valor in perfil.mudando { $0.alturaCm = valor } }))
                     .keyboardType(.decimalPad)
                     .campo()
             }
@@ -90,22 +90,22 @@ private struct CartaoDeTreino: View {
     var body: some View {
         Secao(titulo: "Treino") {
             Campo(rotulo: "Objetivo") {
-                Picker("Objetivo", selection: escolha(perfil, do: { perfil.perfil.objetivo },
-                                                     gravar: { perfil.perfil.objetivo = $0 })) {
+                Picker("Objetivo", selection: escolha(do: { perfil.perfil.objetivo },
+                                                     gravar: { valor in perfil.mudando { $0.objetivo = valor } })) {
                     opcoes(ObjetivoDoAluno?.none, casos: ObjetivoDoAluno.allCases, nome: nomeDo)
                 }
                 .campo()
             }
             Campo(rotulo: "Nível") {
-                Picker("Nível", selection: escolha(perfil, do: { perfil.perfil.nivel },
-                                                  gravar: { perfil.perfil.nivel = $0 })) {
+                Picker("Nível", selection: escolha(do: { perfil.perfil.nivel },
+                                                  gravar: { valor in perfil.mudando { $0.nivel = valor } })) {
                     opcoes(Nivel?.none, casos: Nivel.allCases, nome: \.nome)
                 }
                 .campo()
             }
             Campo(rotulo: "Dias por semana") {
-                Picker("Dias por semana", selection: escolha(perfil, do: { perfil.perfil.diasPorSemana },
-                                                             gravar: { perfil.perfil.diasPorSemana = $0 })) {
+                Picker("Dias por semana", selection: escolha(do: { perfil.perfil.diasPorSemana },
+                                                             gravar: { valor in perfil.mudando { $0.diasPorSemana = valor } })) {
                     opcoes(Int?.none, casos: Array(1...7), nome: { "\($0) dias" })
                 }
                 .campo()
@@ -122,13 +122,13 @@ private struct CartaoDeComida: View {
         Secao(titulo: "Corpo e comida") {
             Campo(rotulo: "Lesões e restrições") {
                 TextField("joelho, ombro…",
-                          text: texto(perfil, do: { perfil.perfil.restricoes },
-                                      gravar: { perfil.perfil.restricoes = $0 })).campo()
+                          text: texto(do: { perfil.perfil.restricoes },
+                                      gravar: { valor in perfil.mudando { $0.restricoes = valor } })).campo()
             }
             Campo(rotulo: "Alimentação") {
                 TextField("vegetariana, sem lactose…",
-                          text: texto(perfil, do: { perfil.perfil.alimentacao },
-                                      gravar: { perfil.perfil.alimentacao = $0 })).campo()
+                          text: texto(do: { perfil.perfil.alimentacao },
+                                      gravar: { valor in perfil.mudando { $0.alimentacao = valor } })).campo()
             }
         }
     }
@@ -154,31 +154,28 @@ private struct BotoesDoFormulario: View {
 
 // MARK: - Ligações dos campos
 
-/// Uma ligação de leitura e escrita para um campo opcional do perfil.
-private func escolha<T>(_ perfil: PerfilStore,
-                        do ler: @escaping () -> T?,
+/// Uma ligação de leitura e escrita para um campo opcional do perfil. Quem
+/// chama passa um `gravar` que faz `perfil.mudando { $0.campo = valor }`.
+private func escolha<T>(do ler: @escaping () -> T?,
                         gravar: @escaping (T?) -> Void) -> Binding<T?> {
     Binding(get: ler, set: gravar)
 }
 
 /// Texto simples: o campo vazio fica `nil` no perfil.
-private func texto(_ perfil: PerfilStore,
-                   do ler: @escaping () -> String?,
+private func texto(do ler: @escaping () -> String?,
                    gravar: @escaping (String?) -> Void) -> Binding<String> {
     Binding(get: { ler() ?? "" }, set: { gravar($0.isEmpty ? nil : $0) })
 }
 
 /// Inteiro: o texto que não dá para ler fica `nil` (não inventa valor).
-private func inteiro(_ perfil: PerfilStore,
-                     do ler: @escaping () -> Int?,
+private func inteiro(do ler: @escaping () -> Int?,
                      gravar: @escaping (Int?) -> Void) -> Binding<String> {
     Binding(get: { ler().map(String.init) ?? "" },
             set: { gravar(Int($0.trimmingCharacters(in: .whitespaces))) })
 }
 
 /// Decimal: aceita vírgula ou ponto; 70 vira "70" e 72,5 vira "72.5".
-private func numero(_ perfil: PerfilStore,
-                    do ler: @escaping () -> Double?,
+private func numero(do ler: @escaping () -> Double?,
                     gravar: @escaping (Double?) -> Void) -> Binding<String> {
     Binding(get: {
         guard let valor = ler() else { return "" }

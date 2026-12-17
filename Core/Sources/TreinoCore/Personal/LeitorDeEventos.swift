@@ -27,6 +27,9 @@ public struct LeitorDeEventos {
     /// Depois de `.fim` ou `.erro` o stream acabou: linhas restantes são ignoradas.
     private var terminou = false
 
+    /// Um leitor novo: nenhum evento lido ainda.
+    public init() {}
+
     /// Processa uma linha; `nil` quando ela não é um evento.
     public mutating func processar(_ linha: String) -> EventoDoPersonal? {
         guard !terminou else { return nil }

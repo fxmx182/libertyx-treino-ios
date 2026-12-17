@@ -54,7 +54,7 @@ struct ClienteDoPersonal {
         let (bytes, resposta) = try await bytesDo(requisicao(pedido: pedido, na: url))
         let status = (resposta as? HTTPURLResponse)?.statusCode ?? 0
         guard (200..<300).contains(status) else {
-            throw Falha(mensagem: Self.mensagemDoErro(bytes: bytes, status: status))
+            throw Falha(mensagem: try await Self.mensagemDoErro(bytes: bytes, status: status))
         }
 
         var leitor = LeitorDeEventos()
@@ -72,7 +72,7 @@ struct ClienteDoPersonal {
     private func requisicao(pedido: PedidoAoPersonal, na url: URL) throws -> URLRequest {
         var requisicao = URLRequest(url: url.appendingPathComponent(Self.caminho))
         requisicao.httpMethod = "POST"
-        requisicao.timeoutIntervalForRequest = Self.esperaPedaco
+        requisicao.timeoutInterval = Self.esperaPedaco
         requisicao.setValue("application/json", forHTTPHeaderField: "Content-Type")
         requisicao.setValue(Self.chaveDoApp, forHTTPHeaderField: "X-Chave-App")
         requisicao.setValue(Self.identificadorDoAparelho, forHTTPHeaderField: "X-Aparelho")
@@ -103,9 +103,11 @@ struct ClienteDoPersonal {
     // MARK: - Erro antes do stream
 
     /// O erro que vem em JSON (`{"erro":"…"}`) ou a mensagem do status.
-    private static func mensagemDoErro(bytes: URLSession.AsyncBytes, status: Int) async -> String {
-        var texto = ""
-        for try await pedaco in bytes { texto += String(decoding: pedaco, as: UTF8.self) }
+    /// Lê o stream inteiro (`throws`: o stream pode falhar no meio).
+    private static func mensagemDoErro(bytes: URLSession.AsyncBytes, status: Int) async throws -> String {
+        var brutos: [UInt8] = []
+        for try await byte in bytes { brutos.append(byte) }
+        let texto = String(decoding: brutos, as: UTF8.self)
         if let dados = texto.data(using: .utf8),
            let erro = try? JSONDecoder().decode(ErroNoJSON.self, from: dados),
            let mensagem = erro.erro, !mensagem.isEmpty {

@@ -16,7 +16,8 @@ struct BalaoDoChat: View {
     /// O texto em Markdown (só o Personal); Markdown que não dá para ler fica cru.
     private var atribuido: AttributedString {
         guard mensagem.papel == .personal else { return AttributedString(mensagem.texto) }
-        let opcoes = AttributionOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
+        let opcoes = AttributedString.MarkdownParsingOptions(
+            interpretedSyntax: .inlineOnlyPreservingWhitespace)
         return (try? AttributedString(markdown: mensagem.texto, options: opcoes))
             ?? AttributedString(mensagem.texto)
     }
@@ -67,13 +68,11 @@ struct BalaoDoChat: View {
         }
     }
 
-    @ViewBuilder
-    private func fundo(ouro: Bool) -> some View {
-        if ouro {
-            Tema.degradeOuro
-        } else {
-            Tema.superficie
-        }
+    /// O fundo do balão como estilo (o `.background(_:in:)` só aceita ShapeStyle,
+    /// e degradê e cor são tipos diferentes: `AnyShapeStyle` junta os dois).
+    private func fundo(ouro: Bool) -> AnyShapeStyle {
+        if ouro { return AnyShapeStyle(Tema.degradeOuro) }
+        return AnyShapeStyle(Tema.superficie)
     }
 }
 
