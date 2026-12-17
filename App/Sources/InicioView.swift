@@ -6,8 +6,11 @@ import TreinoCore
 struct InicioView: View {
     let catalogo: CatalogoStore
     let historico: HistoricoStore
+    let preferencias: PreferenciasStore
 
     @State private var busca = ""
+    /// O exercício aberto pela busca (a tela do exercício vem por cima).
+    @State private var exercicioAberto: Exercicio?
 
     var body: some View {
         NavigationStack {
@@ -35,9 +38,10 @@ struct InicioView: View {
                 CartaoDeHoje(historico: historico)
                 CampoDeBusca(texto: $busca)
                 if busca.trimmingCharacters(in: .whitespaces).isEmpty {
-                    GradeDeGrupos(catalog: catalog, historico: historico)
+                    GradeDeGrupos(catalog: catalog, historico: historico, preferencias: preferencias)
                 } else {
-                    ResultadosDeBusca(catalog: catalog, texto: busca)
+                    ResultadosDeBusca(catalog: catalog, texto: busca,
+                                      aoAbrir: { exercicioAberto = $0 })
                 }
             }
             .padding(.horizontal)
@@ -45,6 +49,10 @@ struct InicioView: View {
             .padding(.bottom, 28)
         }
         .scrollIndicators(.visible)
+        .fullScreenCover(item: $exercicioAberto) { exercicio in
+            ExercicioView(exercicio: exercicio, historico: historico,
+                          preferencias: preferencias)
+        }
     }
 }
 
@@ -93,6 +101,7 @@ private struct CampoDeBusca: View {
 private struct GradeDeGrupos: View {
     let catalog: Catalogo
     let historico: HistoricoStore
+    let preferencias: PreferenciasStore
 
     private let colunas = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
 
@@ -111,7 +120,8 @@ private struct GradeDeGrupos: View {
         LazyVGrid(columns: colunas, spacing: 12) {
             ForEach(itens) { item in
                 NavigationLink {
-                    ListaDoGrupoView(grupo: item.grupo, catalog: catalog, historico: historico)
+                    ListaDoGrupoView(grupo: item.grupo, catalog: catalog,
+                                     historico: historico, preferencias: preferencias)
                 } label: {
                     CartaoDeGrupo(grupo: item.grupo, total: item.total)
                 }
@@ -125,6 +135,7 @@ private struct GradeDeGrupos: View {
 private struct ResultadosDeBusca: View {
     let catalog: Catalogo
     let texto: String
+    let aoAbrir: (Exercicio) -> Void
 
     var body: some View {
         let resultados = catalog.buscar(texto: texto)
@@ -133,8 +144,8 @@ private struct ResultadosDeBusca: View {
                 .font(.footnote)
                 .foregroundStyle(Tema.textoSecundario)
             ForEach(resultados) { exercicio in
-                NavigationLink {
-                    DetalheExercicioView(exercicio: exercicio)
+                Button {
+                    aoAbrir(exercicio)
                 } label: {
                     LinhaDeExercicio(exercicio: exercicio)
                 }

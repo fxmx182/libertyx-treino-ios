@@ -1,0 +1,38 @@
+import Foundation
+import UserNotifications
+
+/// A notificação local do descanso, para o app em segundo plano.
+///
+/// Uma só pendente por vez: ao agendar nova, a anterior sai. Ao pular, ajustar,
+/// terminar ou sair do exercício, cancela.
+enum NotificacaoDeDescanso {
+    private static let identificador = "libertyx.descanso"
+
+    /// Pede permissão na primeira vez (o sistema ignora nas vezes seguintes).
+    static func pedirPermissao() {
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
+    }
+
+    /// "Descanso acabou — hora da série 3 de 4" quando o descanso chega ao fim.
+    static func agendar(fimDoDescanso: Date, serie: Int, total: Int) {
+        let segundos = fimDoDescanso.timeIntervalSinceNow
+        guard segundos > 0 else { return }
+
+        let conteudo = UNMutableNotificationContent()
+        conteudo.title = "Descanso acabou"
+        conteudo.body = "Hora da série \(serie) de \(total)"
+        conteudo.sound = .default
+
+        let gatilho = UNTimeIntervalNotificationTrigger(timeInterval: segundos, repeats: false)
+        let pedido = UNNotificationRequest(identifier: identificador, content: conteudo, trigger: gatilho)
+        UNUserNotificationCenter.current().add(pedido) { erro in
+            if let erro {
+                print("NotificacaoDeDescanso: \(erro.localizedDescription)")
+            }
+        }
+    }
+
+    static func cancelar() {
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [identificador])
+    }
+}

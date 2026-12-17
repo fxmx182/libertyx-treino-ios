@@ -20,6 +20,8 @@ public struct SessaoDeExercicio: Codable, Equatable {
     public private(set) var series: [SerieFeita]
     public private(set) var fase: Fase
     public private(set) var descansoPadrao: TimeInterval
+    /// Quando o descanso em curso começou. `nil` fora do descanso.
+    public private(set) var inicioDoDescanso: Date?
     /// Quando o descanso acaba. `nil` fora do descanso.
     public private(set) var fimDoDescanso: Date?
     /// 1ª série concluída — ou o toque em "começar".
@@ -32,6 +34,7 @@ public struct SessaoDeExercicio: Codable, Equatable {
         self.series = []
         self.fase = .emSerie
         self.descansoPadrao = max(0, descanso)
+        self.inicioDoDescanso = nil
         self.fimDoDescanso = nil
         self.inicio = inicio
         self.fim = nil
@@ -55,9 +58,11 @@ public struct SessaoDeExercicio: Codable, Equatable {
         if series.count >= totalDeSeries {
             fase = .realizado
             fim = agora
+            inicioDoDescanso = nil
             fimDoDescanso = nil
         } else {
             fase = .descansando
+            inicioDoDescanso = agora
             fimDoDescanso = agora.addingTimeInterval(descansoPadrao)
         }
     }
@@ -67,6 +72,7 @@ public struct SessaoDeExercicio: Codable, Equatable {
         guard !series.isEmpty else { return }
         series.removeLast()
         fase = .emSerie
+        inicioDoDescanso = nil
         fimDoDescanso = nil
         fim = nil
     }
@@ -81,11 +87,37 @@ public struct SessaoDeExercicio: Codable, Equatable {
         if (fase == .emSerie || fase == .descansando), series.count >= total {
             fase = .realizado
             fim = agora
+            inicioDoDescanso = nil
             fimDoDescanso = nil
         }
     }
 
+    /// Dá para fazer uma série a mais? (`.realizado` e o total abaixo do limite).
+    public var podeMaisUmaSerie: Bool {
+        get { fase == .realizado && totalDeSeries < 20 }
+    }
+
+    /// "Fazer mais uma série": sai do `.realizado` somando 1 no total e voltando
+    /// para `.emSerie`. As séries feitas e o `inicio` continuam valendo.
+    public mutating func fazerMaisUmaSerie(em agora: Date) {
+        guard podeMaisUmaSerie else { return }
+        totalDeSeries += 1
+        fase = .emSerie
+        fim = nil
+        inicioDoDescanso = nil
+        fimDoDescanso = nil
+    }
+
     // MARK: - Descanso
+
+    /// Quanto dura o descanso em curso (`fim - início`); `nil` fora do descanso.
+    /// Com "+15"/"−15" o fim muda e a duração acompanha — o anel usa isso.
+    public var duracaoDoDescanso: TimeInterval? {
+        get {
+            guard let inicioDoDescanso, let fimDoDescanso else { return nil }
+            return max(0, fimDoDescanso.timeIntervalSince(inicioDoDescanso))
+        }
+    }
 
     /// Segundos que faltam do descanso; 0 fora dele.
     public func restanteDoDescanso(em agora: Date) -> TimeInterval {
@@ -98,6 +130,7 @@ public struct SessaoDeExercicio: Codable, Equatable {
         guard fase == .descansando, let termino = fimDoDescanso else { return }
         if agora >= termino {
             fase = .emSerie
+            inicioDoDescanso = nil
             fimDoDescanso = nil
         }
     }
@@ -106,6 +139,7 @@ public struct SessaoDeExercicio: Codable, Equatable {
     public mutating func pularDescanso(em agora: Date) {
         guard fase == .descansando else { return }
         fase = .emSerie
+        inicioDoDescanso = nil
         fimDoDescanso = nil
     }
 
@@ -116,6 +150,7 @@ public struct SessaoDeExercicio: Codable, Equatable {
         let novoFim = termino.addingTimeInterval(segundos)
         if novoFim <= agora {
             fase = .emSerie
+            inicioDoDescanso = nil
             fimDoDescanso = nil
         } else {
             fimDoDescanso = novoFim

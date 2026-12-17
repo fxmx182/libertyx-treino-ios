@@ -55,6 +55,34 @@ enum Formatacao {
         return String(format: "%d:%02d", total / 60, total % 60)
     }
 
+    /// Tempo da tela do exercício: "4:32" (minutos e segundos).
+    static func tempoDoExercicio(_ segundos: TimeInterval) -> String {
+        let total = max(0, Int(segundos.rounded()))
+        return String(format: "%d:%02d", total / 60, total % 60)
+    }
+
+    /// O que o campo mostra no começo: "10" ou "7,5"; vazio quando não há sugestão.
+    static func repeticoesParaCampo(_ repeticoes: Int?) -> String {
+        guard let repeticoes else { return "" }
+        return String(repeticoes)
+    }
+
+    static func pesoParaCampo(_ peso: Double?) -> String {
+        guard let peso else { return "" }
+        return formatadorComCasas.string(from: NSNumber(value: peso)) ?? String(peso)
+    }
+
+    /// Lê o que a pessoa escreveu ("10", "7,5"); nil quando não é número.
+    static func inteiroDoCampo(_ texto: String) -> Int? {
+        let numero = formatadorInteiro.number(from: texto.trimmingCharacters(in: .whitespaces))
+        return numero?.intValue
+    }
+
+    static func decimalDoCampo(_ texto: String) -> Double? {
+        let numero = formatadorDecimal.number(from: texto.trimmingCharacters(in: .whitespaces))
+        return numero?.doubleValue
+    }
+
     /// "1 exercício" / "12 exercícios", "1 série" / "4 séries".
     static func contagem(_ total: Int, singular: String, plural: String) -> String {
         return "\(total) \(total == 1 ? singular : plural)"
@@ -76,6 +104,32 @@ enum Formatacao {
         formatador.locale = Locale(identifier: "pt_BR")
         formatador.numberStyle = .decimal
         formatador.maximumFractionDigits = 0
+        return formatador
+    }()
+
+    /// Para o campo de repetições: só número inteiro ("7,5" não vale).
+    private static let formatadorInteiro: NumberFormatter = {
+        let formatador = NumberFormatter()
+        formatador.locale = Locale(identifier: "pt_BR")
+        formatador.allowsFloats = false
+        formatador.maximumFractionDigits = 0
+        return formatador
+    }()
+
+    /// Para o campo de peso: casa decimal com vírgula pt-BR.
+    private static let formatadorComCasas: NumberFormatter = {
+        let formatador = NumberFormatter()
+        formatador.locale = Locale(identifier: "pt_BR")
+        formatador.numberStyle = .decimal
+        formatador.maximumFractionDigits = 1
+        return formatador
+    }()
+
+    private static let formatadorDecimal: NumberFormatter = {
+        let formatador = NumberFormatter()
+        formatador.locale = Locale(identifier: "pt_BR")
+        formatador.numberStyle = .decimal
+        formatador.maximumFractionDigits = 2
         return formatador
     }()
 }

@@ -3,12 +3,17 @@ import TreinoCore
 
 /// Os exercícios de um cartão (Peito, Pernas...): linhas em cartão, filtro por
 /// equipamento em chips roláveis e o ✓ dourado no que já foi feito hoje.
+///
+/// Tocar numa linha abre a tela do exercício por cima da lista (tela cheia), e o
+/// ✓ aparece quando a pessoa conclui.
 struct ListaDoGrupoView: View {
     let grupo: GrupoDoApp
     let catalog: Catalogo
     let historico: HistoricoStore
+    let preferencias: PreferenciasStore
 
     @State private var equipamento: Equipamento?
+    @State private var exercicioAberto: Exercicio?
 
     private var exercicios: [Exercicio] { catalog.exerciciosDo(grupo: grupo) }
 
@@ -30,8 +35,8 @@ struct ListaDoGrupoView: View {
                     CabecalhoDoGrupo(grupo: grupo, total: exercicios.count)
                     FiltroDeEquipamentos(equipamentos: equipamentosDoGrupo, selecionado: $equipamento)
                     ForEach(filtrados) { exercicio in
-                        NavigationLink {
-                            DetalheExercicioView(exercicio: exercicio)
+                        Button {
+                            exercicioAberto = exercicio
                         } label: {
                             LinhaDeExercicio(exercicio: exercicio,
                                              feito: historico.feitosHojeIDs().contains(exercicio.id))
@@ -48,6 +53,10 @@ struct ListaDoGrupoView: View {
             }
             .fundoDeTela()
             .toolbar(.hidden, for: .navigationBar)
+            .fullScreenCover(item: $exercicioAberto) { exercicio in
+                ExercicioView(exercicio: exercicio, historico: historico,
+                              preferencias: preferencias)
+            }
         }
     }
 }

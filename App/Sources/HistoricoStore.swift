@@ -91,4 +91,9 @@ final class HistoricoStore {
     func feitosHojeIDs(em agora: Date = Date()) -> Set<String> {
         return Set(feitosHoje(em: agora).map(\.exercicioID))
     }
+
+    /// O último registro do exercício, para sugerir repetição e peso na série.
+    func ultimoRegistro(de exercicioID: String) -> RegistroDeExercicio? {
+        return historico.ultimoRegistro(de: exercicioID)
+    }
 }

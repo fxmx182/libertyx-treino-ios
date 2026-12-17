@@ -14,7 +14,7 @@ struct TreinoApp: App {
     var body: some Scene {
         WindowGroup {
             TabView(selection: $aba) {
-                InicioView(catalogo: catalogo, historico: historico)
+                InicioView(catalogo: catalogo, historico: historico, preferencias: preferencias)
                     .tabItem {
                         Label("Treinar", systemImage: "figure.strengthtraining.traditional")
                     }

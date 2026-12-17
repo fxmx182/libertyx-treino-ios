@@ -25,12 +25,28 @@ struct BotaoOuro: ButtonStyle {
     }
 }
 
+/// O botão principal quando ele é secundário: mesmo tamanho do `BotaoOuro`,
+/// fundo translúcido e borda de ouro (o descanso usa este estilo).
+struct BotaoDeContorno: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.headline)
+            .foregroundStyle(Tema.ouroClaro)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 14)
+            .background(Color.white.opacity(0.08), in: Capsule())
+            .overlay(Capsule().stroke(Tema.ouro.opacity(0.35), lineWidth: 1))
+            .scaleEffect(configuration.isPressed ? 0.96 : 1)
+            .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
+    }
+}
+
 /// Cartão da tela: superfície escura, borda de ouro a 15 %, canto 20 e sombra.
 private struct Cartao: ViewModifier {
     func body(content: Content) -> some View {
         content
             .background(Tema.superficie,
-                        in RoundedRectangle(cornerRadius: Tema.canto, style: .continuous))
+                        in: RoundedRectangle(cornerRadius: Tema.canto, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: Tema.canto, style: .continuous)
                 .stroke(Tema.borda, lineWidth: 1))
             .shadow(color: Tema.sombra, radius: 10, y: 5)
@@ -43,7 +59,7 @@ private struct CartaoDeOuro: ViewModifier {
         content
             .foregroundStyle(Tema.sobreOuro)
             .background(Tema.degradeOuro,
-                        in RoundedRectangle(cornerRadius: Tema.canto, style: .continuous))
+                        in: RoundedRectangle(cornerRadius: Tema.canto, style: .continuous))
             .shadow(color: Tema.ouro.opacity(0.28), radius: 16, y: 7)
     }
 }
