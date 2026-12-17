@@ -10,22 +10,23 @@
   ],
   "nivel": "iniciante",
   "execucao": [
-    "Sente com uma perna apoiada no banco, barra no chão entre os pés.",
-    "Segure a barra com as duas mãos, palmas para cima.",
-    "Suba a barra girando o punho, apoiado na perna.",
-    "Deixe a barra descer girando para o outro lado e inverta as palmas."
+    "Fique em pé segurando o rolo (bastão com uma corda e uma anilha presa na ponta) com os braços estendidos à frente, na altura dos ombros.",
+    "Pegada pronada (palmas para baixo), mãos na largura dos ombros.",
+    "Gire o bastão com um punho de cada vez, enrolando a corda até a anilha encostar no bastão.",
+    "Desenrole devagar, girando para o outro lado, até a anilha voltar ao chão.",
+    "Na série seguinte, use a pegada supinada (palmas para cima)."
   ],
   "dicas": [
-    "A perna que apoia a barra evita que o punho gire à toa.",
-    "Faça os dois lados: flexores e extensores.",
-    "Movimento lento e carga leve."
+    "Com palmas para baixo trabalha os extensores; para cima, os flexores do antebraço.",
+    "Braços estendidos e parados: o giro vem só dos punhos.",
+    "Comece com anilha leve (2,5 a 5 kg): o antebraço cansa rápido."
   ],
   "errosComuns": [
-    "Tirar o pé do banco e deixar a barra girar.",
-    "Usar carga pesada e irritar o punho.",
-    "Treinar só a subida e ignorar a descida."
+    "Dobrar os cotovelos ou baixar os braços no meio da série.",
+    "Soltar a anilha de uma vez na descida em vez de desenrolar controlado.",
+    "Balançar o tronco para ajudar o giro."
   ],
   "respiracao": "Respire de forma normal, sem prender.",
   "seriesPadrao": 3,
-  "repeticoes": "15–20"
+  "repeticoes": "2–3 subidas"
 }
