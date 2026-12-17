@@ -7,13 +7,12 @@ struct BalaoDeErro: View {
     let tentarDeNovo: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .top, spacing: 10) {
-                Image(systemName: "exclamationmark.triangle.fill")
-                    .font(.subheadline)
-                    .foregroundStyle(Tema.ouro)
+        VStack(alignment: .leading, spacing: Tema.grade * 2) {
+            HStack(alignment: .top, spacing: 12) {
+                QuadradoDeIcone(simbolo: "exclamationmark.triangle.fill", cor: Tema.ouro,
+                                lado: 36, fonte: 15)
                 Text(mensagem)
-                    .font(.subheadline)
+                    .font(.system(size: 14))
                     .foregroundStyle(Tema.texto)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -21,6 +20,6 @@ struct BalaoDeErro: View {
                 .buttonStyle(BotaoDeContorno())
         }
         .padding(16)
-        .cartao()
+        .cartaoLX()
     }
 }

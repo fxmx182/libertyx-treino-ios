@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// As bolinhas 1…N com os botões pequenos "−" e "+" ao lado (o total da sessão).
+/// As pílulas 1…N com os botões pequenos "−" e "+" ao lado (o total da sessão).
 ///
 /// Feita: ouro cheio com ✓. Atual: contorno de ouro pulsando. Futura: contorno fraco.
 struct FileiraDeSeries: View {
@@ -19,7 +19,7 @@ struct FileiraDeSeries: View {
             BotaoDeNumero(rotulo: "−", rotuloDeAcessibilidade: "Uma série a menos") {
                 mudarTotal(totalDeSeries - 1)
             }
-            RolagemDeBolinhas(totalDeSeries: totalDeSeries,
+            RolagemDePildoras(totalDeSeries: totalDeSeries,
                               seriesFeitas: seriesFeitas,
                               serieAtual: serieAtual,
                               pulsando: pulsando)
@@ -29,8 +29,8 @@ struct FileiraDeSeries: View {
         }
     }
 
-    /// Bolinhas roláveis: 20 séries não cabem na largura do iPhone.
-    private struct RolagemDeBolinhas: View {
+    /// Pílulas roláveis: 20 séries não cabem na largura do iPhone.
+    private struct RolagemDePildoras: View {
         let totalDeSeries: Int
         let seriesFeitas: Int
         let serieAtual: Int
@@ -40,7 +40,7 @@ struct FileiraDeSeries: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     ForEach(1...totalDeSeries, id: \.self) { numero in
-                        BolinhaDeSerie(numero: numero,
+                        PildoraDeSerie(numero: numero,
                                        estado: estado(numero),
                                        pulsando: pulsando && numero == serieAtual)
                     }
@@ -50,7 +50,7 @@ struct FileiraDeSeries: View {
             .frame(maxWidth: .infinity)
         }
 
-        private func estado(_ numero: Int) -> EstadoDaBolinha {
+        private func estado(_ numero: Int) -> EstadoDaSerie {
             if numero <= seriesFeitas { return .feita }
             if numero == serieAtual { return .atual }
             return .futura
@@ -58,72 +58,7 @@ struct FileiraDeSeries: View {
     }
 }
 
-/// Feita, atual ou futura.
-enum EstadoDaBolinha: Equatable {
-    case feita, atual, futura
-}
-
-private struct BolinhaDeSerie: View {
-    let numero: Int
-    let estado: EstadoDaBolinha
-    let pulsando: Bool
-
-    var body: some View {
-        ZStack {
-            disco
-            Circle().stroke(borda, lineWidth: 1.5)
-            conteudo
-        }
-        .frame(width: 32, height: 32)
-        .opacity(pulsando ? 1 : 0.85)
-        .scaleEffect(pulsando ? 1.12 : 1)
-        .animation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true), value: pulsando)
-        .accessibilityLabel(rotuloDeAcessibilidade)
-    }
-
-    /// O círculo de trás: o degradê de ouro na feita (o `fill` leva um estilo,
-    /// não uma `View`, por isso cada caso desenha o círculo inteiro).
-    @ViewBuilder
-    private var disco: some View {
-        switch estado {
-        case .feita: Circle().fill(Tema.degradeOuro)
-        case .atual: Circle().fill(Tema.ouro.opacity(0.16))
-        case .futura: Circle().fill(Color.white.opacity(0.05))
-        }
-    }
-
-    private var borda: Color {
-        switch estado {
-        case .feita: Tema.ouroClaro.opacity(0.6)
-        case .atual: Tema.ouro
-        case .futura: Tema.ouro.opacity(0.18)
-        }
-    }
-
-    @ViewBuilder
-    private var conteudo: some View {
-        if estado == .feita {
-            Image(systemName: "checkmark")
-                .font(.caption.weight(.bold))
-                .foregroundStyle(Tema.sobreOuro)
-        } else {
-            Text("\(numero)")
-                .font(.caption.weight(.semibold))
-                .monospacedDigit()
-                .foregroundStyle(estado == .atual ? Tema.ouroClaro : Tema.textoSecundario)
-        }
-    }
-
-    private var rotuloDeAcessibilidade: String {
-        switch estado {
-        case .feita: return "Série \(numero), feita"
-        case .atual: return "Série \(numero), em curso"
-        case .futura: return "Série \(numero), a fazer"
-        }
-    }
-}
-
-/// O botão pequeno "−"/"+" ao lado das bolinhas.
+/// O botão pequeno "−"/"+" ao lado das pílulas.
 private struct BotaoDeNumero: View {
     let rotulo: String
     let rotuloDeAcessibilidade: String
@@ -131,14 +66,10 @@ private struct BotaoDeNumero: View {
 
     var body: some View {
         Button(action: acao) {
-            Text(rotulo)
-                .font(.title3.weight(.semibold))
-                .foregroundStyle(Tema.ouroClaro)
-                .frame(width: 32, height: 32)
-                .background(Color.white.opacity(0.06), in: Capsule())
-                .overlay(Capsule().stroke(Tema.ouro.opacity(0.2), lineWidth: 1))
+            Image(systemName: rotulo == "+" ? "plus" : "minus")
+                .font(.system(size: 13, weight: .semibold))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(BotaoDeIcone())
         .accessibilityLabel(rotuloDeAcessibilidade)
     }
 }

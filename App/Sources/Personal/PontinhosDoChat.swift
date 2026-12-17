@@ -19,9 +19,11 @@ struct PontinhosDoChat: View {
                     .animation(pulsoAnimado(atrasado: Double(indice)), value: pulso)
             }
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
-        .background(Tema.superficie, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .padding(.horizontal, 16)
+        .padding(.vertical, 13)
+        .background(Tema.cartao, in: RoundedRectangle(cornerRadius: Tema.canto, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: Tema.canto, style: .continuous)
+            .stroke(Tema.linhaFina, lineWidth: Tema.tracoBorda))
         .onAppear { pulso = true }
     }
 

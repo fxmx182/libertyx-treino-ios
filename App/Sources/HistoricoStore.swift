@@ -11,18 +11,31 @@ final class HistoricoStore {
     private(set) var historico: Historico
     /// Último problema de leitura ou gravação (nil quando está tudo certo).
     private(set) var erro: String?
-    private let arquivo: URL
+    /// `nil` no store de demonstração (que nunca toca o disco).
+    private let arquivo: URL?
+    /// Modo captura: nada é lido nem gravado em disco.
+    private let emMemoria: Bool
 
     init(pasta: URL? = nil) {
         let destino = pasta ?? PastasDoApp.criar("LibertyXTreino")
         arquivo = destino.appendingPathComponent("historico.json")
+        emMemoria = false
         historico = Historico()
         carregar()
+    }
+
+    /// O store de mentirinha do modo captura: os registros vêm prontos e nada
+    /// vai para o disco (`emMemoria` desliga leitura e gravação).
+    init(demonstracao historico: Historico) {
+        arquivo = nil
+        emMemoria = true
+        self.historico = historico
     }
 
     // MARK: - Leitura
 
     func carregar() {
+        guard !emMemoria, let arquivo else { return }
         guard FileManager.default.fileExists(atPath: arquivo.path) else {
             historico = Historico()
             return
@@ -39,6 +52,7 @@ final class HistoricoStore {
 
     /// Move o arquivo ilegível para `historico.json.bak` (trocando um .bak antigo).
     private func guardarComoBackup() {
+        guard let arquivo else { return }
         let backup = arquivo.appendingPathExtension("bak")
         try? FileManager.default.removeItem(at: backup)
         do {
@@ -57,6 +71,7 @@ final class HistoricoStore {
     }
 
     func salvar() {
+        guard !emMemoria, let arquivo else { return }
         do {
             try historico.codificar().write(to: arquivo, options: .atomic)
             erro = nil

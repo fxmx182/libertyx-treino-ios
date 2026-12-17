@@ -3,18 +3,39 @@ import TreinoCore
 
 /// O formulário do perfil: o que a pessoa conta sobre si para o Personal
 /// responder melhor. Tudo é opcional; o que fica vazio não vai no pedido.
+///
+/// A rota vem de quem abre (Ajustes ou o convite da primeira vez).
 struct PerfilView: View {
     let perfil: PerfilStore
 
     var body: some View {
         ScrollView {
-            FormularioDoPerfil(perfil: perfil)
-                .padding(.horizontal)
-                .padding(.top, 10)
-                .padding(.bottom, 28)
+            VStack(alignment: .leading, spacing: Tema.grade * 2) {
+                Cabecalho()
+                FormularioDoPerfil(perfil: perfil)
+            }
+            .padding(.horizontal, Tema.margem)
+            .padding(.top, Tema.grade * 2)
+            .padding(.bottom, 28)
         }
         .fundoDeTela()
-        .navigationTitle("Meu perfil")
+        .background(alignment: .top) { Brilho(opacidade: 0.08) }
+        .scrollIndicators(.hidden)
+        .toolbar(.hidden, for: .navigationBar)
+    }
+
+    private struct Cabecalho: View {
+        var body: some View {
+            VStack(alignment: .leading, spacing: 4) {
+                Versalete(texto: "Personal LibertyX")
+                TituloGrande(texto: "Meu perfil")
+                Text("O que o Personal usa para responder. Tudo é opcional.")
+                    .font(.system(size: 13))
+                    .foregroundStyle(Tema.textoSecundario)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.bottom, 4)
+        }
     }
 }
 
@@ -24,13 +45,15 @@ struct FormularioDoPerfil: View {
     let perfil: PerfilStore
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Tema.grade * 2) {
             CartaoDeVoce(perfil: perfil)
             CartaoDeTreino(perfil: perfil)
             CartaoDeComida(perfil: perfil)
             BotoesDoFormulario(perfil: perfil)
             if let aviso = perfil.erro {
-                Text(aviso).font(.caption).foregroundStyle(Tema.ouro)
+                Text(aviso)
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(Tema.ouro)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

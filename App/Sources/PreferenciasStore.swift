@@ -7,16 +7,28 @@ import TreinoCore
 @Observable
 final class PreferenciasStore {
     private(set) var preferencias: PreferenciasDeTreino
-    private let arquivo: URL
+    /// `nil` no store de demonstração (que nunca toca o disco).
+    private let arquivo: URL?
+    /// Modo captura: nada é lido nem gravado em disco.
+    private let emMemoria: Bool
 
     init(pasta: URL? = nil) {
         let destino = pasta ?? PastasDoApp.criar("LibertyXTreino")
         arquivo = destino.appendingPathComponent("preferencias.json")
+        emMemoria = false
         preferencias = PreferenciasDeTreino()
         carregar()
     }
 
+    /// O store de mentirinha do modo captura: em memória, sem ler nem gravar.
+    init(demonstracao preferencias: PreferenciasDeTreino) {
+        arquivo = nil
+        emMemoria = true
+        self.preferencias = preferencias
+    }
+
     func carregar() {
+        guard !emMemoria, let arquivo else { return }
         guard FileManager.default.fileExists(atPath: arquivo.path) else { return }
         do {
             let dados = try Data(contentsOf: arquivo)
@@ -27,6 +39,7 @@ final class PreferenciasStore {
     }
 
     func guardar() {
+        guard !emMemoria, let arquivo else { return }
         do {
             let codificador = JSONEncoder()
             try codificador.encode(preferencias).write(to: arquivo, options: .atomic)

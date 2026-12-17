@@ -8,7 +8,7 @@ struct DetalheExercicioView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: Tema.grade * 2) {
                 Cabecalho(exercicio: exercicio)
                 SecaoDeTexto(texto: "Como fazer") {
                     VStack(alignment: .leading, spacing: 8) {
@@ -35,11 +35,13 @@ struct DetalheExercicioView: View {
                 }
                 SecaoDeTexto(texto: "Músculos") { ChipsDeMusculos(exercicio: exercicio) }
             }
-            .padding(.horizontal)
-            .padding(.top, 12)
+            .padding(.horizontal, Tema.margem)
+            .padding(.top, Tema.grade * 2)
             .padding(.bottom, 28)
         }
         .fundoDeTela()
+        .background(alignment: .top) { Brilho(opacidade: 0.08) }
+        .scrollIndicators(.hidden)
         .navigationTitle(exercicio.nome)
         .navigationBarTitleDisplayMode(.inline)
         // A tela inicial esconde a barra; aqui o título e o voltar precisam aparecer.
@@ -52,23 +54,20 @@ private struct Cabecalho: View {
     let exercicio: Exercicio
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Text("\(exercicio.seriesPadrao) × \(exercicio.repeticoes)")
-                    .font(.system(size: 30, weight: .bold, design: .rounded))
-                    .monospacedDigit()
-                    .foregroundStyle(Tema.texto)
-                Spacer(minLength: 0)
-            }
+        VStack(alignment: .leading, spacing: Tema.grade * 2) {
+            Text("\(exercicio.seriesPadrao) × \(exercicio.repeticoes)")
+                .font(.system(size: 34, weight: .bold, design: .rounded))
+                .monospacedDigit()
+                .foregroundStyle(Tema.texto)
             HStack(spacing: 8) {
-                Etiqueta(texto: exercicio.nivel.nome)
+                Etiqueta(texto: exercicio.nivel.nome, forte: true)
                 Etiqueta(texto: exercicio.tipo.nome)
             }
             ChipsDeEquipamento(equipamentos: exercicio.equipamentos)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(18)
-        .cartao()
+        .padding(Tema.grade * 2)
+        .cartaoLX()
     }
 }
 
@@ -79,15 +78,13 @@ private struct SecaoDeTexto<Conteudo: View>: View {
     @ViewBuilder var conteudo: Conteudo
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(texto)
-                .font(.headline)
-                .foregroundStyle(Tema.texto)
+        VStack(alignment: .leading, spacing: Tema.grade * 2) {
+            Versalete(texto: texto)
             conteudo
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(18)
-        .cartao()
+        .padding(Tema.grade * 2)
+        .cartaoLX()
     }
 }
 
@@ -153,10 +150,11 @@ private struct Etiqueta: View {
 
     var body: some View {
         Text(texto)
-            .font(.caption.weight(.medium))
+            .font(.system(size: 12, weight: .medium))
             .foregroundStyle(forte ? Tema.texto : Tema.textoSecundario)
-            .padding(.vertical, 4)
-            .padding(.horizontal, 9)
-            .background(Color.white.opacity(forte ? 0.1 : 0.06), in: Capsule())
+            .padding(.vertical, 5)
+            .padding(.horizontal, 10)
+            .background(Tema.cartaoElevado, in: Capsule())
+            .overlay(Capsule().stroke(Tema.linhaFina, lineWidth: Tema.tracoBorda))
     }
 }

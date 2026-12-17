@@ -4,28 +4,35 @@ import TreinoCore
 /// Aba "Ajustes": descanso, séries, som e vibração (no JSON), o perfil do
 /// Personal e o app (versão e build).
 ///
+/// A rota vem do `TreinoApp`: `rota.append(true)` abre o formulário do perfil.
+///
 /// Desde a tarefa 011a não tem mais o seletor Mulher/Homem: o avatar saiu do app.
 struct AjustesView: View {
     let preferencias: PreferenciasStore
     let perfil: PerfilStore
+    @Binding var rota: NavigationPath
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $rota) {
             ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    Text("Ajustes")
-                        .font(.largeTitle.weight(.bold))
-                        .foregroundStyle(Tema.texto)
+                VStack(alignment: .leading, spacing: Tema.grade * 2) {
+                    Versalete(texto: "O app")
+                    TituloGrande(texto: "Ajustes")
                     CartaoDeTreino(preferencias: preferencias)
-                    CartaoDoPerfil(perfil: perfil)
+                    CartaoDoPerfil(perfil: perfil, abrir: { rota.append(true) })
                     CartaoDoApp(versao: versao, carimbo: carimbo)
                 }
-                .padding(.horizontal)
-                .padding(.top, 8)
-                .padding(.bottom, 28)
+                .padding(.horizontal, Tema.margem)
+                .padding(.top, Tema.grade * 2)
+                .padding(.bottom, 110)
             }
+            .scrollIndicators(.hidden)
             .fundoDeTela()
+            .background(alignment: .top) { Brilho(opacidade: 0.08) }
             .toolbar(.hidden, for: .navigationBar)
+            .navigationDestination(for: Bool.self) { _ in
+                PerfilView(perfil: perfil)
+            }
         }
     }
 
@@ -44,81 +51,101 @@ private struct CartaoDeTreino: View {
     let preferencias: PreferenciasStore
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text("Treino")
-                .font(.headline)
-                .foregroundStyle(Tema.texto)
-            Stepper(value: Binding(get: { preferencias.preferencias.descansoPadrao },
-                                   set: { preferencias.ajustarDescanso(para: $0) }),
+        VStack(alignment: .leading, spacing: Tema.grade * 2) {
+            Versalete(texto: "Treino", ouro: true)
+            Stepper(value: ligacaoDoDescanso,
                     in: PreferenciasDeTreino.descansoMinimo...PreferenciasDeTreino.descansoMaximo,
                     step: 15) {
-                Linha(rotulo: "Descanso entre séries",
-                      valor: Formatacao.descanso(preferencias.preferencias.descansoPadrao))
+                LinhaDeLista(titulo: "Descanso entre séries",
+                             valor: Formatacao.descanso(preferencias.preferencias.descansoPadrao),
+                             simbolo: "hourglass")
             }
-            Stepper(value: Binding(get: { preferencias.preferencias.seriesPadrao ?? 0 },
-                                   set: { preferencias.ajustarSeries($0 == 0 ? nil : $0) }),
-                    in: 0...10) {
-                Linha(rotulo: "Séries",
-                      valor: Formatacao.series(preferencias.preferencias.seriesPadrao))
+            Divider().overlay(Tema.linhaFina)
+            Stepper(value: ligacaoDasSeries, in: 0...10) {
+                LinhaDeLista(titulo: "Séries por exercício",
+                             valor: Formatacao.series(preferencias.preferencias.seriesPadrao),
+                             simbolo: "list.number")
             }
+            Divider().overlay(Tema.linhaFina)
             Alternativa(ligado: preferencias.preferencias.som,
                         rotulo: "Som",
-                        descricao: "Bipes ao terminar a série") { preferencias.ajustarSom($0) }
+                        descricao: "Bipes ao terminar a série",
+                        simbolo: "speaker.wave.2.fill") { preferencias.ajustarSom($0) }
             Alternativa(ligado: preferencias.preferencias.vibracao,
                         rotulo: "Vibração",
-                        descricao: "Aparelho avisa no fim da série") { preferencias.ajustarVibracao($0) }
+                        descricao: "Aparelho avisa no fim da série",
+                        simbolo: "waveform") { preferencias.ajustarVibracao($0) }
         }
-        .padding(18)
-        .cartao()
+        .padding(Tema.grade * 2)
+        .cartaoLX()
+    }
+
+    private var ligacaoDoDescanso: Binding<Int> {
+        Binding(get: { preferencias.preferencias.descansoPadrao },
+                set: { preferencias.ajustarDescanso(para: $0) })
+    }
+
+    /// 0 séries quer dizer "a do exercício" (`nil` no Core).
+    private var ligacaoDasSeries: Binding<Int> {
+        Binding(get: { preferencias.preferencias.seriesPadrao ?? 0 },
+                set: { preferencias.ajustarSeries($0 == 0 ? nil : $0) })
     }
 }
 
-/// Um Toggle com o nome em cima e a descrição embaixo.
+/// Um Toggle com o ícone colorido, o nome em cima e a descrição embaixo.
 private struct Alternativa: View {
     let ligado: Bool
     let rotulo: String
     let descricao: String
+    let simbolo: String
     let acao: (Bool) -> Void
 
     var body: some View {
-        Toggle(isOn: Binding(get: { ligado }, set: { acao($0) })) {
+        HStack(spacing: 12) {
+            QuadradoDeIcone(simbolo: simbolo, cor: Tema.textoSecundario, lado: 28, fonte: 13)
             VStack(alignment: .leading, spacing: 2) {
-                Text(rotulo).foregroundStyle(Tema.texto)
+                Text(rotulo)
+                    .font(.subheadline)
+                    .foregroundStyle(Tema.texto)
                 Text(descricao)
                     .font(.caption)
-                    .foregroundStyle(Tema.textoSecundario)
+                    .foregroundStyle(Tema.textoTerciario)
             }
+            Spacer(minLength: 8)
+            Toggle(isOn: Binding(get: { ligado }, set: acao)) { EmptyView() }
+                .labelsHidden()
+                .tint(Tema.ouro)
         }
-        .tint(Tema.acento)
+        .padding(.vertical, 4)
     }
 }
 
-/// O perfil que o Personal usa: abre o formulário (mesmo da aba Personal).
+/// O perfil que o Personal usa: o cartão abre o formulário (o mesmo da aba).
 private struct CartaoDoPerfil: View {
     let perfil: PerfilStore
+    let abrir: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Perfil")
-                .font(.headline)
-                .foregroundStyle(Tema.texto)
-            NavigationLink {
-                PerfilView(perfil: perfil)
-            } label: {
-                HStack {
-                    Text("Meu perfil").foregroundStyle(Tema.texto)
-                    Spacer()
-                    Text(perfil.estaPreenchido ? "Preenchido" : "Vazio")
+        Button(action: abrir) {
+            HStack(spacing: 12) {
+                QuadradoDeIcone(simbolo: "person.fill", cor: Tema.ouro, lado: 28, fonte: 13)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Meu perfil")
+                        .font(.subheadline)
+                        .foregroundStyle(Tema.texto)
+                    Text(perfil.estaPreenchido ? "Preenchido" : "Vazio — o Personal pergunta melhor com ele")
                         .font(.caption)
-                        .foregroundStyle(Tema.textoSecundario)
-                    Image(systemName: "chevron.right")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(Tema.ouro)
+                        .foregroundStyle(Tema.textoTerciario)
                 }
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Tema.textoTerciario)
             }
         }
-        .padding(18)
-        .cartao()
+        .buttonStyle(CartaoTocavel())
+        .padding(Tema.grade * 2)
+        .cartaoLX()
     }
 }
 
@@ -128,30 +155,13 @@ private struct CartaoDoApp: View {
     let carimbo: String
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("App")
-                .font(.headline)
-                .foregroundStyle(Tema.texto)
-            Linha(rotulo: "Versão", valor: versao)
-            Linha(rotulo: "Build", valor: carimbo)
+        VStack(alignment: .leading, spacing: Tema.grade) {
+            Versalete(texto: "App")
+            LinhaDeLista(titulo: "Versão", valor: versao, simbolo: "info.circle")
+            Divider().overlay(Tema.linhaFina)
+            LinhaDeLista(titulo: "Build", valor: carimbo, simbolo: "hammer")
         }
-        .padding(18)
-        .cartao()
-    }
-}
-
-/// Rótulo à esquerda, valor à direita.
-private struct Linha: View {
-    let rotulo: String
-    let valor: String
-
-    var body: some View {
-        HStack {
-            Text(rotulo).foregroundStyle(Tema.texto)
-            Spacer()
-            Text(valor)
-                .monospacedDigit()
-                .foregroundStyle(Tema.textoSecundario)
-        }
+        .padding(Tema.grade * 2)
+        .cartaoLX()
     }
 }

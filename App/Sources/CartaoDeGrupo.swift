@@ -1,42 +1,38 @@
 import SwiftUI
 import TreinoCore
 
-/// Um cartão da grade inicial: ícone colorido do grupo, nome e a contagem.
+/// Um cartão da grade inicial: 124 pt de altura, o quadradinho do grupo (40 pt),
+/// o nome em 17 semibold, a contagem e o símbolo do grupo enorme saindo pelo canto
+/// de baixo à direita (opacidade 0,06).
 struct CartaoDeGrupo: View {
     let grupo: GrupoDoApp
     let total: Int
 
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            IconeDoGrupo(grupo: grupo)
-            Text(grupo.nome)
-                .font(.subheadline)
-                .fontWeight(.semibold)
-                .foregroundStyle(Tema.texto)
-                .lineLimit(2)
-                .multilineTextAlignment(.leading)
-            Text(Formatacao.contagem(total, singular: "exercício", plural: "exercícios"))
-                .font(.caption)
-                .foregroundStyle(Tema.textoSecundario)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(14)
-        .cartao()
-    }
-}
-
-/// Quadrado com a cor do grupo e o símbolo do grupo.
-private struct IconeDoGrupo: View {
-    let grupo: GrupoDoApp
+    private var cor: Color { GrupoVisual.corDoGrupo(grupo) }
+    private var simbolo: String { GrupoVisual.simbolo(grupo) }
 
     var body: some View {
-        let cor = GrupoVisual.corDoGrupo(grupo)
-        ZStack {
-            RoundedRectangle(cornerRadius: 12, style: .continuous).fill(cor.opacity(0.18))
-            Image(systemName: GrupoVisual.simbolo(grupo))
-                .font(.system(size: 18, weight: .semibold))
-                .foregroundStyle(cor)
+        ZStack(alignment: .bottomTrailing) {
+            SimboloDeMarca(simbolo: simbolo)
+                .padding(6)
+            VStack(alignment: .leading, spacing: 0) {
+                QuadradoDeIcone(simbolo: simbolo, cor: cor, lado: 40, fonte: 18)
+                Spacer(minLength: Tema.grade)
+                Text(grupo.nome)
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundStyle(Tema.texto)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
+                Text(Formatacao.contagem(total, singular: "exercício", plural: "exercícios"))
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(Tema.textoSecundario)
+                    .padding(.top, 2)
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
-        .frame(width: 40, height: 40)
+        .frame(height: 124)
+        .clipShape(RoundedRectangle(cornerRadius: Tema.canto, style: .continuous))
+        .cartaoLX()
     }
 }

@@ -1,15 +1,17 @@
 import SwiftUI
 import TreinoCore
 
-/// Aba "Personal": as conversas (a mais recente primeiro) e o botão grande de
-/// nova conversa. Deslizar o cartão para o lado apaga, com confirmação.
+/// Aba "Personal": a moeda de ouro com o "P", o botão de nova conversa e as
+/// conversas em cartões (a mais recente primeiro). Deslizar o cartão apaga, com
+/// confirmação.
 ///
-/// Na primeira vez que a aba abre (e sem perfil escrito) o app oferece o
-/// formulário do perfil; dá para responder "Agora não".
+/// A rota vem do `TreinoApp` (a barra de abas some quando a conversa abre). Na
+/// primeira vez que a aba abre, e sem perfil escrito, o app oferece o formulário.
 struct ConversasView: View {
     let conversas: ConversasStore
     let perfil: PerfilStore
     let historico: HistoricoStore
+    @Binding var rota: NavigationPath
 
     /// A conversa marcada para apagar (nil quando nada está sendo apagado).
     @State private var apagando: UUID?
@@ -18,18 +20,19 @@ struct ConversasView: View {
     @AppStorage("LibertyXTreino.Personal.PerfilOferecido") private var perfilOferecido = false
 
     var body: some View {
-        NavigationStack {
-            VStack(spacing: 14) {
-                Cabecalho(total: conversas.arquivo.conversas.count)
-                    .padding(.horizontal)
-                    .padding(.top, 8)
-                BotaoGrandeDeNova(acao: novaConversa)
-                    .padding(.horizontal)
+        NavigationStack(path: $rota) {
+            VStack(spacing: Tema.grade * 2) {
+                CabecalhoDoPersonal(total: conversas.arquivo.conversas.count)
+                    .padding(.horizontal, Tema.margem)
+                    .padding(.top, 16)
+                BotaoDeNovaConversa(acao: novaConversa)
+                    .padding(.horizontal, Tema.margem)
                 if conversas.estaVazio {
                     MascoteDoPersonal()
                         .frame(maxHeight: .infinity)
                 } else {
-                    ListaDeConversas(conversas: conversas, marcarParaApagar: { apagando = $0 })
+                    ListaDeConversas(conversas: conversas, abrir: { rota.append($0) },
+                                     marcarParaApagar: { apagando = $0 })
                 }
             }
             .fundoDeTela()
@@ -52,7 +55,8 @@ struct ConversasView: View {
     // MARK: - Ações
 
     private func novaConversa() {
-        _ = conversas.novaConversa()
+        let criada = conversas.novaConversa()
+        rota.append(criada.id)
     }
 
     private func apagarMarcada() {
@@ -81,44 +85,64 @@ struct ConversasView: View {
     }
 }
 
-/// Título da aba e quantas conversas existem.
-private struct Cabecalho: View {
+/// A moeda de ouro com o "P" e o nome do Personal.
+private struct CabecalhoDoPersonal: View {
     let total: Int
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text("Personal")
-                .font(.largeTitle.weight(.bold))
-                .foregroundStyle(Tema.texto)
-            Text(Formatacao.contagem(total, singular: "conversa", plural: "conversas"))
-                .font(.subheadline)
-                .foregroundStyle(Tema.textoSecundario)
+        HStack(spacing: 14) {
+            Moeda()
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Personal LibertyX")
+                    .font(.system(size: 24, weight: .bold))
+                    .tracking(-0.5)
+                    .foregroundStyle(Tema.texto)
+                Text("Treino e nutrição")
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(Tema.textoSecundario)
+            }
+            Spacer(minLength: 8)
+            Versalete(texto: Formatacao.contagem(total, singular: "conversa", plural: "conversas"))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
+
+    /// O círculo de ouro com o "P" escuro — a marca do Personal.
+    private struct Moeda: View {
+        var body: some View {
+            Text("P")
+                .font(.system(size: 22, weight: .bold, design: .rounded))
+                .foregroundStyle(Tema.sobreOuro)
+                .frame(width: 48, height: 48)
+                .background(Tema.degradeOuro, in: Circle())
+                .overlay(Circle().stroke(Tema.ouroClaro.opacity(0.5), lineWidth: Tema.tracoBorda))
+                .shadow(color: Tema.ouro.opacity(0.3), radius: 14, y: 6)
+                .accessibilityHidden(true)
+        }
+    }
 }
 
-/// O botão grande de ouro que abre uma conversa nova.
-private struct BotaoGrandeDeNova: View {
+/// O botão de ouro que abre uma conversa nova.
+private struct BotaoDeNovaConversa: View {
     let acao: () -> Void
 
     var body: some View {
         Button(action: acao) {
-            Label("Nova conversa", systemImage: "plus.circle.fill")
+            Label("Nova conversa", systemImage: "plus")
         }
         .buttonStyle(BotaoOuro())
     }
 }
 
-/// Nada conversado ainda: o mascote e o convite.
+/// Nada conversado ainda: o convite.
 private struct MascoteDoPersonal: View {
     var body: some View {
         VStack(spacing: 10) {
-            Image(systemName: "figure.strengthtraining.functional")
-                .font(.system(size: 56))
-                .foregroundStyle(Tema.degradeOuro)
+            Image(systemName: "bubble.left.and.text.bubble.right")
+                .font(.system(size: 40))
+                .foregroundStyle(Tema.textoTerciario)
             Text("Pergunte ao seu Personal")
-                .font(.title3.weight(.semibold))
+                .font(.system(size: 19, weight: .semibold))
                 .foregroundStyle(Tema.texto)
             Text("Treino, alimentação e recuperação: ele responde usando o que você já fez no app.")
                 .font(.subheadline)
@@ -126,64 +150,74 @@ private struct MascoteDoPersonal: View {
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
-        .padding(.horizontal, 20)
+        .padding(.horizontal, Tema.margem)
         .padding(.vertical, 34)
-        .cartao()
-        .padding(.horizontal)
+        .cartaoLX()
+        .padding(.horizontal, Tema.margem)
     }
 }
 
-/// As conversas em uma lista (o cartão desliza para o lado e apaga).
+/// As conversas em cartões (o cartão desliza para o lado e apaga).
 private struct ListaDeConversas: View {
     let conversas: ConversasStore
+    let abrir: (UUID) -> Void
     let marcarParaApagar: (UUID) -> Void
 
     var body: some View {
         List {
             ForEach(conversas.arquivo.conversas) { conversa in
-                NavigationLink(value: conversa.id) {
-                    CartaoDeConversa(conversa: conversa)
-                }
-                .listRowBackground(Color.clear)
-                .listRowSeparator(.hidden)
-                .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
-                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                    Button(role: .destructive) { marcarParaApagar(conversa.id) } label: {
-                        Label("Apagar", systemImage: "trash")
+                CartaoDeConversa(conversa: conversa, aoAbrir: abrir)
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                    .listRowInsets(EdgeInsets(top: 6, leading: Tema.margem, bottom: 6,
+                                              trailing: Tema.margem))
+                    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                        Button(role: .destructive) { marcarParaApagar(conversa.id) } label: {
+                            Label("Apagar", systemImage: "trash")
+                        }
                     }
-                }
             }
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
+        // Espaço para a barra de abas flutuante não cobrir o último cartão.
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            Color.clear.frame(height: 96)
+        }
     }
 }
 
 /// Título, data relativa e a prévia da última mensagem.
 private struct CartaoDeConversa: View {
     let conversa: Conversa
+    let aoAbrir: (UUID) -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 5) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(conversa.titulo)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Tema.texto)
-                    .lineLimit(1)
-                Spacer(minLength: 8)
-                Text(Formatacao.tempoRelativo(conversa.atualizadaEm))
-                    .font(.caption)
-                    .foregroundStyle(Tema.textoSecundario)
+        Button {
+            aoAbrir(conversa.id)
+        } label: {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(conversa.titulo)
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(Tema.texto)
+                        .lineLimit(1)
+                    Spacer(minLength: 8)
+                    Text(Formatacao.tempoRelativo(conversa.atualizadaEm))
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(Tema.textoTerciario)
+                }
+                if let previa = conversa.previa {
+                    Text(previa)
+                        .font(.system(size: 13))
+                        .foregroundStyle(Tema.textoSecundario)
+                        .lineLimit(2)
+                }
             }
-            if let previa = conversa.previa {
-                Text(previa)
-                    .font(.caption)
-                    .foregroundStyle(Tema.textoSecundario)
-                    .lineLimit(2)
-            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(16)
+            .cartaoLX()
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(14)
-        .cartao()
+        .buttonStyle(CartaoTocavel())
     }
 }

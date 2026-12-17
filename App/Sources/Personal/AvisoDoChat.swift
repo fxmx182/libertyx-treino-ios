@@ -13,13 +13,9 @@ struct AvisoDoChat: View {
     ]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text("Orientações gerais; não substitui médico ou nutricionista.")
-                .font(.caption)
-                .foregroundStyle(Tema.textoSecundario)
-
+        VStack(alignment: .leading, spacing: Tema.grade * 2) {
             Text("Comece com uma destas:")
-                .font(.subheadline.weight(.medium))
+                .font(.system(size: 17, weight: .semibold))
                 .foregroundStyle(Tema.texto)
 
             VStack(alignment: .leading, spacing: 8) {
@@ -27,9 +23,13 @@ struct AvisoDoChat: View {
                     Chip(titulo: sugestao, selecionado: false, acao: { acao(sugestao) })
                 }
             }
+
+            Text("Orientações gerais; não substitui médico ou nutricionista.")
+                .font(.caption)
+                .foregroundStyle(Tema.textoTerciario)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
-        .cartao()
+        .cartaoLX()
     }
 }

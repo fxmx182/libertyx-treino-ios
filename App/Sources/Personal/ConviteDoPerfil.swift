@@ -9,15 +9,17 @@ struct ConviteDoPerfil: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Tema.grade * 2) {
                     ConviteDoTexto()
                     FormularioDoPerfil(perfil: perfil)
                 }
-                .padding(.horizontal)
-                .padding(.top, 10)
+                .padding(.horizontal, Tema.margem)
+                .padding(.top, Tema.grade * 2)
                 .padding(.bottom, 28)
             }
             .fundoDeTela()
+            .background(alignment: .top) { Brilho(opacidade: 0.08) }
+            .scrollIndicators(.hidden)
             .navigationTitle("Conte um pouco sobre você")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -36,22 +38,22 @@ struct ConviteDoPerfil: View {
 /// incomoda no corpo. Nada sai do aparelho além da mensagem do chat.
 private struct ConviteDoTexto: View {
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 10) {
-                Image(systemName: "bubble.left.and.text.bubble.right.fill")
-                    .font(.title3)
-                    .foregroundStyle(Tema.degradeOuro)
+        VStack(alignment: .leading, spacing: Tema.grade * 2) {
+            HStack(spacing: 12) {
+                QuadradoDeIcone(simbolo: "bubble.left.and.text.bubble.right.fill",
+                                cor: Tema.ouro, lado: 40, fonte: 18)
                 Text("Quanto ele sabe de você, melhor a resposta.")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.system(size: 17, weight: .semibold))
                     .foregroundStyle(Tema.texto)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             Text("Peso, altura, objetivo e o que incomoda no corpo. Dá para pular qualquer campo e deixar tudo em branco.")
-                .font(.caption)
+                .font(.system(size: 13))
                 .foregroundStyle(Tema.textoSecundario)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
-        .cartao()
+        .padding(Tema.grade * 2)
+        .cartaoLX()
     }
 }

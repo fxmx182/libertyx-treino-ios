@@ -3,7 +3,7 @@ import UIKit
 import TreinoCore
 
 /// Um balão do chat: a pessoa à direita (ouro, texto escuro), o Personal à
-/// esquerda (superfície escura, avatar em ouro).
+/// esquerda (cartão escuro, avatar em ouro).
 ///
 /// O texto do Personal é Markdown simples (listas com "-" e **negrito**); o da
 /// pessoa é texto puro. Os dois são selecionáveis e têm "Copiar" no menu.
@@ -38,7 +38,7 @@ struct BalaoDoChat: View {
         }
     }
 
-    /// O balão em si: ouro (a pessoa) ou superfície escura (o Personal).
+    /// O balão em si: ouro (a pessoa) ou cartão escuro (o Personal).
     private func conteudo(ouro: Bool) -> some View {
         Group {
             if ouro {
@@ -57,7 +57,7 @@ struct BalaoDoChat: View {
         .padding(.vertical, 10)
         .background(fundo(ouro: ouro), in: RoundedRectangle(cornerRadius: Self.canto, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: Self.canto, style: .continuous)
-            .stroke(ouro ? Tema.ouroClaro.opacity(0.35) : Tema.borda, lineWidth: 1))
+            .stroke(ouro ? Tema.ouroClaro.opacity(0.35) : Tema.linhaFina, lineWidth: Tema.tracoBorda))
         .frame(maxWidth: 0.82, alignment: ouro ? .trailing : .leading)
         .contextMenu {
             Button {
@@ -72,7 +72,7 @@ struct BalaoDoChat: View {
     /// e degradê e cor são tipos diferentes: `AnyShapeStyle` junta os dois).
     private func fundo(ouro: Bool) -> AnyShapeStyle {
         if ouro { return AnyShapeStyle(Tema.degradeOuro) }
-        return AnyShapeStyle(Tema.superficie)
+        return AnyShapeStyle(Tema.cartao)
     }
 }
 
@@ -84,6 +84,8 @@ private struct AvatarDoPersonal: View {
             .foregroundStyle(Tema.sobreOuro)
             .frame(width: 28, height: 28)
             .background(Circle().fill(Tema.degradeOuro))
-            .overlay(Circle().stroke(Tema.ouroClaro.opacity(0.4), lineWidth: 1))
+            .overlay(Circle().stroke(Tema.ouroClaro.opacity(0.4), lineWidth: Tema.tracoBorda))
+            .shadow(color: Tema.ouro.opacity(0.25), radius: 8, y: 4)
+            .accessibilityHidden(true)
     }
 }

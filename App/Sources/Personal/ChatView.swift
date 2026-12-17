@@ -38,23 +38,26 @@ struct ChatView: View {
                         BalaoDeErro(mensagem: erro, tentarDeNovo: tentarDeNovo).id("erro")
                     }
                 }
-                .padding(.horizontal)
-                .padding(.top, 12)
-                .padding(.bottom, 8)
+                .padding(.horizontal, Tema.margem)
+                .padding(.top, Tema.grade * 2)
+                .padding(.bottom, Tema.grade)
             }
-            .scrollIndicators(.visible)
+            .scrollIndicators(.hidden)
             .onChange(of: chaveParaRolar) { _, _ in rolarAteOFim(rola) }
             .onAppear { rolarAteOFim(rola) }
         }
         .fundoDeTela()
+        .background(alignment: .top) { Brilho(opacidade: 0.08) }
         .navigationTitle(titulo)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(.hidden, for: .navigationBar)
+        .toolbarColorScheme(.dark, for: .navigationBar)
+        // O campo flutua sobre o chat: sem ele, a barra de abas some (a rota não está vazia).
         .safeAreaInset(edge: .bottom, spacing: 0) {
             CampoDeMensagem(texto: $texto, enviando: enviando, enviar: enviar, parar: parar)
-                .padding(.horizontal)
+                .padding(.horizontal, Tema.margem)
                 .padding(.top, 8)
-                .padding(.bottom, 10)
-                .background(Tema.degradeFundo.ignoresSafeArea())
+                .padding(.bottom, 12)
         }
         .onDisappear { parar() }
     }

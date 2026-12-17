@@ -2,15 +2,15 @@ import SwiftUI
 import UIKit
 import TreinoCore
 
-/// A tela do exercício: anel, fileira de séries, registro opcional, botão
-/// principal, "Como fazer" e o "Exercício realizado" por cima.
+/// A tela do exercício: barra de topo leve, nome, anel de 280 pt, fileira de
+/// séries, registro sem teclado, botão principal e o "Realizado" por cima.
 ///
 /// O tempo vem do relógio, nunca de um contador: o `TimelineView` desenha o anel a
 /// cada 0,25 s e é ele quem chama `sessao.atualizar(em:)` quando o descanso chega
 /// ao fim — assim o descanso continua certo mesmo com o app em segundo plano. As
 /// ações dos botões estão em `AcoesDoExercicio.swift`.
-/// Os estados que as ações mexem (`AcoesDoExercicio.swift`) são `internal` — sem
-/// `private` — porque a `extension` que os usa está em outro arquivo.
+/// Os estados que as ações mexem são `internal` (sem `private`): a `extension` que
+/// os usa está em outro arquivo.
 struct ExercicioView: View {
     let exercicio: Exercicio
     let historico: HistoricoStore
@@ -23,20 +23,23 @@ struct ExercicioView: View {
     @State private var mostraGuia = false
     @State private var perguntaSair = false
     @State var telaRealizado = false
-    /// Pulso quando o descanso acaba (o anel e a bolinha da série).
+    /// Pulso quando o descanso acaba (o anel e a pílula da série).
     @State var pulso = false
 
-    /// A sessão nasce aqui com `inicio: .now` (o tempo total conta a 1ª série).
-    init(exercicio: Exercicio, historico: HistoricoStore, preferencias: PreferenciasStore) {
+    /// `sessao` e `mostraRealizado` só vêm preenchidos no modo captura: uma sessão
+    /// pronta e a tela do "Realizado" já abertas. No app normal ficam `nil`/`false`.
+    init(exercicio: Exercicio, historico: HistoricoStore, preferencias: PreferenciasStore,
+         sessao: SessaoDeExercicio? = nil, mostraRealizado: Bool = false) {
         self.exercicio = exercicio
         self.historico = historico
         self.preferencias = preferencias
-        _sessao = State(initialValue: Self.sessaoNovas(exercicio: exercicio,
-                                                       preferencias: preferencias))
+        _sessao = State(initialValue: sessao
+            ?? Self.sessaoNovas(exercicio: exercicio, preferencias: preferencias))
         let sugestao = SugestaoDeSeries.de(anterior: nil,
                                            historico: historico.ultimoRegistro(de: exercicio.id))
         _repeticoes = State(initialValue: Formatacao.repeticoesParaCampo(sugestao.repeticoes))
         _peso = State(initialValue: Formatacao.pesoParaCampo(sugestao.peso))
+        _telaRealizado = State(initialValue: mostraRealizado)
     }
 
     /// A sessão do começo (e do "Recomeçar"): `inicio: .now` conta o tempo total.
@@ -51,12 +54,14 @@ struct ExercicioView: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            BarraDoTopo(aoVoltar: { perguntaSair = true }, aoGuia: { mostraGuia = true },
-                        aoDesfazer: desfazerUltimaSerie, aoRecomecar: recomecar)
-            CabecalhoDoExercicio(exercicio: exercicio, totalDeSeries: sessao.totalDeSeries)
+            BarraDoTopo(nome: exercicio.nome, aoVoltar: { perguntaSair = true },
+                        aoGuia: { mostraGuia = true }, aoDesfazer: desfazerUltimaSerie,
+                        aoRecomecar: recomecar)
+            CabecalhoDoExercicio(exercicio: exercicio)
             anel
             if sessao.fase == .descansando {
-                BotoesDeDescanso(acaoMenos: { ajustar(-15) }, acaoPular: pular, acaoMais: { ajustar(15) })
+                BotoesDeDescanso(acaoMenos: { ajustar(-15) }, acaoPular: pular,
+                                 acaoMais: { ajustar(15) })
             }
             FileiraDeSeries(totalDeSeries: sessao.totalDeSeries,
                             seriesFeitas: sessao.series.count,
@@ -68,9 +73,11 @@ struct ExercicioView: View {
             Spacer(minLength: 8)
             botaoPrincipal
         }
-        .padding(.horizontal)
-        .padding(.bottom, 14)
+        .padding(.horizontal, Tema.margem)
+        .padding(.top, 8)
+        .padding(.bottom, 16)
         .fundoDeTela()
+        .background(alignment: .top) { Brilho(opacidade: 0.10) }
         .toolbar(.hidden, for: .navigationBar)
         .confirmationDialog("Sair do exercício?", isPresented: $perguntaSair,
                             titleVisibility: .visible) {
@@ -115,7 +122,9 @@ struct ExercicioView: View {
             DispatchQueue.main.async { tique() }
         }
         return AnelDoExercicio(fase: sessao.fase, serieAtual: sessao.serieAtual,
-                               totalDeSeries: sessao.totalDeSeries, faixa: exercicio.repeticoes,
+                               totalDeSeries: sessao.totalDeSeries,
+                               seriesFeitas: sessao.series.count,
+                               faixa: exercicio.repeticoes,
                                ehTempo: exercicio.tipo == .tempo,
                                restante: sessao.restanteDoDescanso(em: agora),
                                fracaoDoRestante: fracaoDoDescanso(em: agora),
@@ -133,8 +142,12 @@ struct ExercicioView: View {
     private var botaoPrincipal: some View {
         switch sessao.fase {
         case .emSerie:
-            Button("Concluir série \(sessao.serieAtual)", action: concluirSerie)
-                .buttonStyle(BotaoOuro())
+            Button {
+                concluirSerie()
+            } label: {
+                Label("Concluir série \(sessao.serieAtual)", systemImage: "checkmark")
+            }
+            .buttonStyle(BotaoOuro())
         case .descansando:
             Button("Pular descanso", action: pular)
                 .buttonStyle(BotaoDeContorno())
@@ -149,8 +162,9 @@ struct ExercicioView: View {
     /// ficam em `AcoesDoExercicio.swift` para o arquivo não crescer.
 }
 
-/// Voltar (pergunta antes de sair), "Como fazer" e o menu `…` de desfazer.
+/// A barra de topo leve: voltar, o nome miúdo no meio, "Como fazer" e o "…".
 private struct BarraDoTopo: View {
+    let nome: String
     let aoVoltar: () -> Void
     let aoGuia: () -> Void
     let aoDesfazer: () -> Void
@@ -158,39 +172,36 @@ private struct BarraDoTopo: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            BotaoDeIcone(simbolo: "chevron.left", rotulo: "Voltar", acao: aoVoltar)
-            Spacer()
-            BotaoDeIcone(simbolo: "info.circle", rotulo: "Como fazer", acao: aoGuia)
+            Button(action: aoVoltar) {
+                Image(systemName: "chevron.left")
+            }
+            .buttonStyle(BotaoDeIcone())
+            .accessibilityLabel("Voltar")
+
+            Spacer(minLength: 8)
+            Text(nome)
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(Tema.textoSecundario)
+                .lineLimit(1)
+
+            Spacer(minLength: 8)
+            Button(action: aoGuia) {
+                Image(systemName: "info.circle")
+            }
+            .buttonStyle(BotaoDeIcone())
+            .accessibilityLabel("Como fazer")
             Menu {
                 Button("Desfazer última série", action: aoDesfazer)
                 Button("Recomeçar", role: .destructive, action: aoRecomecar)
             } label: {
                 Image(systemName: "ellipsis")
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(Tema.ouroClaro)
-                    .frame(width: 36, height: 36)
-                    .background(Color.white.opacity(0.07), in: Circle())
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(Tema.textoSecundario)
+                    .frame(width: 40, height: 40)
+                    .background(Tema.cartao, in: Circle())
+                    .overlay(Circle().stroke(Tema.linhaFina, lineWidth: Tema.tracoBorda))
             }
             .accessibilityLabel("Mais opções")
         }
-    }
-}
-
-/// O círculo de ícone pequeno do topo.
-private struct BotaoDeIcone: View {
-    let simbolo: String
-    let rotulo: String
-    let acao: () -> Void
-
-    var body: some View {
-        Button(action: acao) {
-            Image(systemName: simbolo)
-                .font(.body.weight(.semibold))
-                .foregroundStyle(Tema.ouroClaro)
-                .frame(width: 36, height: 36)
-                .background(Color.white.opacity(0.07), in: Circle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(rotulo)
     }
 }

@@ -1,17 +1,19 @@
 import SwiftUI
 import TreinoCore
 
-/// Os exercícios de um cartão (Peito, Pernas...): linhas em cartão, filtro por
-/// equipamento em chips roláveis e o ✓ dourado no que já foi feito hoje.
+/// Os exercícios de um cartão (Peito, Pernas...): título grande, filtro por
+/// equipamento em chips roláveis e linhas em cartão.
 ///
-/// Tocar numa linha abre a tela do exercício por cima da lista (tela cheia), e o
-/// ✓ aparece quando a pessoa conclui.
+/// É uma tela empilhada na rota da aba "Treinar" (o `InicioView` faz o
+/// `rota.append(grupo)`), então não tem `NavigationStack` próprio: o voltar é o
+/// botão do topo. O ✓ dourado sai na linha do exercício já feito hoje.
 struct ListaDoGrupoView: View {
     let grupo: GrupoDoApp
     let catalog: Catalogo
     let historico: HistoricoStore
     let preferencias: PreferenciasStore
 
+    @Environment(\.dismiss) private var voltar
     @State private var equipamento: Equipamento?
     @State private var exercicioAberto: Exercicio?
 
@@ -28,60 +30,64 @@ struct ListaDoGrupoView: View {
         return Equipamento.allCases.filter { usados.contains($0) }
     }
 
+    private var feitos: Set<String> { historico.feitosHojeIDs() }
+
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    CabecalhoDoGrupo(grupo: grupo, total: exercicios.count)
-                    FiltroDeEquipamentos(equipamentos: equipamentosDoGrupo, selecionado: $equipamento)
-                    ForEach(filtrados) { exercicio in
-                        Button {
-                            exercicioAberto = exercicio
-                        } label: {
-                            LinhaDeExercicio(exercicio: exercicio,
-                                             feito: historico.feitosHojeIDs().contains(exercicio.id))
-                        }
-                        .buttonStyle(.plain)
-                    }
-                    if filtrados.isEmpty {
-                        NadaNoFiltro()
-                    }
+        ScrollView {
+            VStack(alignment: .leading, spacing: Tema.grade * 2) {
+                Button {
+                    voltar()
+                } label: {
+                    Image(systemName: "chevron.left")
                 }
-                .padding(.horizontal)
-                .padding(.top, 8)
-                .padding(.bottom, 28)
+                .buttonStyle(BotaoDeIcone())
+                .accessibilityLabel("Voltar")
+                CabecalhoDoGrupo(grupo: grupo, total: exercicios.count)
+                FiltroDeEquipamentos(equipamentos: equipamentosDoGrupo, selecionado: $equipamento)
+                ForEach(filtrados) { exercicio in
+                    Button {
+                        exercicioAberto = exercicio
+                    } label: {
+                        LinhaDeExercicio(exercicio: exercicio, feito: feitos.contains(exercicio.id))
+                    }
+                    .buttonStyle(CartaoTocavel())
+                }
+                if filtrados.isEmpty {
+                    NadaNoFiltro()
+                }
             }
-            .fundoDeTela()
-            .toolbar(.hidden, for: .navigationBar)
-            .fullScreenCover(item: $exercicioAberto) { exercicio in
-                ExercicioView(exercicio: exercicio, historico: historico,
-                              preferencias: preferencias)
-            }
+            .padding(.horizontal, Tema.margem)
+            .padding(.top, 8)
+            .padding(.bottom, 28)
+        }
+        .fundoDeTela()
+        .toolbar(.hidden, for: .navigationBar)
+        .background(alignment: .top) { Brilho(opacidade: 0.08) }
+        .fullScreenCover(item: $exercicioAberto) { exercicio in
+            ExercicioView(exercicio: exercicio, historico: historico,
+                          preferencias: preferencias,
+                          sessao: ModoCaptura.sessao(),
+                          mostraRealizado: ModoCaptura.mostraRealizado)
         }
     }
 }
 
-/// Ícone colorido do grupo, nome e a contagem de exercícios.
+/// O quadradinho do grupo, o nome grande e a contagem.
 private struct CabecalhoDoGrupo: View {
     let grupo: GrupoDoApp
     let total: Int
 
     var body: some View {
-        let cor = GrupoVisual.corDoGrupo(grupo)
-        HStack(spacing: 12) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 14, style: .continuous).fill(cor.opacity(0.18))
-                Image(systemName: GrupoVisual.simbolo(grupo))
-                    .font(.system(size: 22, weight: .semibold))
-                    .foregroundStyle(cor)
-            }
-            .frame(width: 48, height: 48)
+        HStack(alignment: .center, spacing: 14) {
+            QuadradoDeIcone(simbolo: GrupoVisual.simbolo(grupo),
+                            cor: GrupoVisual.corDoGrupo(grupo), lado: 48, fonte: 22)
             VStack(alignment: .leading, spacing: 2) {
                 Text(grupo.nome)
-                    .font(.largeTitle.weight(.bold))
+                    .font(.system(size: 34, weight: .bold))
+                    .tracking(-0.6)
                     .foregroundStyle(Tema.texto)
                 Text(Formatacao.contagem(total, singular: "exercício", plural: "exercícios"))
-                    .font(.subheadline)
+                    .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(Tema.textoSecundario)
             }
             Spacer(minLength: 0)
@@ -115,12 +121,12 @@ private struct FiltroDeEquipamentos: View {
 /// Quando o filtro deixa a lista sem exercício.
 private struct NadaNoFiltro: View {
     var body: some View {
-        VStack(spacing: 6) {
+        VStack(spacing: 8) {
             Image(systemName: "slider.horizontal.3")
-                .font(.title)
-                .foregroundStyle(Tema.textoSecundario)
+                .font(.title2)
+                .foregroundStyle(Tema.textoTerciario)
             Text("Nada com esse filtro")
-                .font(.headline)
+                .font(.system(size: 17, weight: .semibold))
                 .foregroundStyle(Tema.texto)
             Text("Volte em Todos para ver o grupo inteiro.")
                 .font(.subheadline)

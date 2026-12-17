@@ -10,18 +10,31 @@ final class PerfilStore {
     private(set) var perfil: PerfilDoAluno
     /// Último problema de leitura ou gravação (nil quando está tudo certo).
     private(set) var erro: String?
-    private let disco: URL
+    /// `nil` no store de demonstração (que nunca toca o disco).
+    private let disco: URL?
+    /// Modo captura: nada é lido nem gravado em disco.
+    private let emMemoria: Bool
 
     init(pasta: URL? = nil) {
         let destino = pasta ?? PastasDoApp.criar("LibertyXTreino")
         disco = destino.appendingPathComponent("perfil.json")
+        emMemoria = false
         perfil = PerfilDoAluno()
         carregar()
+    }
+
+    /// O store de mentirinha do modo captura: o perfil vem pronto e nada vai
+    /// para o disco (nem o "Apagar perfil" grava).
+    init(demonstracao perfil: PerfilDoAluno) {
+        disco = nil
+        emMemoria = true
+        self.perfil = perfil
     }
 
     // MARK: - Leitura
 
     func carregar() {
+        guard !emMemoria, let disco else { return }
         guard FileManager.default.fileExists(atPath: disco.path) else {
             perfil = PerfilDoAluno()
             return
@@ -38,6 +51,7 @@ final class PerfilStore {
 
     /// Move o arquivo ilegível para `perfil.json.bak` (trocando um .bak antigo).
     private func guardarComoBackup() {
+        guard let disco else { return }
         let backup = disco.appendingPathExtension("bak")
         try? FileManager.default.removeItem(at: backup)
         do {
@@ -72,6 +86,7 @@ final class PerfilStore {
     // MARK: - Gravação
 
     func salvar() {
+        guard !emMemoria, let disco else { return }
         do {
             try perfil.codificar().write(to: disco, options: .atomic)
             erro = nil

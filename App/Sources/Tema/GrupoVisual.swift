@@ -1,25 +1,28 @@
 import SwiftUI
 import TreinoCore
 
-/// Cor e SF Symbol de cada cartão de grupo. Tons quentes e frios que casam com
-/// o ouro; um símbolo por cartão (todos existem no iOS 17).
+/// Cor e SF Symbol de cada cartão de grupo.
+///
+/// Na tarefa 016 as cores ficaram **dessaturadas** (tons terrosos e frios suaves):
+/// o ouro é a única cor de destaque do app, então os grupos só precisam se
+/// distinguir no ícone. Nenhuma cor daqui aparece em fundo grande nem em texto.
 ///
 /// `corDoGrupo` leva o sufixo porque `cor(_:)` já é a função global do hex: com o
 /// mesmo nome a chamada de dentro virava recursão (Int → GrupoDoApp).
 enum GrupoVisual {
     static func corDoGrupo(_ grupo: GrupoDoApp) -> Color {
         switch grupo {
-        case .peito: return cor(0xE0603F)         // terracota
-        case .costas: return cor(0x2E9AB0)        // petróleo
-        case .ombros: return cor(0x6C9BE0)        // azul
-        case .biceps: return cor(0xC85B94)        // magenta
-        case .triceps: return cor(0xE8823C)       // laranja
-        case .pernas: return cor(0x3FA97F)        // verde
-        case .gluteos: return cor(0xD14E63)       // rosa
-        case .panturrilhas: return cor(0x93A94E)  // oliva
-        case .abdomen: return cor(0x6E86E8)       // índigo
-        case .bracos: return cor(0xA56FE0)        // roxo
-        case .corpoInteiro: return cor(0xE8C55A)  // ouro claro
+        case .peito: return cor(0xB87A63)         // terracota
+        case .costas: return cor(0x6E93A0)        // petróleo
+        case .ombros: return cor(0x7C90AE)        // azul
+        case .biceps: return cor(0xA97E97)        // rosa
+        case .triceps: return cor(0xC09163)       // âmbar
+        case .pernas: return cor(0x7CA089)        // verde
+        case .gluteos: return cor(0xB08488)       // rosé
+        case .panturrilhas: return cor(0x93A07E)  // oliva
+        case .abdomen: return cor(0x8391BE)       // índigo
+        case .bracos: return cor(0x9186AE)        // roxo
+        case .corpoInteiro: return cor(0xC9B184)  // areia
         }
     }
 

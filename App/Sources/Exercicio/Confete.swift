@@ -3,8 +3,8 @@ import SwiftUI
 /// Confete simples do "Exercício realizado": partículas de ouro e bege que saem
 /// do centro e caem em ~1,5 s. Desenhado com `Canvas` — nenhuma imagem.
 struct Confete: View {
-    private static let duracao: TimeInterval = 1.5
-    private static let totalDeParticulas = 34
+    private static let duracao: TimeInterval = 1.6
+    private static let totalDeParticulas = 20
 
     /// Quando o confete nasceu (o `Canvas` conta a partir daqui).
     private let inicio = Date()

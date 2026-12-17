@@ -13,18 +13,31 @@ final class ConversasStore {
     private(set) var arquivo: ArquivoDeConversas
     /// Último problema de leitura ou gravação (nil quando está tudo certo).
     private(set) var erro: String?
-    private let disco: URL
+    /// `nil` no store de demonstração (que nunca toca o disco).
+    private let disco: URL?
+    /// Modo captura: nada é lido nem gravado em disco.
+    private let emMemoria: Bool
 
     init(pasta: URL? = nil) {
         let destino = pasta ?? PastasDoApp.criar("LibertyXTreino")
         disco = destino.appendingPathComponent("conversas.json")
+        emMemoria = false
         arquivo = ArquivoDeConversas()
         carregar()
+    }
+
+    /// O store de mentirinha do modo captura: as conversas vêm prontas e nada
+    /// vai para o disco (nem o streaming grava).
+    init(demonstracao arquivo: ArquivoDeConversas) {
+        disco = nil
+        emMemoria = true
+        self.arquivo = arquivo
     }
 
     // MARK: - Leitura
 
     func carregar() {
+        guard !emMemoria, let disco else { return }
         guard FileManager.default.fileExists(atPath: disco.path) else {
             arquivo = ArquivoDeConversas()
             return
@@ -41,6 +54,7 @@ final class ConversasStore {
 
     /// Move o arquivo ilegível para `conversas.json.bak` (trocando um .bak antigo).
     private func guardarComoBackup() {
+        guard let disco else { return }
         let backup = disco.appendingPathExtension("bak")
         try? FileManager.default.removeItem(at: backup)
         do {
@@ -87,6 +101,7 @@ final class ConversasStore {
     // MARK: - Gravação
 
     func salvar() {
+        guard !emMemoria, let disco else { return }
         do {
             try arquivo.codificar().write(to: disco, options: .atomic)
             erro = nil

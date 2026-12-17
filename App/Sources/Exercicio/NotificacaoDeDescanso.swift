@@ -9,12 +9,15 @@ enum NotificacaoDeDescanso {
     private static let identificador = "libertyx.descanso"
 
     /// Pede permissão na primeira vez (o sistema ignora nas vezes seguintes).
+    /// No modo captura nada é pedido: a captura não pode abrir o alerta do sistema.
     static func pedirPermissao() {
+        guard !ModoCaptura.estaLigado else { return }
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
     }
 
     /// "Descanso acabou — hora da série 3 de 4" quando o descanso chega ao fim.
     static func agendar(fimDoDescanso: Date, serie: Int, total: Int) {
+        guard !ModoCaptura.estaLigado else { return }
         let segundos = fimDoDescanso.timeIntervalSinceNow
         guard segundos > 0 else { return }
 

@@ -24,9 +24,27 @@ enum Formatacao {
         return texto.prefix(1).uppercased() + texto.dropFirst()
     }
 
+    /// A data do cabeçalho do Início, curta e em caixa alta: "QUINTA, 18 DEZ"
+    /// (o `Versalete` já deixa em maiúscula; aqui sai sem o "de").
+    static func dataCurta(_ dia: Date) -> String {
+        return formatadorCurto.string(from: dia) ?? data(dia)
+    }
+
+    /// "Bom dia, Mauricio"; sem nome, só "Bom dia".
+    static func saudacaoComNome(_ nome: String?, em agora: Date = Date()) -> String {
+        guard let nome, !nome.isEmpty else { return saudacao(em: agora) }
+        return "\(saudacao(em: agora)), \(nome)"
+    }
+
     /// Hora curta: "14:32".
     static func hora(_ dia: Date) -> String {
         return dia.formatted(.dateTime.hour().minute().locale(local))
+    }
+
+    /// A letra de um dia na semana do Início: "S", "T", "Q", "Q", "S", "S", "D".
+    static func letraDoDia(_ dia: Date, calendario: Calendar = Calendar.current) -> String {
+        let texto = dia.formatted(.dateTime.weekday(.narrow).locale(local))
+        return texto.uppercased()
     }
 
     /// Cabeçalho do dia no histórico: "Hoje", "Ontem" ou "17 de dez. de 2026".
@@ -116,6 +134,15 @@ enum Formatacao {
     static func volume(_ series: [SerieFeita]) -> Double {
         return series.reduce(0) { $0 + ($1.volume ?? 0) }
     }
+
+    /// "qui., 18 dez" → o `Versalete` passa para "QUI., 18 DEZ"; o "qui" inteiro
+    /// vem de `.wide`, sem vírgula.
+    private static let formatadorCurto: DateFormatter = {
+        let formatador = DateFormatter()
+        formatador.locale = Locale(identifier: "pt_BR")
+        formatador.dateFormat = "EEEE, dd MMM"
+        return formatador
+    }()
 
     private static let formatadorNumeros: NumberFormatter = {
         let formatador = NumberFormatter()

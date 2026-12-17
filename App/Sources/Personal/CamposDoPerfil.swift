@@ -4,21 +4,19 @@ import TreinoCore
 /// As peças do formulário do perfil: seções, campos e as opções dos Pickers.
 /// Ficam aqui para o `PerfilView` (e o convite da 1ª vez) usar sem repetir código.
 
-/// Uma seção do formulário: título dourado pequeno e os campos embaixo.
+/// Uma seção do formulário: o título em versalete e os campos dentro de um cartão.
 struct Secao<Conteudo: View>: View {
     let titulo: String
     @ViewBuilder let conteudo: () -> Conteudo
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(titulo)
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(Tema.ouro)
+        VStack(alignment: .leading, spacing: Tema.grade * 2) {
+            Versalete(texto: titulo, ouro: true)
             conteudo()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
-        .cartao()
+        .padding(Tema.grade * 2)
+        .cartaoLX()
     }
 }
 
@@ -30,7 +28,7 @@ struct Campo<Conteudo: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(rotulo)
-                .font(.caption2)
+                .font(.system(size: 12, weight: .medium))
                 .foregroundStyle(Tema.textoSecundario)
             conteudo()
         }
@@ -44,10 +42,14 @@ struct LinhaDeInfo: View {
 
     var body: some View {
         HStack {
-            Text(rotulo).font(.caption).foregroundStyle(Tema.textoSecundario)
+            Text(rotulo).font(.system(size: 13)).foregroundStyle(Tema.textoSecundario)
             Spacer()
-            Text(valor).font(.subheadline.weight(.semibold)).foregroundStyle(Tema.ouro).numero()
+            Text(valor)
+                .font(.system(size: 15, weight: .semibold, design: .rounded))
+                .foregroundStyle(Tema.ouroClaro)
+                .numero()
         }
+        .padding(.top, Tema.grade)
     }
 }
 
@@ -81,7 +83,7 @@ func nomeDo(_ objetivo: ObjetivoDoAluno) -> String {
 }
 
 extension View {
-    /// A cápsula dos campos do formulário: fundo escuro e borda de ouro.
+    /// A cápsula dos campos do formulário: fundo escuro e hairline.
     func campo() -> some View {
         modifier(CampoDoFormulario())
     }
@@ -90,13 +92,14 @@ extension View {
 private struct CampoDoFormulario: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .font(.subheadline)
+            .font(.system(size: 15))
             .foregroundStyle(Tema.texto)
-            .tint(Tema.acento)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 9)
-            .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .stroke(Tema.borda, lineWidth: 1))
+            .tint(Tema.ouro)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 11)
+            .background(Tema.cartaoElevado,
+                        in: RoundedRectangle(cornerRadius: Tema.cantoPequeno, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: Tema.cantoPequeno, style: .continuous)
+                .stroke(Tema.linhaFina, lineWidth: Tema.tracoBorda))
     }
 }
