@@ -22,8 +22,9 @@ enum AvatarCena {
         let material = SCNMaterial()
         material.diffuse.contents = cor
         material.lightingModel = .physicallyBased
-        material.roughness = 0.55
-        material.metalness = 0.05
+        // `roughness`/`metalness` sao SCNMaterialProperty: o numero vai em `.contents`.
+        material.roughness.contents = 0.55
+        material.metalness.contents = 0.05
         return material
     }
 

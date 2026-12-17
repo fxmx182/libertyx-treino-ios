@@ -13,7 +13,7 @@ struct HumanoCena: UIViewRepresentable {
     let velocidade: Double
     let lado: Bool
 
-    func makeCoordinator() -> CoordenadorHumano { CoordenadorHumano() }
+    func makeCoordinator() -> CoordenadorHumano { CoordenadorHumano(animacao: animacao) }
 
     func makeUIView(context: Context) -> SCNView {
         let view = SCNView()
@@ -24,8 +24,7 @@ struct HumanoCena: UIViewRepresentable {
         view.rendersContinuously = true
         view.antialiasingMode = .multisampling4X
         context.coordinator.scnView = view
-        context.coordinator.montar(cena: cena, humano: humano, exercicio: exercicio,
-                                   animacao: animacao)
+        context.coordinator.montar(cena: cena, humano: humano, exercicio: exercicio)
         return view
     }
 
@@ -58,8 +57,13 @@ final class CoordenadorHumano: NSObject, SCNSceneRendererDelegate {
     var velocidade = 1.0
     var lado = false
 
-    func montar(cena: SCNScene, humano: SCNScene, exercicio: Exercicio,
-                animacao: AnimacaoEsqueletal) {
+    /// A animacao vem da vista (ela e a dona do `.dae` e do JSON).
+    init(animacao: AnimacaoEsqueletal) {
+        self.animacao = animacao
+        super.init()
+    }
+
+    func montar(cena: SCNScene, humano: SCNScene, exercicio: Exercicio) {
         for no in humano.rootNode.childNodes {
             cena.rootNode.addChildNode(no)
         }

@@ -30,7 +30,7 @@ enum HumanoObjetos {
             if let posicao = objeto.posicao { no.position = posicao.scn }
             return
         }
-        let meio = pontos.reduce(SIMD3<Float>(0, 0, 0), +) / Float(pontos.count)
+        let meio = pontos.reduce(SIMD3<Float>(0, 0, 0)) { $0 + $1 } / Float(pontos.count)
         no.simdPosition = meio
         if pontos.count == 2 {
             AvatarGeometria.orientarEixo(no, pontos[0] - pontos[1])

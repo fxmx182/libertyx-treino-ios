@@ -20,6 +20,8 @@ targets:
       - App/Sources
     resources:
       - App/Resources/Avatar.scnassets
+      # Ícone do app (o ASSETCATALOG_COMPILER_APPICON_NAME abaixo aponta para ele).
+      - App/Resources/Assets.xcassets
       # Pasta dos 16 JSON de animação: chega ao app como `Animacoes/` no bundle.
       - path: App/Resources/Animacoes
         type: folder
@@ -35,5 +37,10 @@ targets:
         PRODUCT_NAME: LibertyXTreino
         INFOPLIST_FILE: App/Info.plist
         GENERATE_INFOPLIST_FILE: NO
-        TARGETED_DEVICE_FAMILY: "1,2"
+        # Só iPhone: iPad exigiria as quatro orientações no Info.plist.
+        TARGETED_DEVICE_FAMILY: "1"
         IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # O CI troca o número do build; a versão aparece no Info.plist.
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
