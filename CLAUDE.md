@@ -23,6 +23,7 @@ Cada trabalho chega como um arquivo em `tarefas/`. Faça só o que a tarefa pede
 
 ## Estrutura
 
+- `servidor/` — servidor do chat Personal IA (Node 22, sem dependências).
 - `Core/` — pacote Swift `TreinoCore`: modelos, cálculos e o esqueleto do
   avatar. Não pode importar UIKit/SwiftUI/SceneKit (roda testes no Linux).
   Testes em `Core/Tests/TreinoCoreTests/` com XCTest.
@@ -43,6 +44,7 @@ código). Para listar arquivos: `find Core App Dados ferramentas tarefas -type f
 - `ferramentas/blender.sh script.py args` — Blender 4.2 sem janela (avatar humano).
 - `ferramentas/quadros.sh Dados/exercicios/x.json 48` — posições das juntas por
   quadro em `.cache-avatar/quadros/<id>.json`.
+- `ferramentas/testar-servidor.sh` — testes do servidor do chat (`servidor/`, Node 22).
 - `ferramentas/acentuar.py` — mostra palavras sem acento nos JSON de exercícios
   (`--gravar` corrige). Todo texto do app e dos dados é pt-BR COM acento.
 - `externos/` é só leitura (Blender e recursos baixados); não liste a pasta toda.
