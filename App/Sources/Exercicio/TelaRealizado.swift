@@ -19,18 +19,24 @@ struct TelaRealizado: View {
             Tema.fundo.ignoresSafeArea()
             ExplosaoDourada()
             Confete()
-            VStack(spacing: 24) {
+            VStack(spacing: 0) {
+                // O bloco medalha+título+grade centralizado na altura; os botões
+                // embaixo ("Mais uma série" como texto, abaixo do "Concluir").
                 Spacer(minLength: 0)
-                Medalha(entrando: entrada)
-                Cabecalho(nome: exercicio.nome)
-                GradeDeNumeros(resumo: resumo, ehTempo: exercicio.tipo == .tempo)
-                Spacer(minLength: 0)
-                Button("Concluir", action: concluir)
-                    .buttonStyle(BotaoOuro())
-                    .accessibilityLabel("Concluir e voltar para a lista")
-                if podeMaisUmaSerie {
-                    Button("Mais uma série", action: maisUmaSerie)
-                        .buttonStyle(BotaoDeTexto())
+                VStack(spacing: 24) {
+                    Medalha(entrando: entrada)
+                    Cabecalho(nome: exercicio.nome)
+                    GradeDeNumeros(resumo: resumo, ehTempo: exercicio.tipo == .tempo)
+                }
+                Spacer(minLength: 24)
+                VStack(spacing: 12) {
+                    Button("Concluir", action: concluir)
+                        .buttonStyle(BotaoOuro())
+                        .accessibilityLabel("Concluir e voltar para a lista")
+                    if podeMaisUmaSerie {
+                        Button("Mais uma série", action: maisUmaSerie)
+                            .buttonStyle(BotaoDeTexto())
+                    }
                 }
             }
             .padding(.horizontal, Tema.margem)

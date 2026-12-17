@@ -82,10 +82,13 @@ final class ConversaTests: XCTestCase {
         XCTAssertEqual(conversa.previa, "Oi!")
     }
 
-    func testPreviaPulaQuebraDeLinha() {
+    func testPreviaLimpaMarkdownEEJuntaLinhas() {
         var conversa = Conversa()
         conversa.acrescentar(mensagem(.personal, "- Serie 1\n- Serie 2"))
-        XCTAssertEqual(conversa.previa, "- Serie 1 - Serie 2")
+        XCTAssertEqual(conversa.previa, "Serie 1 · Serie 2")
+
+        conversa.acrescentar(mensagem(.personal, "**Treino de peito**\n\n- Supino"))
+        XCTAssertEqual(conversa.previa, "Treino de peito · Supino")
     }
 
     func testConversaCodificaEVoltaIgual() throws {

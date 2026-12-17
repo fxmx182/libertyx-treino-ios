@@ -28,10 +28,14 @@ enum DadosDeDemonstracao {
         return sessao
     }
 
-    /// 1 de 4 séries feitas, já de volta à série (o anel mostra "SÉRIE 2 de 4").
+    /// 1 de 4 séries feitas, já de volta à série (o anel mostra "SÉRIE 2 de 4",
+    /// o botão "Concluir série 2"): a série 1 saiu há 5 min — bem mais que o
+    /// descanso de 60 s — e o tique devolveu a série.
     static func sessaoEmSerie(em agora: Date) -> SessaoDeExercicio {
-        var sessao = sessaoEmDescanso(em: agora)
-        // O descanso acabou no instante atual: o tique devolve a série.
+        var sessao = sessaoBase(em: agora)
+        sessao.concluirSerie(repeticoes: repeticoes, peso: peso,
+                             em: agora.addingTimeInterval(-300))
+        // O descanso já terminou: o `atualizar` volta para a série.
         sessao.atualizar(em: agora)
         return sessao
     }
@@ -43,9 +47,12 @@ enum DadosDeDemonstracao {
                                        descanso: 60,
                                        inicio: agora.addingTimeInterval(-372))
         // Uma série a cada 93 s: a última fecha em `agora`, e 372 s = 6:12.
+        // Entre uma série e a próxima o descanso é pulado (senão o
+        // `concluirSerie` seguinte seria um nada na fase `.descansando`).
         for passo in stride(from: 3, through: 0, by: -1) {
-            sessao.concluirSerie(repeticoes: repeticoes, peso: peso,
-                                 em: agora.addingTimeInterval(TimeInterval(-93 * passo)))
+            let momento = agora.addingTimeInterval(TimeInterval(-93 * passo))
+            sessao.concluirSerie(repeticoes: repeticoes, peso: peso, em: momento)
+            if passo > 0 { sessao.pularDescanso(em: momento) }
         }
         return sessao
     }
@@ -118,8 +125,25 @@ enum DadosDeDemonstracao {
                              alimentacao: "Almoço no escritório nas tardes de treino")
     }
 
-    /// A lista da aba Personal: 3 conversas.
+    /// A lista da aba Personal: 3 conversas. O arquivo é construído uma vez só:
+    /// o chat da tela `conversa` precisa achar a MESMA conversa do store (os `id`
+    /// de mentirinha são aleatórios, então construir duas vezes daria outro `id`
+    /// e o chat abriria vazio).
+    private static var cacheDeConversas: ArquivoDeConversas?
+
     static func conversas(em agora: Date) -> ArquivoDeConversas {
+        if let cacheDeConversas { return cacheDeConversas }
+        let construido = construirConversas(em: agora)
+        cacheDeConversas = construido
+        return construido
+    }
+
+    /// A conversa que o chat abre na tela `conversa` (a mais recente do arquivo).
+    static func conversaAberta(em agora: Date) -> Conversa {
+        return conversas(em: agora).conversas[0]
+    }
+
+    private static func construirConversas(em agora: Date) -> ArquivoDeConversas {
         let primeira = conversaDePeito(em: agora)
         let segunda = conversaDeNutricao(em: agora)
         var terceira = Conversa(criadaEm: agora.addingTimeInterval(-86_400 * 4),

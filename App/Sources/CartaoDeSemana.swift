@@ -1,12 +1,12 @@
-import Charts
 import SwiftUI
 import TreinoCore
 
 /// O cartão "Sua semana" do Início: sete barras (uma por dia), a sequência de
 /// dias seguidos e três números embaixo.
 ///
-/// Os dias treinados são ouro; os vazios, branco 7 %. Hoje é a letra dourada em
-///baixo. O eixo fica desligado (`.hidden`) — os números vêm dos cartões de baixo.
+/// Barrinha de verdade, não `Chart`: o dia treinado é ouro (largura 14, cantos 7,
+/// altura proporcional às séries); o dia de folga é a barrinha de 6 pt na cor da
+/// linha fina. Hoje é o rótulo em ouro; os rótulos têm três letras ("SEG", "TER"…).
 struct CartaoDeSemana: View {
     let historico: HistoricoStore
 
@@ -70,15 +70,44 @@ struct CartaoDeSemana: View {
     }
 
     private var grafico: some View {
-        Chart(dias) { dia in
-            BarMark(x: .value("Dia", dia.dia), y: .value("Séries", dia.series))
-                .foregroundStyle(dia.treinou ? AnyShapeStyle(Tema.degradeOuro) : AnyShapeStyle(Color.white.opacity(0.07)))
-                .cornerRadius(5)
+        let maior = max(1, dias.map(\.series).max() ?? 1)
+        return HStack(alignment: .bottom, spacing: 6) {
+            ForEach(dias) { dia in
+                BarraDoDia(series: dia.series, maior: maior)
+                    .frame(maxWidth: .infinity)
+            }
         }
-        .chartXAxis(.hidden)
-        .chartYAxis(.hidden)
-        .chartLegend(.hidden)
         .frame(height: 76)
+    }
+}
+
+/// A barrinha de um dia: ouro proporcional às séries (largura 14, cantos 7) ou,
+/// na folga, a barrinha de 6 pt na cor da linha fina.
+private struct BarraDoDia: View {
+    let series: Int
+    let maior: Int
+
+    private var treinou: Bool { series > 0 }
+
+    private var altura: CGFloat {
+        let fracao = CGFloat(series) / CGFloat(maior)
+        return 20 + fracao * 56
+    }
+
+    var body: some View {
+        Group {
+            if treinou {
+                RoundedRectangle(cornerRadius: 7, style: .continuous)
+                    .fill(Tema.degradeOuro)
+                    .frame(width: 14, height: altura)
+            } else {
+                RoundedRectangle(cornerRadius: 3, style: .continuous)
+                    .fill(Tema.linhaFina)
+                    .frame(width: 14, height: 6)
+            }
+        }
+        .frame(maxHeight: .infinity, alignment: .bottom)
+        .accessibilityHidden(true)
     }
 }
 

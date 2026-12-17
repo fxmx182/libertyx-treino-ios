@@ -97,12 +97,15 @@ private struct CabecalhoDoPersonal: View {
                     .font(.system(size: 24, weight: .bold))
                     .tracking(-0.5)
                     .foregroundStyle(Tema.texto)
-                Text("Treino e nutrição")
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.85)
+                Text("Treino e nutrição · \(Formatacao.contagem(total, singular: "conversa", plural: "conversas"))")
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(Tema.textoSecundario)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.85)
             }
             Spacer(minLength: 8)
-            Versalete(texto: Formatacao.contagem(total, singular: "conversa", plural: "conversas"))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

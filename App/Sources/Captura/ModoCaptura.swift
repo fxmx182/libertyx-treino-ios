@@ -93,10 +93,11 @@ enum ModoCaptura {
 
     // MARK: - O que as outras abas abrem
 
-    /// A conversa já aberta no chat (na tela `conversa`).
+    /// A conversa já aberta no chat (na tela `conversa`): a mesma do store de
+    /// mentirinha, senão o `id` não casa e o chat abre vazio.
     static var conversaDaCaptura: UUID? {
         guard tela() == .conversa else { return nil }
-        return DadosDeDemonstracao.conversaDePeito(em: Date()).id
+        return DadosDeDemonstracao.conversaAberta(em: Date()).id
     }
 
     /// O perfil aberto direto (na tela `perfil`).

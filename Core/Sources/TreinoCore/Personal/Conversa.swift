@@ -39,9 +39,10 @@ public struct Conversa: Codable, Identifiable, Equatable {
     /// A última mensagem (nil na conversa vazia).
     public var ultimaMensagem: MensagemDoChat? { mensagens.last }
 
-    /// Prévia para a lista: o texto da última mensagem, numa linha só.
+    /// Prévia para a lista: o texto da última mensagem em texto simples
+    /// (markdown limpo, numa linha só — `TextoSimples.deMarkdown`).
     public var previa: String? {
-        ultimaMensagem?.textoLimpo?.replacingOccurrences(of: "\n", with: " ")
+        ultimaMensagem?.textoLimpo.map(TextoSimples.deMarkdown)
     }
 
     /// Título da conversa a partir de uma mensagem da pessoa: no máximo 40

@@ -41,10 +41,11 @@ enum Formatacao {
         return dia.formatted(.dateTime.hour().minute().locale(local))
     }
 
-    /// A letra de um dia na semana do Início: "S", "T", "Q", "Q", "S", "S", "D".
+    /// O rótulo de um dia na semana do Início: três letras, "SEG", "TER", "QUA",
+    /// "QUI", "SEX", "SÁB", "DOM" (a inicial seca dá "S S D S", sem sentido).
     static func letraDoDia(_ dia: Date, calendario: Calendar = Calendar.current) -> String {
-        let texto = dia.formatted(.dateTime.weekday(.narrow).locale(local))
-        return texto.uppercased()
+        let texto = dia.formatted(.dateTime.weekday(.wide).locale(local))
+        return String(texto.prefix(3)).uppercased()
     }
 
     /// Cabeçalho do dia no histórico: "Hoje", "Ontem" ou "17 de dez. de 2026".
@@ -179,7 +180,14 @@ enum Formatacao {
     }()
 }
 
-/// O nível do exercício em pt-BR com a primeira letra maiúscula.
+/// O nível do exercício em pt-BR, com acento certo: "Iniciante",
+/// "Intermediário", "Avançado" (o `rawValue` sem acento não vai para a tela).
 extension Nivel {
-    var nome: String { rawValue.capitalized }
+    var nome: String {
+        switch self {
+        case .iniciante: return "Iniciante"
+        case .intermediario: return "Intermediário"
+        case .avancado: return "Avançado"
+        }
+    }
 }

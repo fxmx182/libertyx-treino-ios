@@ -65,7 +65,8 @@ private struct Conteudo: View {
     }
 }
 
-/// O mês no topo: o nome em versalete, o título grande e três números.
+/// O topo do histórico: o mês em versalete e o título, SEM cartão (o fundo
+/// atrás do cabeçalho saía cortado); só os três números ficam num cartão próprio.
 private struct ResumoDoMes: View {
     let dias: Int
     let registros: [RegistroDeExercicio]
@@ -87,8 +88,9 @@ private struct ResumoDoMes: View {
                 ColunaDoMes(rotulo: "Volume", valor: Formatacao.quilos(volume))
             }
             .padding(.top, 2)
+            .padding(Tema.grade * 2)
+            .cartaoLX()
         }
-        .cartaoLX()
     }
 
     private struct ColunaDoMes: View {
