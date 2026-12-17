@@ -1,0 +1,35 @@
+{
+  "id": "landmine-press",
+  "nome": "Desenvolvimento unilateral na barra (landmine press)",
+  "musculosPrimarios": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "triceps",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "barra",
+    "halter"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Prenda uma extremidade da barra no canto e encaixe a alça ou o halter na outra.",
+    "Segure a ponta com uma mão, na altura do ombro, em pé e na diagonal.",
+    "Empurre na diagonal para cima até quase estender o braço.",
+    "Desça controlado até a altura do ombro e troque de lado."
+  ],
+  "dicas": [
+    "O arco da barra segue o ombro e poupa a articulação.",
+    "Aperte o abdômen para não inclinar o tronco.",
+    "Troque de lado no fim de cada série."
+  ],
+  "errosComuns": [
+    "Inclinar o tronco para o lado para empurrar.",
+    "Empurrar reto para frente, contra o arco.",
+    "Carga pesada demais e perder o controle."
+  ],
+  "respiracao": "Inspire descendo e expire empurrando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

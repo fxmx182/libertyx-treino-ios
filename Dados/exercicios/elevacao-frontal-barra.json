@@ -1,0 +1,33 @@
+{
+  "id": "elevacao-frontal-barra",
+  "nome": "Elevação frontal com barra",
+  "musculosPrimarios": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "trapezio"
+  ],
+  "equipamentos": [
+    "barra"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique em pé com a barra na frente das coxas, pegada pronada na largura dos ombros.",
+    "Mantenha os cotovelos quase retos e o tronco ereto.",
+    "Suba a barra até a linha do ombro.",
+    "Desça controlado até perto das coxas."
+  ],
+  "dicas": [
+    "Um halter no lugar da barra deixa o movimento mais confortável.",
+    "Não use peso alto: a amplitude vale mais.",
+    "Escápulas paradas, sem elevar os ombros."
+  ],
+  "errosComuns": [
+    "Impulsionar com o quadril e a lombar.",
+    "Subir acima do ombro e estressar a articulação.",
+    "Cotovelo dobrando e virar rosca."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

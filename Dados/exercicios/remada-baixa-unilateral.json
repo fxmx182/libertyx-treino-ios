@@ -1,0 +1,34 @@
+{
+  "id": "remada-baixa-unilateral",
+  "nome": "Remada baixa unilateral na polia",
+  "musculosPrimarios": [
+    "costas"
+  ],
+  "musculosSecundarios": [
+    "biceps",
+    "obliquos"
+  ],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente de frente para a polia baixa com a alça na mão, tronco ereto.",
+    "Flexione os joelhos e mantenha a coluna neutra.",
+    "Puxe a alça até o lado do quadril, cotovelo rente ao corpo.",
+    "Volte devagar até alongar a dorsais."
+  ],
+  "dicas": [
+    "Trabalha um lado de cada vez e corrige assimetria.",
+    "Tronco parado: nada de puxar com o braço do ombro.",
+    "Ótimo para sentir a contração da dorsais."
+  ],
+  "errosComuns": [
+    "Inclinar o tronco para trás a cada repetição.",
+    "Abrir o cotovelo para fora.",
+    "Carga pesada girando o tronco."
+  ],
+  "respiracao": "Inspire voltando e expire puxando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

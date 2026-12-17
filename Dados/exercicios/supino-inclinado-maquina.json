@@ -1,0 +1,34 @@
+{
+  "id": "supino-inclinado-maquina",
+  "nome": "Supino inclinado na máquina",
+  "musculosPrimarios": [
+    "peito"
+  ],
+  "musculosSecundarios": [
+    "ombros",
+    "triceps"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Ajuste o assento para as alças ficarem na altura da clavícula.",
+    "Sente com a coluna apoiada no encosto inclinado e pegue as alças.",
+    "Empurre na diagonal para cima, seguindo o trilho da máquina.",
+    "Volte controlado até alongar a parte alta do peito."
+  ],
+  "dicas": [
+    "Foca a porção clavicular do peito.",
+    "Mantenha o punho neutro e a escápula apoiada.",
+    "Amplitude completa vale mais que carga alta."
+  ],
+  "errosComuns": [
+    "Empregar ombro na frente e tirar o peito do trabalho.",
+    "Cotar o cotovelo muito aberto.",
+    "Fazer o movimento curto, sem alongar embaixo."
+  ],
+  "respiracao": "Inspire voltando e expire empurrando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

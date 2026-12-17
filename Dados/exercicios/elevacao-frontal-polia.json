@@ -1,0 +1,33 @@
+{
+  "id": "elevacao-frontal-polia",
+  "nome": "Elevação frontal na polia",
+  "musculosPrimarios": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "abdomen"
+  ],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Pegue a barra reta na polia baixa com as palmas para baixo.",
+    "Fique em pé, na polia baixa, com os braços estendidos à frente.",
+    "Suba a barra até a linha do ombro, sem passar disso.",
+    "Desça controlado até o braço quase estender."
+  ],
+  "dicas": [
+    "A polia mantém a tensão embaixo, onde o halter não tem.",
+    "Cotovelo quase reto, movimento só do ombro.",
+    "Carga leve, foco na porção frontal do ombro."
+  ],
+  "errosComuns": [
+    "Balançar o tronco para subir a barra.",
+    "Passar da linha do ombro e beliscar.",
+    "Carga pesada com ombro estressado."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

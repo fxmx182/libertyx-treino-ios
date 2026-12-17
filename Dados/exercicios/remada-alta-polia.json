@@ -1,0 +1,33 @@
+{
+  "id": "remada-alta-polia",
+  "nome": "Remada alta na polia",
+  "musculosPrimarios": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "trapezio"
+  ],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Pegue a barra reta na polia baixa com as palmas para baixo, pegada na largura dos ombros.",
+    "Fique de frente para a polia, tronco ereto.",
+    "Suba a barra até a linha do ombro, cotovelos mais altos que as mãos.",
+    "Desça devagar até a polia baixa."
+  ],
+  "dicas": [
+    "A polia dá tensão constante e é mais gentil com o ombro.",
+    "Um halter em cada mão corrige a assimetria.",
+    "Carga leve: aqui a técnica manda mais que o peso."
+  ],
+  "errosComuns": [
+    "Encolher os ombros e trabalhar o trapézio.",
+    "Balançar o tronco para levar a barra.",
+    "Descida solta, deixando a polia puxar."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "rosca-scott-maquina",
+  "nome": "Rosca Scott na máquina",
+  "musculosPrimarios": [
+    "biceps"
+  ],
+  "musculosSecundarios": [
+    "antebraco"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Ajuste o banco Scott para o seu tamanho e apoie bem o braço.",
+    "Pegue a alça ou a barra da máquina com o cotovelo apoiado.",
+    "Flexione o cotovelo subindo a carga até perto da linha do ombro.",
+    "Volte devagar até o braço quase estender."
+  ],
+  "dicas": [
+    "A máquina mantém a tensão e permite séries até a falha com segurança.",
+    "Costas apoiadas no encosto, sem levantar o tronco.",
+    "Ótima para terminar o treino de bíceps."
+  ],
+  "errosComuns": [
+    "Levantar o quadril do banco e roubar.",
+    "Movimentar o cotovelo na subida.",
+    "Soltar a carga na descida."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

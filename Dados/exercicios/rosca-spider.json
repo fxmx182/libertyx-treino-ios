@@ -1,0 +1,34 @@
+{
+  "id": "rosca-spider",
+  "nome": "Rosca spider (no banco inclinado)",
+  "musculosPrimarios": [
+    "biceps"
+  ],
+  "musculosSecundarios": [
+    "antebraco"
+  ],
+  "equipamentos": [
+    "barra",
+    "banco"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Deite de peito no banco inclinado, segurando a barra com as mãos penduradas.",
+    "Deixe os braços pender, com o bíceps alongado.",
+    "Suba os braços até uns 90 graus, sem tirar o ombro do banco.",
+    "Desça controlado até a descida completa."
+  ],
+  "dicas": [
+    "Deitado, você não pode roubar com o tronco.",
+    "Foco na parte alta do bíceps, com tensão constante.",
+    "Carga leve: a posição difícil já limita o peso."
+  ],
+  "errosComuns": [
+    "Levantar o tronco do banco para ajudar.",
+    "Fazer o movimento curto, sem descer.",
+    "Usar barra pesada e beliscar o ombro."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

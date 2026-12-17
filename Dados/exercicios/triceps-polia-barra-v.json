@@ -1,0 +1,33 @@
+{
+  "id": "triceps-polia-barra-v",
+  "nome": "Tríceps na polia com barra V",
+  "musculosPrimarios": [
+    "triceps"
+  ],
+  "musculosSecundarios": [
+    "antebraco"
+  ],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Pegue a barra V na polia alta, palmas para baixo.",
+    "Fique em pé, tronco ereto e cotovelos colados ao corpo.",
+    "Empurre a barra para baixo estendendo os cotovelos.",
+    "Volte devagar até a barra na altura do ombro."
+  ],
+  "dicas": [
+    "A barra V é um meio-termo entre a barra reta e a corda.",
+    "Só o cotovelo se move; o ombro fica parado.",
+    "Segure um instante com o braço estendido."
+  ],
+  "errosComuns": [
+    "Abrir o cotovelo para longe do corpo.",
+    "Empurrar com o tronco inclinado.",
+    "Voltar sem controle e deixar a polia puxar."
+  ],
+  "respiracao": "Inspire voltando e expire empurrando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

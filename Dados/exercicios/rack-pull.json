@@ -1,0 +1,36 @@
+{
+  "id": "rack-pull",
+  "nome": "Levantamento terra parcial (rack pull)",
+  "musculosPrimarios": [
+    "costas"
+  ],
+  "musculosSecundarios": [
+    "quadriceps",
+    "gluteos",
+    "trapezio",
+    "antebraco"
+  ],
+  "equipamentos": [
+    "barra"
+  ],
+  "nivel": "avancado",
+  "execucao": [
+    "Ajuste a barra no rack na altura do meio da canela.",
+    "Posicione os pés sob a barra, quadril baixo e coluna neutra.",
+    "Puxe com as pernas e costas até estender o quadril, sem arredondar.",
+    "Devolva a barra ao suporte controlado."
+  ],
+  "dicas": [
+    "Permite mover carga maior que no terra completo.",
+    "A barra fica na altura que você domina, acima da falha.",
+    "Mantenha a barra colada nas pernas durante todo o trajeto."
+  ],
+  "errosComuns": [
+    "Arredondar a coluna para alcançar a barra.",
+    "Puxar só com a lombar, sem perna.",
+    "Soltar a barra de forma descontrolada."
+  ],
+  "respiracao": "Prenda a respiração embaixo e solte ao voltar.",
+  "seriesPadrao": 3,
+  "repeticoes": "3–6"
+}

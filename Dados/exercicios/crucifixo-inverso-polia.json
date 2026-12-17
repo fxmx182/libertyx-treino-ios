@@ -1,0 +1,34 @@
+{
+  "id": "crucifixo-inverso-polia",
+  "nome": "Crucifixo inverso na polia",
+  "musculosPrimarios": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "trapezio",
+    "costas"
+  ],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Pegue a barra na polia baixa com as palmas para baixo e incline o tronco à frente.",
+    "Apoie uma mão no suporte se precisar, coluna neutra.",
+    "Abra os braços para os lados até a linha do ombro.",
+    "Volte devagar, controlando a descida."
+  ],
+  "dicas": [
+    "Foca a porção posterior do ombro, que o supino não trabalha.",
+    "Carga leve e movimento amplo.",
+    "Não use o trapézio para elevar o ombro."
+  ],
+  "errosComuns": [
+    "Tronco ereto e movimento curto.",
+    "Encolher os ombros durante a puxada.",
+    "Peso pesado demais para o posterior."
+  ],
+  "respiracao": "Inspire fechando e expire abrindo os braços.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

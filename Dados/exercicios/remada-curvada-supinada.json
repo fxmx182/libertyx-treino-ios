@@ -1,0 +1,34 @@
+{
+  "id": "remada-curvada-supinada",
+  "nome": "Remada curvada supinada",
+  "musculosPrimarios": [
+    "costas"
+  ],
+  "musculosSecundarios": [
+    "biceps",
+    "lombar"
+  ],
+  "equipamentos": [
+    "barra"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique em pé com a barra, pegada supinada e um pouco mais larga que os ombros.",
+    "Incline o tronco à frente com a coluna neutra e os joelhos flexionados.",
+    "Puxe a barra até a linha do abdômen, cotovelos rentes ao corpo.",
+    "Desça controlado até o braço quase estender."
+  ],
+  "dicas": [
+    "A pegada supinada foca a dorsais e o bíceps.",
+    "Escápulas juntas no fim da puxada, não só braço.",
+    "Tronco parado: quem puxa é a costa."
+  ],
+  "errosComuns": [
+    "Arquear a lombar e puxar com a coluna.",
+    "Balançar o tronco para subir a carga.",
+    "Puxar alto, no peito, e perder a dorsais."
+  ],
+  "respiracao": "Inspire descendo e expire puxando.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

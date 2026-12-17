@@ -1,0 +1,34 @@
+{
+  "id": "supino-maquina",
+  "nome": "Supino na máquina (chest press)",
+  "musculosPrimarios": [
+    "peito"
+  ],
+  "musculosSecundarios": [
+    "triceps",
+    "ombros"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Ajuste o assento para que as alças fiquem na linha do meio do peito.",
+    "Sente com as costas coladas no encosto e pegue as alças.",
+    "Empurre para frente até quase estender os braços.",
+    "Volte devagar até o peito sentir o alongamento, sem soltar a carga."
+  ],
+  "dicas": [
+    "Ótima para treinar pesado sem precisar de parceiro.",
+    "O caminho é em arco: siga o movimento da máquina.",
+    "Se a alça subir ao ombro, o assento está alto demais."
+  ],
+  "errosComuns": [
+    "Encostar o assento errado e empurrar de cima.",
+    "Soltar as alças no fim da série.",
+    "Deixar o encosto soltar a escápula."
+  ],
+  "respiracao": "Inspire voltando e expire empurrando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

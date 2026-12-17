@@ -1,0 +1,34 @@
+{
+  "id": "flexao-diamante",
+  "nome": "Flexão diamante",
+  "musculosPrimarios": [
+    "triceps"
+  ],
+  "musculosSecundarios": [
+    "peito",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "pesoCorporal"
+  ],
+  "nivel": "avancado",
+  "execucao": [
+    "Apoie as mãos no chão juntando as mãos em losango sob o peito.",
+    "Forme uma linha reta da cabeça ao quadril.",
+    "Desça o peito até perto das mãos, cotovelos rentes ao corpo.",
+    "Empurre de volta estendendo os cotovelos."
+  ],
+  "dicas": [
+    "Os cotovelos ficam colados ao tronco, o que foca o tríceps.",
+    "Joelhos no chão tornam a flexão possível.",
+    "Punho pode doer: use um apoio se precisar."
+  ],
+  "errosComuns": [
+    "Abrir os cotovelos e virar flexão comum.",
+    "Deixar o quadril cair.",
+    "Descida curta, sem aproximar o peito das mãos."
+  ],
+  "respiracao": "Inspire descendo e expire empurrando.",
+  "seriesPadrao": 3,
+  "repeticoes": "6–12"
+}

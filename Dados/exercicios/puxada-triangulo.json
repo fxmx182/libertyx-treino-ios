@@ -1,0 +1,33 @@
+{
+  "id": "puxada-triangulo",
+  "nome": "Puxada com triângulo",
+  "musculosPrimarios": [
+    "costas"
+  ],
+  "musculosSecundarios": [
+    "biceps"
+  ],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente na máquina de puxada e encaixe o triângulo na barra.",
+    "Pegue o triângulo com as palmas uma para a outra, braços estendidos.",
+    "Puxe para a parte alta do peito, descendo os ombros.",
+    "Volte devagar até alongar a dorsais."
+  ],
+  "dicas": [
+    "A pegada neutra deixa o ombro mais confortável.",
+    "Cotovelo apontando para o chão, rente ao corpo.",
+    "Segure um instante na contração máxima."
+  ],
+  "errosComuns": [
+    "Puxar com o bíceps antes das costas.",
+    "Inclinar o tronco e usar o peso do corpo.",
+    "Amplitude curta, sem deixar o braço subir."
+  ],
+  "respiracao": "Inspire subindo e expire puxando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "rosca-drag",
+  "nome": "Rosca drag (arrastada)",
+  "musculosPrimarios": [
+    "biceps"
+  ],
+  "musculosSecundarios": [
+    "antebraco"
+  ],
+  "equipamentos": [
+    "barra"
+  ],
+  "nivel": "avancado",
+  "execucao": [
+    "Fique em pé com a barra reta, pegada supinada e um pouco mais fechada.",
+    "Suba o cotovelo mantendo a barra raspando no corpo.",
+    "Leve a barra até encostar no peito, cotovelos para trás.",
+    "Desça arrastando a barra de volta até a coxa."
+  ],
+  "dicas": [
+    "O cotovelo vai para trás, o que alonga o bíceps no topo.",
+    "A barra precisa raspar no tronco: se soltar, o cotovelo subiu.",
+    "Carga menor que na rosca direta comum."
+  ],
+  "errosComuns": [
+    "Abrir o cotovelo para frente e perder o efeito.",
+    "Balançar o tronco para subir a barra.",
+    "Usar carga pesada e soltar a barra do corpo."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–10"
+}

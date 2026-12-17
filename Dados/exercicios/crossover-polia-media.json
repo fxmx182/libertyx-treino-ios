@@ -1,0 +1,33 @@
+{
+  "id": "crossover-polia-media",
+  "nome": "Crossover na polia média",
+  "musculosPrimarios": [
+    "peito"
+  ],
+  "musculosSecundarios": [
+    "ombros"
+  ],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Pegue as alças das polia nas alturas do peito e dê um passo à frente.",
+    "Flexione levemente os cotovelos e incline o tronco para frente.",
+    "Junte as mãos na frente do quadril em movimento de abraço.",
+    "Volte devagar abrindo os braços até sentir o peito alongar."
+  ],
+  "dicas": [
+    "A tensão existe no fim do movimento, onde a polia não solta o cabo.",
+    "Cotovelo flexionado e travado durante todo o exercício.",
+    "Um pé à frente dá o ângulo de baixo para cima."
+  ],
+  "errosComuns": [
+    "Cotovelo reto e virar um movimento de braço.",
+    "Cruzar as mãos demais e perder o alongamento.",
+    "Inclinar o tronco e usar a lombar."
+  ],
+  "respiracao": "Inspire abrindo e expire cruzando as mãos.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

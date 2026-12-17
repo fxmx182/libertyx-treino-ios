@@ -1,0 +1,33 @@
+{
+  "id": "triceps-polia-inverso",
+  "nome": "Tríceps na polia com pegada invertida",
+  "musculosPrimarios": [
+    "triceps"
+  ],
+  "musculosSecundarios": [
+    "antebraco"
+  ],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "avancado",
+  "execucao": [
+    "Pegue a barra reta na polia alta com as palmas para cima.",
+    "Fique em pé, tronco ereto e cotovelos junto ao corpo.",
+    "Empurre para baixo estendendo os cotovelos, mantendo o punho invertido.",
+    "Volte devagar até a barra na altura do ombro."
+  ],
+  "dicas": [
+    "É uma variação: a carga fica bem leve e o punho trabalhado.",
+    "Pare se o punho ou o cotovelo doer.",
+    "Use em pequenas quantidades, no fim do treino."
+  ],
+  "errosComuns": [
+    "Carga pesada com o punho em posição invertida.",
+    "Abrir o cotovelo para fora.",
+    "Fazer o exercício como se fosse a barra normal."
+  ],
+  "respiracao": "Inspire voltando e expire empurrando.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

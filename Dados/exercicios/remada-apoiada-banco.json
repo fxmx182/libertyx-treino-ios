@@ -1,0 +1,35 @@
+{
+  "id": "remada-apoiada-banco",
+  "nome": "Remada com halteres apoiada no banco inclinado",
+  "musculosPrimarios": [
+    "costas"
+  ],
+  "musculosSecundarios": [
+    "biceps",
+    "lombar"
+  ],
+  "equipamentos": [
+    "halter",
+    "banco"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Apoie o peito no banco inclinado e segure um halter em cada mão.",
+    "Deixe os braços pender, com o peito alongado.",
+    "Puxe os halteres para cima e para trás, apertando as escápulas.",
+    "Desça controlado até alongar a dorsais."
+  ],
+  "dicas": [
+    "O peito apoiado elimina o balanço e isola a costa.",
+    "Cotovelo rente ao corpo, puxando para a linha do quadril.",
+    "Segure um instante no ponto alto da contração."
+  ],
+  "errosComuns": [
+    "Tirar o peito do banco e usar impulso.",
+    "Subir o ombro para perto da orelha.",
+    "Amplitude curta, sem deixar o halter descer."
+  ],
+  "respiracao": "Inspire descendo e expire puxando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

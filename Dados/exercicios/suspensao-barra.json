@@ -1,0 +1,36 @@
+{
+  "id": "suspensao-barra",
+  "nome": "Suspensão na barra (dead hang)",
+  "musculosPrimarios": [
+    "antebraco"
+  ],
+  "musculosSecundarios": [
+    "costas",
+    "trapezio",
+    "ombros"
+  ],
+  "equipamentos": [
+    "barraFixa"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Pendure as mãos na barra, pegada pronada e ombros relaxados.",
+    "Deixe o corpo inteiro pesar nos braços, sem puxar.",
+    "Segure o tempo, respirando de forma normal.",
+    "Desça os pés ao chão quando o grip soltar."
+  ],
+  "dicas": [
+    "Ótimo para treinar o grip e descomprimir a coluna.",
+    "Comece com 20–30 s e aumente aos poucos.",
+    "Se o ombro doer, pendure com a escápula ativa."
+  ],
+  "errosComuns": [
+    "Prender a respiração durante o tempo.",
+    "Puxar o ombro para a orelha e beliscar.",
+    "Segurar até a mão doer e soltar de repente."
+  ],
+  "respiracao": "Respire de forma normal e constante enquanto segura.",
+  "seriesPadrao": 3,
+  "repeticoes": "20–45 s",
+  "tipo": "tempo"
+}

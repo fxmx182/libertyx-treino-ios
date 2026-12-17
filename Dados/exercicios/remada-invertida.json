@@ -1,0 +1,35 @@
+{
+  "id": "remada-invertida",
+  "nome": "Remada invertida (australiana)",
+  "musculosPrimarios": [
+    "costas"
+  ],
+  "musculosSecundarios": [
+    "trapezio",
+    "biceps",
+    "antebraco"
+  ],
+  "equipamentos": [
+    "barra"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Deite de barriga para baixo sob uma barra baixa, pegada um pouco mais aberta que os ombros.",
+    "Estenda o corpo e segure a barra com os braços retos, pés apoiados.",
+    "Puxe o peito até perto da barra, apertando as escápulas.",
+    "Desça controlado até os braços estender."
+  ],
+  "dicas": [
+    "Ótima para iniciantes aprenderem a puxar com as costas.",
+    "Quadril apoiado no chão até a barra chegar no peito.",
+    "Quanto mais em pé, mais fácil; mais deitado, mais difícil."
+  ],
+  "errosComuns": [
+    "Deixar o quadril cair e arquear a lombar.",
+    "Subir só o braço e não as escápulas.",
+    "Barra alta demais e virar um supino invertido."
+  ],
+  "respiracao": "Inspire descendo e expire puxando.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

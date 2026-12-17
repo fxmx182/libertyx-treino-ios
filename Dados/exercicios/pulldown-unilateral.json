@@ -1,0 +1,33 @@
+{
+  "id": "pulldown-unilateral",
+  "nome": "Puxada unilateral na polia",
+  "musculosPrimarios": [
+    "costas"
+  ],
+  "musculosSecundarios": [
+    "biceps"
+  ],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Ajuste a polia alta, sente com os joelhos apoiados e pegue a alça com um braço estendido.",
+    "Incline o tronco um pouco para frente, mantendo a coluna neutra.",
+    "Puxe a alça na diagonal até o lado do ombro, cotovelo rente ao corpo.",
+    "Volte devagar até o braço alongar."
+  ],
+  "dicas": [
+    "Um lado de cada vez, com foco na contração da dorsais.",
+    "Ombro desce na puxada, não sobe para a orelha.",
+    "Bom para fechar a diferença entre os dois lados."
+  ],
+  "errosComuns": [
+    "Girar o tronco para puxar mais carga.",
+    "Abrir o cotovelo para fora.",
+    "Amplitude curta, sem deixar o braço subir."
+  ],
+  "respiracao": "Inspire voltando e expire puxando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12 por lado"
+}

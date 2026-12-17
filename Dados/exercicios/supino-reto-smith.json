@@ -1,0 +1,34 @@
+{
+  "id": "supino-reto-smith",
+  "nome": "Supino reto no Smith",
+  "musculosPrimarios": [
+    "peito"
+  ],
+  "musculosSecundarios": [
+    "triceps"
+  ],
+  "equipamentos": [
+    "maquina",
+    "banco"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Deite no banco reto sob a barra do Smith, pegada um pouco mais aberta que a do supino livre.",
+    "Solte a barra da trava e leve-a à linha do peito.",
+    "Empurre para cima até quase estender os cotovelos.",
+    "Desça controlado e devolva a barra à trava no fim da série."
+  ],
+  "dicas": [
+    "O trilho guiado permite chegar perto da falha com segurança.",
+    "Ajuste a posição do banco para a barra cair no meio do peito.",
+    "Use os ganchos de segurança na altura certa."
+  ],
+  "errosComuns": [
+    "Pegada fechada demais e punho torcido.",
+    "Barriga receber a barra em vez do peito.",
+    "Não travar a barra ao terminar."
+  ],
+  "respiracao": "Inspire descendo e expire empurrando.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

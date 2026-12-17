@@ -1,0 +1,34 @@
+{
+  "id": "puxada-maquina",
+  "nome": "Puxada na máquina articulada",
+  "musculosPrimarios": [
+    "costas"
+  ],
+  "musculosSecundarios": [
+    "biceps",
+    "trapezio"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Ajuste a coxa guardadora e sente com as costas no encosto.",
+    "Pegue a barra com as palmas para frente, pegada um pouco mais larga que os ombros.",
+    "Puxe a barra até a parte alta do peito, descendo os ombros.",
+    "Volte devagar até o braço estender, sem soltar a carga."
+  ],
+  "dicas": [
+    "A máquina fixa o caminho e é fácil aprender a puxada.",
+    "Puxe com os cotovelos, não com as mãos.",
+    "Peito aberto e tronco ereto durante todo o movimento."
+  ],
+  "errosComuns": [
+    "Inclinar o tronco para trás em cada repetição.",
+    "Largar a carga e deixar o peso subir.",
+    "Puxar atrás da nuca e machucar o ombro."
+  ],
+  "respiracao": "Inspire subindo a carga e expire puxando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

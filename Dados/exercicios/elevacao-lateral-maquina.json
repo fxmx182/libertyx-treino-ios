@@ -1,0 +1,33 @@
+{
+  "id": "elevacao-lateral-maquina",
+  "nome": "Elevação lateral na máquina",
+  "musculosPrimarios": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "trapezio"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente na máquina com as almofadas na altura dos ombros.",
+    "Apoie os braços e segure as alças com as palmas para dentro.",
+    "Suba os braços até a linha do ombro, sem passar disso.",
+    "Desça devagar até o peso voltar a pesar no braço."
+  ],
+  "dicas": [
+    "A máquina mantém a tensão do começo ao fim.",
+    "Carga leve: o ombro responde mal a peso alto.",
+    "Tronco parado, sem balanço."
+  ],
+  "errosComuns": [
+    "Usar carga pesada e balançar o tronco.",
+    "Subir acima da linha do ombro.",
+    "Encostar no encosto e tirar o trabalho do ombro."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

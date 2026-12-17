@@ -1,0 +1,33 @@
+{
+  "id": "rosca-zottman",
+  "nome": "Rosca Zottman",
+  "musculosPrimarios": [
+    "biceps"
+  ],
+  "musculosSecundarios": [
+    "antebraco"
+  ],
+  "equipamentos": [
+    "halter"
+  ],
+  "nivel": "avancado",
+  "execucao": [
+    "Fique em pé com um halter em cada mão, palmas para cima.",
+    "Suba flexionando o cotovelo, sem girar o punho.",
+    "No topo, gire as palmas para baixo.",
+    "Desça devagar com o punho pronado até estender o braço."
+  ],
+  "dicas": [
+    "A descida pronada trabalha o antebraço e o punho.",
+    "Desça mais devagar que suba: é onde o exercício vale.",
+    "Carga bem leve, porque o punho cansa antes do bíceps."
+  ],
+  "errosComuns": [
+    "Descer pesado e machucar o punho.",
+    "Girar o punho na subida em vez da descida.",
+    "Abrir o cotovelo."
+  ],
+  "respiracao": "Inspire subindo e expire descendo.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–10"
+}

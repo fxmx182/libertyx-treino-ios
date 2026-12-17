@@ -1,0 +1,31 @@
+{
+  "id": "rolo-de-punho",
+  "nome": "Rolo de punho",
+  "musculosPrimarios": [
+    "antebraco"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "barra"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente com uma perna apoiada no banco, barra no chão entre os pés.",
+    "Segure a barra com as duas mãos, palmas para cima.",
+    "Suba a barra girando o punho, apoiado na perna.",
+    "Deixe a barra descer girando para o outro lado e inverta as palmas."
+  ],
+  "dicas": [
+    "A perna que apoia a barra evita que o punho gire à toa.",
+    "Faça os dois lados: flexores e extensores.",
+    "Movimento lento e carga leve."
+  ],
+  "errosComuns": [
+    "Tirar o pé do banco e deixar a barra girar.",
+    "Usar carga pesada e irritar o punho.",
+    "Treinar só a subida e ignorar a descida."
+  ],
+  "respiracao": "Respire de forma normal, sem prender.",
+  "seriesPadrao": 3,
+  "repeticoes": "15–20"
+}

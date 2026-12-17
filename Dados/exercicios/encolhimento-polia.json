@@ -1,0 +1,33 @@
+{
+  "id": "encolhimento-polia",
+  "nome": "Encolhimento na polia",
+  "musculosPrimarios": [
+    "trapezio"
+  ],
+  "musculosSecundarios": [
+    "antebraco"
+  ],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Pegue a barra na polia baixa com as palmas para baixo.",
+    "Fique em pé, braços estendidos e tronco ereto.",
+    "Eleve os ombros em direção às orelhas, sem dobrar os cotovelos.",
+    "Segure um instante no topo e desça controlado."
+  ],
+  "dicas": [
+    "A polia mantém a tensão embaixo, diferente do halter.",
+    "Só o ombro sobe: o cotovelo não dobra.",
+    "Segure 1 s no topo em cada repetição."
+  ],
+  "errosComuns": [
+    "Dobrar os cotovelos e puxar com o antebraço.",
+    "Girar o ombro em círculo.",
+    "Carga pesada com amplitude curta."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

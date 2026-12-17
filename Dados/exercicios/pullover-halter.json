@@ -1,0 +1,35 @@
+{
+  "id": "pullover-halter",
+  "nome": "Pullover com halter",
+  "musculosPrimarios": [
+    "peito"
+  ],
+  "musculosSecundarios": [
+    "lombar",
+    "triceps"
+  ],
+  "equipamentos": [
+    "halter",
+    "banco"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Deite no banco com só a parte alta das costas apoiada e segure um halter com as duas mãos.",
+    "Leve o halter acima do peito com os braços quase estendidos.",
+    "Desça o halter atrás da cabeça, flexionando levemente os cotovelos.",
+    "Suba de volta pela mesma curva, apertando o peito."
+  ],
+  "dicas": [
+    "Alonga o peito e a caixa torácica, sem carga no cotovelo.",
+    "Quadril apoiado no banco, lombar neutra.",
+    "Peso moderado: o braço não precisa dobrar muito."
+  ],
+  "errosComuns": [
+    "Dobrar muito o cotovelo e virar rosca.",
+    "Desligar a lombar do banco e arquear.",
+    "Usar halter pesado demais."
+  ],
+  "respiracao": "Inspire descendo atrás e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "remada-alta-barra",
+  "nome": "Remada alta com barra",
+  "musculosPrimarios": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "trapezio"
+  ],
+  "equipamentos": [
+    "barra"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique em pé com a barra na frente das coxas, pegada pronada e um pouco fechada.",
+    "Tronco ereto, joelhos destravados.",
+    "Suba a barra na frente do corpo até a linha do ombro, cotovelos acima das mãos.",
+    "Desça controlado até as coxas."
+  ],
+  "dicas": [
+    "Cotovelo sempre mais alto que o punho, protegendo o ombro.",
+    "Nada de dor: se beliscar, abaixe a altura.",
+    "Carga leve a moderada, movimento sem impulso."
+  ],
+  "errosComuns": [
+    "Elevar os ombros e puxar com o trapézio.",
+    "Punho abaixo do cotovelo e ombro estressado.",
+    "Impulsionar com o quadril."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "rosca-scott-halter",
+  "nome": "Rosca Scott unilateral com halter",
+  "musculosPrimarios": [
+    "biceps"
+  ],
+  "musculosSecundarios": [
+    "antebraco"
+  ],
+  "equipamentos": [
+    "halter",
+    "banco"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Apoie o braço no banco Scott com a axila na borda, segurando um halter.",
+    "Deixe o braço descer, alongando o bíceps.",
+    "Flexione o cotovelo subindo o halter até perto da linha do ombro.",
+    "Desça controlado, sem travar o cotovelo no fim."
+  ],
+  "dicas": [
+    "Um halter de cada vez permite focar a contração.",
+    "O cotovelo fica fixo: nada de movê-lo na subida.",
+    "Na descida, o alongamento é a parte que mais cresce."
+  ],
+  "errosComuns": [
+    "Tirar a axila do banco e roubar com o ombro.",
+    "Travar o cotovelo com força na descida.",
+    "Amplitude curta por causa do peso."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

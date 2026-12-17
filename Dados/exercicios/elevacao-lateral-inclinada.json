@@ -1,0 +1,34 @@
+{
+  "id": "elevacao-lateral-inclinada",
+  "nome": "Elevação lateral deitada no banco inclinado",
+  "musculosPrimarios": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "trapezio"
+  ],
+  "equipamentos": [
+    "halter",
+    "banco"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Deite de lado no banco inclinado, com um halter na mão de cima.",
+    "Apoie a cabeça e a escápula no banco, quadril parado.",
+    "Suba o halter até a linha do ombro, palmas para dentro.",
+    "Desça devagar até o braço ficar solto."
+  ],
+  "dicas": [
+    "Deitado, o tronco não pode balançar e a carga é obrigatoriamente leve.",
+    "Ótimo para isolar o deltoide lateral sem roubar.",
+    "Comece com menos da metade do peso da elevação em pé."
+  ],
+  "errosComuns": [
+    "Levantar o quadril do banco.",
+    "Usar halter pesado e dar impulso.",
+    "Subir acima da linha do ombro."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

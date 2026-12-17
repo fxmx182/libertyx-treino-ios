@@ -1,0 +1,33 @@
+{
+  "id": "triceps-polia-acima-cabeca",
+  "nome": "Tríceps na polia acima da cabeça (corda)",
+  "musculosPrimarios": [
+    "triceps"
+  ],
+  "musculosSecundarios": [
+    "ombros"
+  ],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Pegue a corda na polia alta, de costas para a máquina.",
+    "Dê um passo à frente e flexione os cotovelos levando a corda atrás da cabeça.",
+    "Estenda os cotovelos empurrando a corda para baixo e para frente.",
+    "Volte devagar até a corda atrás da nuca."
+  ],
+  "dicas": [
+    "Com o braço acima a cabeça, a cabeça longa do tríceps é alongada.",
+    "Cotovelo apontado para frente, sem abrir.",
+    "Na descida, abra as duas pontas da corda no fim."
+  ],
+  "errosComuns": [
+    "Inclinar o tronco para empurrar com a lombar.",
+    "Abrir o cotovelo durante a extensão.",
+    "Carga pesada e ombro estressado."
+  ],
+  "respiracao": "Inspire voltando e expire empurrando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "triceps-maquina",
+  "nome": "Tríceps na máquina",
+  "musculosPrimarios": [
+    "triceps"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Ajuste o assento para as alças ficarem na altura dos ombros.",
+    "Apoie bem o tronco e pegue as alças com os cotovelos junto ao corpo.",
+    "Empurre para baixo estendendo os cotovelos.",
+    "Volte devagar até a alça na altura do ombro."
+  ],
+  "dicas": [
+    "Caminho fixo: fácil de sentir o tríceps trabalhar.",
+    "Cotovelos colados ao tronco em toda a série.",
+    "Boa para treinar até a falha com segurança."
+  ],
+  "errosComuns": [
+    "Assento alto demais e empurrar de cima.",
+    "Abrir o cotovelo para fora.",
+    "Deixar a carga subir na volta."
+  ],
+  "respiracao": "Inspire voltando e expire empurrando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

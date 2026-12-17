@@ -1,0 +1,36 @@
+{
+  "id": "barra-fixa-assistida",
+  "nome": "Barra fixa assistida (graviton)",
+  "musculosPrimarios": [
+    "costas"
+  ],
+  "musculosSecundarios": [
+    "biceps",
+    "trapezio",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "maquina",
+    "barraFixa"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Escolha a plataforma que suporta parte do seu peso e pegue a barra.",
+    "Pendure os ombros ativos, abdômen aplicado.",
+    "Puxe o corpo para cima até o queixo passar a barra.",
+    "Desça controlado até estender os braços."
+  ],
+  "dicas": [
+    "A assistência permite fazer a barra fixa antes de ter força total.",
+    "Quanto menos assistência, mais forte você fica.",
+    "Reduza a assistência aos poucos ao longo das semanas."
+  ],
+  "errosComuns": [
+    "Depender da plataforma e não puxar de verdade.",
+    "Balançar as pernas para impulsionar.",
+    "Descer de uma vez, sem controle."
+  ],
+  "respiracao": "Inspire descendo e expire puxando.",
+  "seriesPadrao": 3,
+  "repeticoes": "6–10"
+}

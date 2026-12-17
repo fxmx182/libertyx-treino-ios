@@ -1,0 +1,34 @@
+{
+  "id": "rosca-polia-unilateral",
+  "nome": "Rosca unilateral na polia baixa",
+  "musculosPrimarios": [
+    "biceps"
+  ],
+  "musculosSecundarios": [
+    "antebraco",
+    "obliquos"
+  ],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Pegue a alça na polia baixa com um braço estendido à frente.",
+    "Fique de lado para a polia, cotovelo ao lado do tronco.",
+    "Flexione o cotovelo levando a mão até o ombro.",
+    "Volte devagar até o braço quase estender."
+  ],
+  "dicas": [
+    "A tensão existe embaixo, o que o halter não dá.",
+    "Tronco ereto, sem inclinar para o lado.",
+    "Um braço de cada vez para corrigir assimetria."
+  ],
+  "errosComuns": [
+    "Inclinar o tronco para trás na subida.",
+    "Mover o cotovelo para frente.",
+    "Amplitude curta por carga pesada."
+  ],
+  "respiracao": "Inspire voltando e expire flexionando.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "desenvolvimento-kettlebell",
+  "nome": "Desenvolvimento com kettlebell",
+  "musculosPrimarios": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "triceps",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "kettlebell"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique em pé com um kettlebell na altura do ombro, palma para dentro.",
+    "Aperte o abdômen e os glúteos, tronco ereto.",
+    "Empurre o kettlebell para cima até quase estender o braço.",
+    "Desça controlado de volta ao ombro."
+  ],
+  "dicas": [
+    "Exige mais estabilidade que o halter, e o ombro agradece.",
+    "Sem encosto: o tronco trabalha para não cair para trás.",
+    "Faça um lado de cada vez para corrigir assimetria."
+  ],
+  "errosComuns": [
+    "Arquear a lombar e empurrar inclinado.",
+    "Partir do topo do movimento com impulso de perna.",
+    "Descer o kettlebell antes da linha do ombro."
+  ],
+  "respiracao": "Inspire descendo e expire empurrando.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "rosca-martelo-corda",
+  "nome": "Rosca martelo na polia com corda",
+  "musculosPrimarios": [
+    "biceps"
+  ],
+  "musculosSecundarios": [
+    "antebraco"
+  ],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Pegue a corda na polia baixa, na posição neutra, palmas para dentro.",
+    "Fique em pé, cotovelos ao lado do tronco.",
+    "Suba as mãos até o ombro mantendo a pegada neutra.",
+    "Desça devagar, sem soltar a corda."
+  ],
+  "dicas": [
+    "A polia mantém a tensão na descida, onde o halter alivia.",
+    "Punho neutro em toda a série.",
+    "Cotovelo parado: só o cotovelo flexiona."
+  ],
+  "errosComuns": [
+    "Girar o punho na subida.",
+    "Abrir o cotovelo para frente.",
+    "Balançar o tronco."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

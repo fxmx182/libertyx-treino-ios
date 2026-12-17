@@ -1,0 +1,34 @@
+{
+  "id": "crucifixo-inclinado-halteres",
+  "nome": "Crucifixo inclinado com halteres",
+  "musculosPrimarios": [
+    "peito"
+  ],
+  "musculosSecundarios": [
+    "ombros"
+  ],
+  "equipamentos": [
+    "halter",
+    "banco"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Deite no banco inclinado com um halter em cada mão, palmas para frente.",
+    "Suba os halteres acima do peito com os cotovelos flexionados.",
+    "Abra os braços em arco até alongar o peito, sem passar do banco.",
+    "Feche o arco voltando, imaginando que abraça uma barrica."
+  ],
+  "dicas": [
+    "Cotovelo sempre flexionado: é isolamento, não empurrada.",
+    "Peso leve, foco no alongamento da parte alta do peito.",
+    "Pare na amplitude em que o ombro começa a beliscar."
+  ],
+  "errosComuns": [
+    "Abrir o cotovelo e virar um supino de halteres.",
+    "Usar carga pesada e perder a forma.",
+    "Descer além do ponto seguro do ombro."
+  ],
+  "respiracao": "Inspire abrindo os braços e expire fechando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

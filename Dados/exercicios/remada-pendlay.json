@@ -1,0 +1,35 @@
+{
+  "id": "remada-pendlay",
+  "nome": "Remada Pendlay",
+  "musculosPrimarios": [
+    "costas"
+  ],
+  "musculosSecundarios": [
+    "lombar",
+    "trapezio",
+    "biceps"
+  ],
+  "equipamentos": [
+    "barra"
+  ],
+  "nivel": "avancado",
+  "execucao": [
+    "Fique em pé com a barra no chão, pegada um pouco mais aberta que os ombros.",
+    "Incline o tronco à frente com a coluna neutra, ombros sobre a barra.",
+    "Puxe a barra do chão até a linha do abdômen em movimento explosivo.",
+    "Devolva a barra ao chão em cada repetição."
+  ],
+  "dicas": [
+    "A barra volta ao chão sempre: nada de impulso de resto de corpo.",
+    "Tronco parado em uns 45 graus, sem subir e descer.",
+    "Carga menor que na remada curvada normal."
+  ],
+  "errosComuns": [
+    "Balançar o tronco para puxar com a lombar.",
+    "Deixar a barra subir sem tocar o chão.",
+    "Redonda a coluna para alcançar a barra."
+  ],
+  "respiracao": "Inspire posicionando e expire puxando.",
+  "seriesPadrao": 3,
+  "repeticoes": "6–10"
+}
