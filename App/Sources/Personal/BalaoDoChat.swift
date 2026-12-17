@@ -58,7 +58,6 @@ struct BalaoDoChat: View {
         .background(fundo(ouro: ouro), in: RoundedRectangle(cornerRadius: Self.canto, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: Self.canto, style: .continuous)
             .stroke(ouro ? Tema.ouroClaro.opacity(0.35) : Tema.linhaFina, lineWidth: Tema.tracoBorda))
-        .frame(maxWidth: 0.82, alignment: ouro ? .trailing : .leading)
         .contextMenu {
             Button {
                 UIPasteboard.general.string = mensagem.texto

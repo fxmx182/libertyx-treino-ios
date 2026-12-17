@@ -46,10 +46,12 @@ struct BarraDeAbas: View {
                     Text(aba.nome)
                         .font(.system(size: 14, weight: .semibold))
                         .lineLimit(1)
+                        .fixedSize()
                 }
             }
             .foregroundStyle(ativa ? Tema.sobreOuro : Tema.textoSecundario)
-            .frame(maxWidth: .infinity, minHeight: 44)
+            .padding(.horizontal, ativa ? 16 : 0)
+            .frame(maxWidth: ativa ? nil : .infinity, minHeight: 44)
             .background {
                 if ativa {
                     Capsule()
