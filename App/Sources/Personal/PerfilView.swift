@@ -6,13 +6,24 @@ import TreinoCore
 ///
 /// A rota vem de quem abre (Ajustes ou o convite da primeira vez).
 struct PerfilView: View {
+    @Environment(\.dismiss) private var fechar
     let perfil: PerfilStore
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Tema.grade * 2) {
+                // A barra de navegação fica escondida: o voltar é nosso
+                // (e guarda o que foi digitado antes de sair).
+                Button {
+                    perfil.salvar()
+                    fechar()
+                } label: {
+                    Image(systemName: "chevron.left")
+                }
+                .buttonStyle(BotaoDeIcone())
+                .accessibilityLabel("Voltar")
                 Cabecalho()
-                FormularioDoPerfil(perfil: perfil)
+                FormularioDoPerfil(perfil: perfil, aoSalvar: { fechar() })
             }
             .padding(.horizontal, Tema.margem)
             .padding(.top, Tema.grade * 2)
@@ -43,13 +54,15 @@ struct PerfilView: View {
 /// primeira vez compartilham o mesmo formulário.
 struct FormularioDoPerfil: View {
     let perfil: PerfilStore
+    /// Chamado depois de salvar sem erro (quem abriu fecha a tela).
+    var aoSalvar: () -> Void = {}
 
     var body: some View {
         VStack(alignment: .leading, spacing: Tema.grade * 2) {
             CartaoDeVoce(perfil: perfil)
             CartaoDeTreino(perfil: perfil)
             CartaoDeComida(perfil: perfil)
-            BotoesDoFormulario(perfil: perfil)
+            BotoesDoFormulario(perfil: perfil, aoSalvar: aoSalvar)
             if let aviso = perfil.erro {
                 Text(aviso)
                     .font(.system(size: 12, weight: .medium))
@@ -160,10 +173,14 @@ private struct CartaoDeComida: View {
 /// Guardar (no aparelho) e apagar o perfil.
 private struct BotoesDoFormulario: View {
     let perfil: PerfilStore
+    let aoSalvar: () -> Void
 
     var body: some View {
         VStack(spacing: 10) {
-            Button("Salvar") { perfil.salvar() }
+            Button("Salvar") {
+                perfil.salvar()
+                if perfil.erro == nil { aoSalvar() }
+            }
                 .buttonStyle(BotaoOuro())
                 .frame(maxWidth: .infinity)
             if perfil.estaPreenchido {

@@ -11,7 +11,7 @@ struct ConviteDoPerfil: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Tema.grade * 2) {
                     ConviteDoTexto()
-                    FormularioDoPerfil(perfil: perfil)
+                    FormularioDoPerfil(perfil: perfil, aoSalvar: { fechar() })
                 }
                 .padding(.horizontal, Tema.margem)
                 .padding(.top, Tema.grade * 2)
@@ -27,7 +27,10 @@ struct ConviteDoPerfil: View {
                     Button("Agora não") { fechar() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Feito") { fechar() }
+                    Button("Feito") {
+                        perfil.salvar()
+                        fechar()
+                    }
                 }
             }
         }
