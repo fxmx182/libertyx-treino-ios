@@ -42,7 +42,7 @@ private struct CartaoDeValor: View {
     var body: some View {
         VStack(spacing: 10) {
             Versalete(texto: rotulo)
-            HStack(spacing: 8) {
+            HStack(spacing: 4) {
                 BotaoDePasso(simbolo: "minus",
                              rotuloDeAcessibilidade: "Um passo a menos em \(rotulo)",
                              acao: { mudar(-passo) })
@@ -53,6 +53,7 @@ private struct CartaoDeValor: View {
             }
         }
         .padding(.vertical, 12)
+        .padding(.horizontal, 8)
         .frame(maxWidth: .infinity)
         .cartaoLX()
     }
