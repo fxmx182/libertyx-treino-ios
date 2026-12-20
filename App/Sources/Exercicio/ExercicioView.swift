@@ -79,7 +79,6 @@ struct ExercicioView: View {
         .fundoDeTela()
         .background(alignment: .top) { Brilho(opacidade: 0.10) }
         .toolbar(.hidden, for: .navigationBar)
-        .tecladoComOK()
         .confirmationDialog("Sair do exercício?", isPresented: $perguntaSair,
                             titleVisibility: .visible) {
             Button("Sair", role: .destructive) { sair() }

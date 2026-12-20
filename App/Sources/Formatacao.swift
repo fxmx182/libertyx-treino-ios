@@ -106,7 +106,7 @@ enum Formatacao {
 
     static func pesoParaCampo(_ peso: Double?) -> String {
         guard let peso else { return "" }
-        return formatadorComCasas.string(from: NSNumber(value: peso)) ?? String(peso)
+        return EntradaNumerica.formatar(peso, casas: 2)
     }
 
     /// Lê o que a pessoa escreveu ("10", "7,5"); nil quando não é número.
@@ -115,9 +115,10 @@ enum Formatacao {
         return numero?.intValue
     }
 
+    /// Aceita vírgula e ponto ("42,5" e "42.5"): o ponto pt-BR é de milhar e
+    /// lia "42.5" errado num iPhone com região de fora do Brasil.
     static func decimalDoCampo(_ texto: String) -> Double? {
-        let numero = formatadorDecimal.number(from: texto.trimmingCharacters(in: .whitespaces))
-        return numero?.doubleValue
+        return EntradaNumerica.ler(texto)
     }
 
     /// "1 exercício" / "12 exercícios", "1 série" / "4 séries".
@@ -162,22 +163,7 @@ enum Formatacao {
         return formatador
     }()
 
-    /// Para o campo de peso: casa decimal com vírgula pt-BR.
-    private static let formatadorComCasas: NumberFormatter = {
-        let formatador = NumberFormatter()
-        formatador.locale = Locale(identifier: "pt_BR")
-        formatador.numberStyle = .decimal
-        formatador.maximumFractionDigits = 1
-        return formatador
-    }()
 
-    private static let formatadorDecimal: NumberFormatter = {
-        let formatador = NumberFormatter()
-        formatador.locale = Locale(identifier: "pt_BR")
-        formatador.numberStyle = .decimal
-        formatador.maximumFractionDigits = 2
-        return formatador
-    }()
 }
 
 /// O nível do exercício em pt-BR, com acento certo: "Iniciante",

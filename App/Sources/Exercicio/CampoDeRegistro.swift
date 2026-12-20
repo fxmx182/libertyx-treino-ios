@@ -1,8 +1,9 @@
 import SwiftUI
+import TreinoCore
 
 /// O registro da série sem teclado: dois cartões lado a lado ("REPS" e "PESO"),
 /// cada um com "−", o valor e "+". O passo do peso é 2,5 kg e segurar o botão
-/// acelera; tocar no número abre o teclado, se a pessoa quiser escrever.
+/// acelera; tocar no número abre o `TecladoDeValor` (o teclado do próprio app).
 ///
 /// Os campos já vêm com os valores sugeridos (a série anterior ou o último
 /// registro do histórico) e podem ficar em branco — a série conta sem registro.
@@ -15,9 +16,10 @@ struct CampoDeRegistro: View {
     var body: some View {
         HStack(spacing: 12) {
             CartaoDeValor(texto: $repeticoes, rotulo: ehTempo ? "Segundos" : "Reps",
-                          passo: 1, decimal: false, sufixo: nil)
+                          passo: ehTempo ? 5 : 1, decimal: false, sufixo: ehTempo ? "s" : nil,
+                          atalhos: ehTempo ? [-15, -5, 5, 15] : [-2, -1, 1, 2])
             CartaoDeValor(texto: $peso, rotulo: "Peso", passo: 2.5, decimal: true,
-                          sufixo: "kg")
+                          sufixo: "kg", atalhos: [-5, -2.5, 2.5, 5])
         }
     }
 }
@@ -31,6 +33,11 @@ private struct CartaoDeValor: View {
     /// O peso tem casa decimal; a repetição é inteira.
     let decimal: Bool
     var sufixo: String?
+    /// Os atalhos do teclado (−5, −2,5, +2,5, +5 no peso).
+    let atalhos: [Double]
+
+    /// No modo captura `exercicio-peso` o teclado do peso já vem aberto.
+    @State private var tecladoAberto = false
 
     var body: some View {
         VStack(spacing: 10) {
@@ -50,32 +57,45 @@ private struct CartaoDeValor: View {
         .cartaoLX()
     }
 
-    /// O valor (e o "kg" atrás): tocar aqui abre o teclado.
+    /// O valor (e o "kg" atrás) numa pílula: tocar abre o teclado do app.
     private var campo: some View {
-        HStack(spacing: 3) {
-            TextField(rotulo, text: $texto)
-                .keyboardType(decimal ? .decimalPad : .numberPad)
-                .textFieldStyle(.plain)
-                .font(.system(size: 22, weight: .semibold, design: .rounded))
-                .monospacedDigit()
-                .foregroundStyle(Tema.texto)
-                .multilineTextAlignment(.center)
-            if let sufixo {
-                Text(sufixo)
-                    .font(.system(size: 13, weight: .medium))
-                    .foregroundStyle(Tema.textoSecundario)
+        Button { tecladoAberto = true } label: {
+            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                Text(texto.isEmpty ? "—" : texto)
+                    .font(.system(size: 22, weight: .semibold, design: .rounded))
+                    .monospacedDigit()
+                    .foregroundStyle(texto.isEmpty ? Tema.textoTerciario : Tema.texto)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                if let sufixo {
+                    Text(sufixo)
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(Tema.textoSecundario)
+                }
             }
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .background(Tema.cartaoElevado, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .stroke(Tema.ouro.opacity(0.25), lineWidth: Tema.tracoBorda))
+            .contentShape(Rectangle())
         }
-        .frame(maxWidth: .infinity)
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(rotulo): \(texto.isEmpty ? "em branco" : texto + (sufixo.map { " " + $0 } ?? ""))")
+        .accessibilityHint("Toque para digitar")
+        .sheet(isPresented: $tecladoAberto) {
+            TecladoDeValor(texto: $texto, titulo: rotulo, sufixo: sufixo,
+                           casasDecimais: decimal ? 2 : 0, atalhos: atalhos)
+        }
+        .onAppear {
+            if decimal && ModoCaptura.tela() == .exercicioPeso { tecladoAberto = true }
+        }
     }
 
     /// Soma o passo ao valor atual (nunca abaixo de zero) e reescreve o campo.
     private func mudar(_ delta: Double) {
-        let atual = decimal
-            ? (Formatacao.decimalDoCampo(texto) ?? 0)
-            : Double(Formatacao.inteiroDoCampo(texto) ?? 0)
-        let novo = max(0, atual + delta)
-        texto = decimal ? Formatacao.pesoParaCampo(novo) : String(Int(novo))
+        let atual = EntradaNumerica.ler(texto) ?? 0
+        let novo = max(0, min(999, atual + delta))
+        texto = EntradaNumerica.formatar(novo, casas: decimal ? 2 : 0)
     }
 }
 

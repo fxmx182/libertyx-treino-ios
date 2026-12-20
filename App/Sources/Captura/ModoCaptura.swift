@@ -7,6 +7,7 @@ enum TelaDeCaptura: String {
     case inicio
     case grupo
     case exercicioSerie = "exercicio-serie"
+    case exercicioPeso = "exercicio-peso"
     case exercicioDescanso = "exercicio-descanso"
     case realizado
     case historico
@@ -40,7 +41,7 @@ enum ModoCaptura {
         case .historico: return 2
         case .personal, .conversa: return 1
         case .perfil, .ajustes: return 3
-        case .inicio, .grupo, .exercicioSerie, .exercicioDescanso, .realizado, nil: return 0
+        case .inicio, .grupo, .exercicioSerie, .exercicioPeso, .exercicioDescanso, .realizado, nil: return 0
         }
     }
 
@@ -78,7 +79,7 @@ enum ModoCaptura {
     static func sessao() -> SessaoDeExercicio? {
         let agora = Date()
         switch tela() {
-        case .exercicioSerie: return DadosDeDemonstracao.sessaoEmSerie(em: agora)
+        case .exercicioSerie, .exercicioPeso: return DadosDeDemonstracao.sessaoEmSerie(em: agora)
         case .exercicioDescanso: return DadosDeDemonstracao.sessaoEmDescanso(em: agora)
         case .realizado: return DadosDeDemonstracao.sessaoRealizada(em: agora)
         case .inicio, .grupo, .historico, .personal, .conversa, .perfil, .ajustes, nil: return nil
@@ -107,6 +108,6 @@ enum ModoCaptura {
 extension TelaDeCaptura {
     /// A tela abre o exercício por cima da aba "Treinar".
     var abreExercicio: Bool {
-        self == .exercicioSerie || self == .exercicioDescanso || self == .realizado
+        self == .exercicioSerie || self == .exercicioPeso || self == .exercicioDescanso || self == .realizado
     }
 }
