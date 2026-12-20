@@ -162,8 +162,6 @@ enum Formatacao {
         formatador.maximumFractionDigits = 0
         return formatador
     }()
-
-
 }
 
 /// O nível do exercício em pt-BR, com acento certo: "Iniciante",
