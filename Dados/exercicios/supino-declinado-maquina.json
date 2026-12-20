@@ -1,0 +1,33 @@
+{
+  "id": "supino-declinado-maquina",
+  "nome": "Supino declinado na máquina",
+  "musculosPrimarios": [
+    "peito"
+  ],
+  "musculosSecundarios": [
+    "triceps"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Ajuste o assento para que as alavancas fiquem na linha do peito baixo.",
+    "Segure as alavancas na frente do esterno, com os cotovelos flexionados.",
+    "Empurre para frente e para baixo, estendendo os cotovelos.",
+    "Volte devagar, controlando a volta, sem deixar as alavancas baterem."
+  ],
+  "dicas": [
+    "Não trave o cotovelo no fim do movimento.",
+    "Pés apoiados no chão e costas coladas no encosto.",
+    "Pare um instante no fim, contraindo o peitoral."
+  ],
+  "errosComuns": [
+    "Empurrar com o cotovelo travado e o ombro na frente.",
+    "Assento alto demais: a alavanca fica na altura do rosto.",
+    "Arco rápido na volta."
+  ],
+  "respiracao": "Inspire na volta e expire empurrando.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

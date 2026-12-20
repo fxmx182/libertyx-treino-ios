@@ -1,0 +1,33 @@
+{
+  "id": "elevacao-pelvica-smith",
+  "nome": "Elevação pélvica no Smith",
+  "musculosPrimarios": [
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "posteriores"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Coloque um banco atrás da barra do Smith e sente no chão com a parte de cima das costas apoiada na borda dele.",
+    "Passe as pernas por baixo da barra e deixe-a na dobra do quadril, de preferência com uma almofada.",
+    "Destrave a barra e empurre o quadril para cima, apertando os glúteos.",
+    "Desça devagar, sem encostar o quadril no chão."
+  ],
+  "dicas": [
+    "Queixo para dentro e costelas para baixo.",
+    "Pés afastados na largura dos quadris.",
+    "Segure um segundo no topo antes de descer."
+  ],
+  "errosComuns": [
+    "Hiperextender a lombar no topo.",
+    "Barra na barriga, longe da dobra do quadril.",
+    "Subir rápido, sem apertar os glúteos."
+  ],
+  "respiracao": "Expire subindo e inspire descendo.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

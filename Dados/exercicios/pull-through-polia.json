@@ -1,0 +1,33 @@
+{
+  "id": "pull-through-polia",
+  "nome": "Pull through na polia",
+  "musculosPrimarios": [
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "posteriores"
+  ],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Prenda a corda na polia baixa e fique de costas para ela, com os pés um pouco mais afastados que os ombros.",
+    "Segure a corda entre as pernas, dê dois passos à frente e flexione um pouco os joelhos.",
+    "Empurre o quadril para frente até ficar ereto, apertando os glúteos.",
+    "Volte com o quadril para trás, sem arredondar a lombar."
+  ],
+  "dicas": [
+    "O movimento é do quadril, não da coluna.",
+    "Joelhos quase retos: parece um stiff.",
+    "Afaste-se o bastante da polia para a carga não encostar embaixo na volta."
+  ],
+  "errosComuns": [
+    "Puxar com a lombar em vez de empurrar com o quadril.",
+    "Flexionar os joelhos como num agachamento.",
+    "Arredondar as costas na descida."
+  ],
+  "respiracao": "Inspire descendo e solte o ar ao ficar ereto.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

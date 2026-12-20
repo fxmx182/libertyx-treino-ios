@@ -1,0 +1,31 @@
+{
+  "id": "triceps-mergulho-maquina",
+  "nome": "Tríceps mergulho sentado na máquina",
+  "musculosPrimarios": [
+    "triceps"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente-se na máquina e apoie as mãos nas alavancas ao lado do quadril.",
+    "Fique com o tronco ereto e os pés apoiados.",
+    "Empurre as alavancas para baixo, estendendo os cotovelos.",
+    "Volte devagar, deixando os cotovelos flexionarem."
+  ],
+  "dicas": [
+    "Cotovelos apontando para trás, sem abrir para os lados.",
+    "Não tire o quadril do assento.",
+    "Desça até onde o ombro fica confortável, sem dor."
+  ],
+  "errosComuns": [
+    "Abrir os cotovelos para os lados.",
+    "Jogar o ombro na frente no fundo do movimento.",
+    "Empurrar rápido e deixar o corpo subir."
+  ],
+  "respiracao": "Inspire na volta e expire empurrando para baixo.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

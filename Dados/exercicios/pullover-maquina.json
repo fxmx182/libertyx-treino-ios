@@ -1,0 +1,33 @@
+{
+  "id": "pullover-maquina",
+  "nome": "Pullover na máquina",
+  "musculosPrimarios": [
+    "costas"
+  ],
+  "musculosSecundarios": [
+    "peito"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente-se na máquina e segure a barra de apoio acima da cabeça.",
+    "Deixe os cotovelos um pouco flexionados e fixos.",
+    "Puxe a barra em arco até a frente da barriga, contraindo as costas.",
+    "Volte devagar até os braços ficarem acima da cabeça, sentindo as costas alongarem."
+  ],
+  "dicas": [
+    "O arco é dos ombros: o cotovelo não muda de ângulo.",
+    "Pare quando sentir as costas alongar, sem forçar.",
+    "Carga leve no começo: aqui a amplitude vale mais que o peso."
+  ],
+  "errosComuns": [
+    "Dobrar muito o cotovelo e virar um supino.",
+    "Arquear a lombar para compensar a pouca mobilidade.",
+    "Carga alta e movimento curto."
+  ],
+  "respiracao": "Inspire voltando e expire puxando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

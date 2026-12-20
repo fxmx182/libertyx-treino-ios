@@ -1,0 +1,31 @@
+{
+  "id": "rosca-bayesiana",
+  "nome": "Rosca bayesiana na polia",
+  "musculosPrimarios": [
+    "biceps"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Prenda uma alça na polia baixa e fique de costas para a máquina.",
+    "Dê um passo à frente, com o braço estendido para trás e o cabo tenso.",
+    "Flexione o cotovelo levando a mão em direção ao ombro.",
+    "Volte devagar até o braço estender de novo para trás."
+  ],
+  "dicas": [
+    "Cotovelo firme; o movimento é do antebraço.",
+    "Com o braço esticado para trás, o bíceps trabalha alongado: não encurte a volta.",
+    "O passo à frente aumenta a tensão no começo do movimento."
+  ],
+  "errosComuns": [
+    "Levar o cotovelo para frente.",
+    "Balançar o tronco para puxar a carga.",
+    "Polia na altura errada, com o cabo no ombro."
+  ],
+  "respiracao": "Inspire na volta e expire flexionando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

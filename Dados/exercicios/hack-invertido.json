@@ -1,0 +1,34 @@
+{
+  "id": "hack-invertido",
+  "nome": "Agachamento hack invertido",
+  "musculosPrimarios": [
+    "gluteos"
+  ],
+  "musculosSecundarios": [
+    "quadriceps",
+    "posteriores"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Ajuste a máquina e fique de frente para ela, com os pés na plataforma.",
+    "Encaixe os ombros nas almofadas, com o peito voltado para o encosto, e segure as alças.",
+    "Flexione os joelhos e desça até as coxas ficarem paralelas ao chão.",
+    "Empurre a plataforma e suba sem travar os joelhos."
+  ],
+  "dicas": [
+    "Pés mais altos na plataforma pegam mais glúteo.",
+    "Os joelhos acompanham a ponta dos pés.",
+    "Desça só até onde a lombar continua neutra."
+  ],
+  "errosComuns": [
+    "Pés muito baixos e joelhos muito à frente.",
+    "Levantar os calcanhares.",
+    "Travar os joelhos no topo."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

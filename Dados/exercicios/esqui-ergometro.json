@@ -1,0 +1,35 @@
+{
+  "id": "esqui-ergometro",
+  "nome": "Esqui ergômetro (SkiErg)",
+  "musculosPrimarios": [
+    "costas"
+  ],
+  "musculosSecundarios": [
+    "abdomen",
+    "trapezio"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Fique de frente para a máquina e segure as alças acima da cabeça.",
+    "Flexione o quadril e puxe as alças para baixo, junto ao corpo.",
+    "Volte controlado até os braços quase estenderem lá em cima.",
+    "Mantenha um ritmo constante durante todo o esforço."
+  ],
+  "dicas": [
+    "O movimento começa no quadril, não nos braços.",
+    "Puxe com as costas e o abdômen: os braços só acompanham.",
+    "Ritmo constante rende mais que sprint sem controle."
+  ],
+  "errosComuns": [
+    "Puxar só com os braços e arquear a lombar.",
+    "Deixar as alças caírem na volta.",
+    "Dar trancos e perder o ritmo."
+  ],
+  "respiracao": "Expire puxando e inspire voltando.",
+  "seriesPadrao": 3,
+  "repeticoes": "300–1200 s",
+  "tipo": "tempo"
+}

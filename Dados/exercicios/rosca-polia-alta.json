@@ -1,0 +1,31 @@
+{
+  "id": "rosca-polia-alta",
+  "nome": "Rosca na polia alta (duplo bíceps)",
+  "musculosPrimarios": [
+    "biceps"
+  ],
+  "musculosSecundarios": [],
+  "equipamentos": [
+    "polia"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Coloque as duas polias no alto e fique no meio do crossover, com uma alça em cada mão.",
+    "Abra os braços para os lados, na altura dos ombros, com as palmas para cima.",
+    "Flexione os cotovelos levando as mãos em direção à cabeça.",
+    "Volte devagar até os braços estenderem de novo."
+  ],
+  "dicas": [
+    "Os cotovelos ficam parados na altura dos ombros.",
+    "Punhos neutros, sem dobrar.",
+    "Carga leve: o foco é a contração no fim do movimento."
+  ],
+  "errosComuns": [
+    "Baixar os cotovelos durante a repetição.",
+    "Usar carga alta e puxar com o tronco.",
+    "Soltar os braços no meio da repetição."
+  ],
+  "respiracao": "Inspire na volta e expire flexionando os cotovelos.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

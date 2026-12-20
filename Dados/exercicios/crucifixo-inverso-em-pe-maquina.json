@@ -1,0 +1,33 @@
+{
+  "id": "crucifixo-inverso-em-pe-maquina",
+  "nome": "Crucifixo inverso em pé na máquina",
+  "musculosPrimarios": [
+    "ombros"
+  ],
+  "musculosSecundarios": [
+    "trapezio"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique de frente para a máquina, segurando as alavancas na frente do quadril.",
+    "Incline o tronco um pouco para frente, com a coluna reta e o peito alto.",
+    "Abra os braços para trás, apertando os ombros.",
+    "Volte devagar até as alavancas quase se tocarem."
+  ],
+  "dicas": [
+    "Carga leve: este exercício responde mais ao controle.",
+    "Ombros para trás e para baixo, pescoço relaxado.",
+    "Em máquinas de braço único, faça um braço de cada vez."
+  ],
+  "errosComuns": [
+    "Usar carga alta e puxar com as costas.",
+    "Dobrar muito o cotovelo e transformar em remada.",
+    "Arco rápido na volta."
+  ],
+  "respiracao": "Inspire voltando e expire abrindo para trás.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

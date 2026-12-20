@@ -1,0 +1,33 @@
+{
+  "id": "abducao-em-pe-maquina",
+  "nome": "Abdução de quadril em pé na máquina multi-quadril",
+  "musculosPrimarios": [
+    "abdutores"
+  ],
+  "musculosSecundarios": [
+    "gluteos"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique de lado para a máquina, com a almofada na parte de fora da coxa, acima do joelho.",
+    "Tronco ereto, segurando a alça de apoio.",
+    "Abra a perna para o lado, sem girar o tronco.",
+    "Volte devagar, sem deixar o apoio voltar batendo."
+  ],
+  "dicas": [
+    "Ponta do pé para frente: o movimento é do quadril.",
+    "Inclinar o tronco um pouco à frente pega mais glúteo.",
+    "Amplitude controlada vale mais que carga."
+  ],
+  "errosComuns": [
+    "Girar o tronco para abrir a perna.",
+    "Usar carga alta e encurtar a amplitude.",
+    "Deixar o apoio voltar batendo."
+  ],
+  "respiracao": "Inspire fechando e expire abrindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

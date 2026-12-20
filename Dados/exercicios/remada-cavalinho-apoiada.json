@@ -1,0 +1,34 @@
+{
+  "id": "remada-cavalinho-apoiada",
+  "nome": "Remada cavalinho com apoio no peito",
+  "musculosPrimarios": [
+    "costas"
+  ],
+  "musculosSecundarios": [
+    "biceps",
+    "trapezio"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Apoie o peito no apoio da máquina e fique com os pés nos degraus.",
+    "Segure as alavancas embaixo do corpo, com os braços estendidos.",
+    "Puxe as alavancas para trás, juntando as escápulas.",
+    "Volte devagar até os braços quase estenderem."
+  ],
+  "dicas": [
+    "Ajuste o apoio para ele ficar na linha do abdômen.",
+    "Olhar à frente e pescoço neutro.",
+    "Tronco parado: o movimento é de cotovelo."
+  ],
+  "errosComuns": [
+    "Tirar o peito do apoio e puxar com o corpo.",
+    "Balançar as alavancas sem controle na volta.",
+    "Ombros na frente no fim do movimento."
+  ],
+  "respiracao": "Inspire voltando e expire puxando.",
+  "seriesPadrao": 3,
+  "repeticoes": "10–12"
+}

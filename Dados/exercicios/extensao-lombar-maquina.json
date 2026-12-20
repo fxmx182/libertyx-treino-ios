@@ -1,0 +1,33 @@
+{
+  "id": "extensao-lombar-maquina",
+  "nome": "Extensão lombar na máquina (sentado)",
+  "musculosPrimarios": [
+    "lombar"
+  ],
+  "musculosSecundarios": [
+    "gluteos"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente-se com os pés presos no apoio e o encosto na altura das escápulas.",
+    "Cruze os braços no peito ou segure as alças, com o tronco inclinado à frente.",
+    "Empurre o encosto para trás até ficar com o tronco ereto, contraindo a lombar.",
+    "Volte devagar até a posição inicial, sem deixar o peso cair."
+  ],
+  "dicas": [
+    "O movimento termina com o tronco ereto, nunca jogado para trás.",
+    "Comece com carga leve até aprender a amplitude.",
+    "Coluna reta o tempo todo: o movimento é de quadril e lombar juntos."
+  ],
+  "errosComuns": [
+    "Jogar o tronco para trás além do ereto.",
+    "Voltar rápido, deixando o peso cair.",
+    "Encosto na altura errada, no pescoço ou na lombar."
+  ],
+  "respiracao": "Inspire voltando e expire empurrando para trás.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "supino-articulado",
+  "nome": "Supino articulado com anilhas",
+  "musculosPrimarios": [
+    "peito"
+  ],
+  "musculosSecundarios": [
+    "triceps"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Coloque as anilhas dos dois lados com o mesmo peso e ajuste o assento.",
+    "Sente-se com as costas coladas no encosto e segure as alavancas na altura do peito.",
+    "Empurre as alavancas na frente, sem travar os cotovelos.",
+    "Volte devagar até os cotovelos ficarem perto do peito."
+  ],
+  "dicas": [
+    "Cada braço trabalha sozinho: um pode pedir mais carga que o outro.",
+    "Coloque e tire as anilhas com as alavancas apoiadas.",
+    "Comece leve até acertar a altura do assento."
+  ],
+  "errosComuns": [
+    "Assento na altura errada, com a alavanca no ombro.",
+    "Soltar as alavancas no meio da série.",
+    "Empurrar com o cotovelo travado."
+  ],
+  "respiracao": "Inspire na volta e expire empurrando.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

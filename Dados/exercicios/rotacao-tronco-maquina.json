@@ -1,0 +1,33 @@
+{
+  "id": "rotacao-tronco-maquina",
+  "nome": "Rotação de tronco na máquina",
+  "musculosPrimarios": [
+    "obliquos"
+  ],
+  "musculosSecundarios": [
+    "abdomen"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Sente-se na máquina com os pés apoiados e o tronco contra o encosto.",
+    "Segure as alças na frente do peito.",
+    "Gire o tronco para o lado, com os braços juntos.",
+    "Volte devagar e repita para o outro lado."
+  ],
+  "dicas": [
+    "Gire pelo tronco, não pelos braços.",
+    "Amplitude curta e sem dor na lombar.",
+    "Faça os dois lados na mesma série."
+  ],
+  "errosComuns": [
+    "Girar rápido e usar o impulso.",
+    "Separar os braços do peito.",
+    "Amplitude grande com carga alta."
+  ],
+  "respiracao": "Expire girando e inspire voltando.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "glute-ham-raise",
+  "nome": "Flexão de joelhos no banco GHD",
+  "musculosPrimarios": [
+    "posteriores"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "abdomen"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Prenda os pés no apoio do banco GHD e apoie as coxas na almofada, com os joelhos logo atrás dela.",
+    "Fique com o corpo reto dos joelhos à cabeça, braços cruzados no peito.",
+    "Desça o tronco para frente devagar, estendendo os joelhos, até o corpo ficar quase na horizontal.",
+    "Suba puxando com a parte de trás das coxas, pressionando os pés contra o apoio."
+  ],
+  "dicas": [
+    "Quadril reto: o corpo desce e sobe como uma prancha.",
+    "No começo, ajude a subida empurrando com as mãos numa caixa ou no chão.",
+    "Amplitude curta e controlada é suficiente para começar."
+  ],
+  "errosComuns": [
+    "Dobrar o quadril em vez de flexionar os joelhos.",
+    "Descer rápido e usar o rebote.",
+    "Almofada na altura errada, em cima dos joelhos."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

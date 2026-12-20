@@ -1,0 +1,35 @@
+{
+  "id": "agachamento-cinto",
+  "nome": "Agachamento com cinto (belt squat)",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "gluteos",
+    "posteriores"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Prenda o cinto da máquina no quadril e engate a corrente ou o cabo da carga.",
+    "Suba na plataforma com os pés na largura dos ombros e segure as alças da frente.",
+    "Destrave a carga e fique em pé, com o tronco ereto.",
+    "Agache até as coxas ficarem paralelas ao chão, joelhos na direção das pontas dos pés.",
+    "Suba empurrando o chão até ficar em pé de novo."
+  ],
+  "dicas": [
+    "A carga fica no quadril, não nas costas: é uma boa opção para quem sente a lombar.",
+    "As alças servem de apoio para o equilíbrio, não para puxar o corpo.",
+    "Calcanhares no chão o tempo todo."
+  ],
+  "errosComuns": [
+    "Puxar as alças com os braços para ajudar a subir.",
+    "Deixar os joelhos caírem para dentro.",
+    "Descer rápido e perder o controle no fundo."
+  ],
+  "respiracao": "Inspire descendo e expire subindo.",
+  "seriesPadrao": 3,
+  "repeticoes": "8–12"
+}

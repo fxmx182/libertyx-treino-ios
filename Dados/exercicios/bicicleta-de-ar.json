@@ -1,0 +1,35 @@
+{
+  "id": "bicicleta-de-ar",
+  "nome": "Bicicleta de ar (air bike)",
+  "musculosPrimarios": [
+    "quadriceps"
+  ],
+  "musculosSecundarios": [
+    "abdomen",
+    "posteriores"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "intermediario",
+  "execucao": [
+    "Sente-se na bicicleta de ar e segure as alças.",
+    "Comece em ritmo leve para aquecer.",
+    "Acelere pedalando forte, puxando e empurrando as alças.",
+    "Termine desacelerando devagar por um ou dois minutos."
+  ],
+  "dicas": [
+    "Comece leve por um minuto antes de acelerar.",
+    "Puxar as alças trabalha as costas junto com as pernas.",
+    "Pare quando a postura cair, não só quando o tempo acaba."
+  ],
+  "errosComuns": [
+    "Ir no limite desde o primeiro minuto.",
+    "Soltar as alças e arquear a lombar.",
+    "Parar de repente no fim."
+  ],
+  "respiracao": "Respire fundo e constante, sem prender o ar.",
+  "seriesPadrao": 3,
+  "repeticoes": "60–300 s",
+  "tipo": "tempo"
+}

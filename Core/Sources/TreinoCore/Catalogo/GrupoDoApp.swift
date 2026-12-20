@@ -51,6 +51,7 @@ public enum GrupoDoApp: String, CaseIterable, Codable, Identifiable {
         "burpee", "polichinelo", "corda-naval", "mountain-climber", "kettlebell-swing",
         "pular-corda", "remo-ergometro", "bicicleta-ergometrica", "esteira", "eliptico",
         "escada", "thruster", "power-clean", "wall-ball", "empurrar-treno",
+        "bicicleta-de-ar", "esqui-ergometro",
     ]
 
     /// Cartão do exercício: os de corpo inteiro primeiro (saem dos outros

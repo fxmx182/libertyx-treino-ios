@@ -1,0 +1,33 @@
+{
+  "id": "crucifixo-em-pe-maquina",
+  "nome": "Crucifixo em pé na máquina (standing fly)",
+  "musculosPrimarios": [
+    "peito"
+  ],
+  "musculosSecundarios": [
+    "ombros"
+  ],
+  "equipamentos": [
+    "maquina"
+  ],
+  "nivel": "iniciante",
+  "execucao": [
+    "Fique entre as duas alavancas da máquina, com os pés apoiados e o tronco ereto.",
+    "Segure as alavancas na frente do peito, com os cotovelos flexionados.",
+    "Abra os braços para os lados até sentir o peitoral alongar.",
+    "Feche devagar, voltando sem deixar as alavancas baterem."
+  ],
+  "dicas": [
+    "Ajuste a altura das alavancas para ficarem na linha do peito.",
+    "O cotovelo fica flexionado: o movimento é de abrir, não de empurrar.",
+    "Peito para fora e ombros para baixo."
+  ],
+  "errosComuns": [
+    "Empurrar as alavancas com o braço estendido.",
+    "Jogar o tronco para trás e arquear a lombar.",
+    "Deixar as alavancas caírem na volta."
+  ],
+  "respiracao": "Respire abrindo os braços e solte o ar ao fechar.",
+  "seriesPadrao": 3,
+  "repeticoes": "12–15"
+}
