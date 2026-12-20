@@ -32,7 +32,9 @@ struct PerfilView: View {
         .fundoDeTela()
         .background(alignment: .top) { Brilho(opacidade: 0.08) }
         .scrollIndicators(.hidden)
+        .scrollDismissesKeyboard(.interactively)
         .toolbar(.hidden, for: .navigationBar)
+        .tecladoComOK()
     }
 
     private struct Cabecalho: View {

@@ -20,6 +20,8 @@ struct ConviteDoPerfil: View {
             .fundoDeTela()
             .background(alignment: .top) { Brilho(opacidade: 0.08) }
             .scrollIndicators(.hidden)
+            .scrollDismissesKeyboard(.interactively)
+            .tecladoComOK()
             .navigationTitle("Conte um pouco sobre você")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

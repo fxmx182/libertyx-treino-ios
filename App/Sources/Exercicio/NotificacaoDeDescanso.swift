@@ -21,10 +21,14 @@ enum NotificacaoDeDescanso {
         let segundos = fimDoDescanso.timeIntervalSinceNow
         guard segundos > 0 else { return }
 
+        // O bipe do app toca no fone e no silencioso; a notificação só tem
+        // som próprio se o bipe não pôde ser preparado (senão seriam dois).
+        let comBipe = SomDoDescanso.agendar(fim: fimDoDescanso)
+
         let conteudo = UNMutableNotificationContent()
         conteudo.title = "Descanso acabou"
         conteudo.body = "Hora da série \(serie) de \(total)"
-        conteudo.sound = .default
+        conteudo.sound = comBipe ? nil : .default
 
         let gatilho = UNTimeIntervalNotificationTrigger(timeInterval: segundos, repeats: false)
         let pedido = UNNotificationRequest(identifier: identificador, content: conteudo, trigger: gatilho)
@@ -36,6 +40,7 @@ enum NotificacaoDeDescanso {
     }
 
     static func cancelar() {
+        SomDoDescanso.cancelar()
         UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [identificador])
     }
 }

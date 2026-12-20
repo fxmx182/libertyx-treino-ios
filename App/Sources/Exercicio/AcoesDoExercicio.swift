@@ -7,6 +7,7 @@ import TreinoCore
 extension ExercicioView {
     /// A série em curso acaba: entra no descanso (ou termina o exercício).
     func concluirSerie() {
+        fecharTeclado()
         sessao.concluirSerie(repeticoes: Formatacao.inteiroDoCampo(repeticoes),
                              peso: Formatacao.decimalDoCampo(peso), em: Date())
         usarSugestao()

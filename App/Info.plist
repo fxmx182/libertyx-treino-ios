@@ -30,6 +30,10 @@
 	<string>$(PERSONAL_CHAVE)</string>
 	<key>PersonalURL</key>
 	<string>https://treino.maupass.uk</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UISupportedInterfaceOrientations</key>
