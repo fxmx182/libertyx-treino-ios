@@ -16,7 +16,8 @@ extension ExercicioView {
             NotificacaoDeDescanso.pedirPermissao()
             NotificacaoDeDescanso.agendar(fimDoDescanso: fim,
                                           serie: sessao.series.count + 1,
-                                          total: sessao.totalDeSeries)
+                                          total: sessao.totalDeSeries,
+                                          comSom: preferencias.preferencias.som)
         }
         encerrarSeTerminou()
     }
@@ -33,7 +34,8 @@ extension ExercicioView {
         if let fim = sessao.fimDoDescanso {
             NotificacaoDeDescanso.agendar(fimDoDescanso: fim,
                                           serie: sessao.series.count + 1,
-                                          total: sessao.totalDeSeries)
+                                          total: sessao.totalDeSeries,
+                                          comSom: preferencias.preferencias.som)
         }
     }
 
@@ -93,9 +95,10 @@ extension ExercicioView {
         let antes = sessao.fase
         sessao.atualizar(em: Date())
         guard antes == .descansando, sessao.fase == .emSerie else { return }
-        NotificacaoDeDescanso.cancelar()
+        NotificacaoDeDescanso.cancelarSoANotificacao()
+        // Com o bipe agendado, ele é o som; o clique do sistema só sem ele.
         AvisosDeDescanso.fimDoDescanso(vibrar: preferencias.preferencias.vibracao,
-                                      tocar: preferencias.preferencias.som)
+                                      tocar: preferencias.preferencias.som && !SomDoDescanso.ativo)
         pulso = true
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) { pulso = false }
     }

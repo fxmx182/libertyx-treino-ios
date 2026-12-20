@@ -13,6 +13,9 @@ enum SomDoDescanso {
     private static var aoFim: DispatchWorkItem?
     private static var depoisDoBipe: DispatchWorkItem?
 
+    /// Há bipe agendado ou tocando (o tique da tela não toca o clique por cima).
+    static var ativo: Bool { bipe != nil }
+
     /// Agenda o bipe para `fim`. Devolve `false` se o áudio não pôde ser
     /// preparado (aí a notificação toca o som dela).
     @discardableResult
@@ -60,6 +63,7 @@ enum SomDoDescanso {
         try? sessao.setCategory(.playback, mode: .default, options: [.mixWithOthers, .duckOthers])
         try? sessao.setActive(true)
         bipe.currentTime = 0
+        bipe.volume = 1
         bipe.play()
         let encerrar = DispatchWorkItem { cancelar() }
         depoisDoBipe = encerrar
@@ -76,23 +80,27 @@ enum SomGerado {
         wav([Int16](repeating: 0, count: taxa))
     }
 
-    /// Dois bipes curtos e um longo mais agudo: "acabou o descanso".
+    /// O alarme do fim do descanso: 10 bipes fortes de 0,3 s com 0,2 s de
+    /// pausa (5 s no total), o último par mais agudo para marcar o fim.
     static func bipes() -> Data {
         var amostras: [Int16] = []
-        for (frequencia, duracao) in [(880.0, 0.15), (880.0, 0.15), (1320.0, 0.40)] {
-            amostras += tom(frequencia: frequencia, duracao: duracao)
-            amostras += [Int16](repeating: 0, count: Int(Double(taxa) * 0.12))
+        for i in 0..<10 {
+            amostras += tom(frequencia: i < 8 ? 1000 : 1500, duracao: 0.3)
+            amostras += [Int16](repeating: 0, count: Int(Double(taxa) * 0.2))
         }
         return wav(amostras)
     }
 
+    /// Seno com o 3º harmônico (som de alarme, mais "cheio" que o seno puro)
+    /// quase no volume máximo, com 5 ms de entrada e saída para não estalar.
     private static func tom(frequencia: Double, duracao: Double) -> [Int16] {
         let total = Int(Double(taxa) * duracao)
-        let rampa = Double(taxa) * 0.01  // 10 ms de entrada e saída, sem estalo
+        let rampa = Double(taxa) * 0.005
         return (0..<total).map { i in
             let t = Double(i) / Double(taxa)
             let envelope = min(1, Double(i) / rampa, Double(total - i) / rampa)
-            return Int16(sin(2 * .pi * frequencia * t) * envelope * 0.7 * Double(Int16.max))
+            let onda = (sin(2 * .pi * frequencia * t) + 0.33 * sin(6 * .pi * frequencia * t)) / 1.33
+            return Int16(onda * envelope * 0.95 * Double(Int16.max))
         }
     }
 
