@@ -34,6 +34,12 @@ final class CatalogoCompletoTests: XCTestCase {
         XCTAssertEqual(problemas, [], "arquivos inválidos:\n" + problemas.joined(separator: "\n"))
     }
 
+    func testTodosTemVideoComIdValido() throws {
+        let semVideo = try catalogo().exercicios
+            .filter { !Exercicio.idDeVideoValido($0.video ?? "") }.map(\.id)
+        XCTAssertEqual(semVideo, [])
+    }
+
     func testCatalogoTemPeloMenos110Exercicios() throws {
         XCTAssertGreaterThanOrEqual(try catalogo().exercicios.count, 110)
     }
