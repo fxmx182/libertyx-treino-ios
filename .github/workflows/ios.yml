@@ -82,7 +82,7 @@ jobs:
             PERSONAL_CHAVE="$PERSONAL_CHAVE" \
             CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=TL99M32UV4 \
             CODE_SIGN_IDENTITY="Apple Distribution" \
-            PROVISIONING_PROFILE_SPECIFIER="LibertyX Treino App Store" \
+            PROVISIONING_PROFILE_SPECIFIER="LibertyX Treino App Store Saude" \
             OTHER_CODE_SIGN_FLAGS="--keychain $KEYCHAIN" \
             archive 2>&1 | tee build.log | grep -E "error:|ARCHIVE" || true
           test -d "$RUNNER_TEMP/Treino.xcarchive" || exit 1
@@ -97,6 +97,8 @@ jobs:
           done
           N=$(ls "$APP/exercicios" | wc -l); echo "exercicios no app: $N"
           [ "$N" -ge 100 ] || { echo "::error title=Catálogo::só $N exercícios no app"; falta=1; }
+          codesign -d --entitlements - --xml "$APP" 2>/dev/null | grep -q "com.apple.developer.healthkit" \
+            || { echo "::error title=HealthKit::o app foi assinado sem HealthKit"; falta=1; }
           ls "$APP" | head -40
           exit $falta
 
@@ -135,7 +137,7 @@ jobs:
             <key>signingStyle</key><string>manual</string>
             <key>signingCertificate</key><string>Apple Distribution</string>
             <key>provisioningProfiles</key><dict>
-              <key>com.mauricio.libertyx.treino</key><string>LibertyX Treino App Store</string>
+              <key>com.mauricio.libertyx.treino</key><string>LibertyX Treino App Store Saude</string>
             </dict>
             <key>manageAppVersionAndBuildNumber</key><false/>
             <key>uploadSymbols</key><true/>

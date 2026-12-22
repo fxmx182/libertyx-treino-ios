@@ -67,6 +67,10 @@ enum ModoCaptura {
         return EscolhasStore(demonstracao: DadosDeDemonstracao.escolhas())
     }
 
+    @MainActor static func saudeStore() -> SaudeStore {
+        SaudeStore(demonstracao: estaLigado)
+    }
+
     static func conversasStore() -> ConversasStore {
         guard estaLigado else { return ConversasStore() }
         return ConversasStore(demonstracao: DadosDeDemonstracao.conversas(em: Date()))

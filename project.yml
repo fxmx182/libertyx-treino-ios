@@ -37,6 +37,8 @@ targets:
         PRODUCT_NAME: LibertyXTreino
         INFOPLIST_FILE: App/Info.plist
         GENERATE_INFOPLIST_FILE: NO
+        # HealthKit: exige o perfil "LibertyX Treino App Store Saude".
+        CODE_SIGN_ENTITLEMENTS: App/LibertyXTreino.entitlements
         # Só iPhone: iPad exigiria as quatro orientações no Info.plist.
         TARGETED_DEVICE_FAMILY: "1"
         IPHONEOS_DEPLOYMENT_TARGET: "17.0"

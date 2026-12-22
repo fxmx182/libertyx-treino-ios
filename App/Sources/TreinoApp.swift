@@ -19,7 +19,10 @@ struct TreinoApp: App {
     @State private var conversas = ModoCaptura.conversasStore()
     @State private var perfil = ModoCaptura.perfilStore()
     @State private var escolhas = ModoCaptura.escolhasStore()
+    @State private var saude = ModoCaptura.saudeStore()
     @State private var aba = ModoCaptura.aba()
+
+    @Environment(\.scenePhase) private var fase
 
     /// A rota de cada aba (o `NavigationStack` a lê e escreve).
     @State private var rotaTreinar = NavigationPath()
@@ -47,6 +50,10 @@ struct TreinoApp: App {
             }
             .preferredColorScheme(.dark)
             .onAppear { rotasDaCaptura() }
+            // Exercício concluído, opção recém-ligada ou app de volta à frente.
+            .onChange(of: historico.historico.registros.count) { enviarAoSaude() }
+            .onChange(of: saude.envio.ligado) { enviarAoSaude() }
+            .onChange(of: fase, initial: true) { if fase == .active { enviarAoSaude() } }
         }
     }
 
@@ -71,8 +78,12 @@ struct TreinoApp: App {
             HistoricoView(historico: historico)
         default:
             AjustesView(preferencias: preferencias, perfil: perfil, escolhas: escolhas,
-                        rota: $rotaAjustes)
+                        saude: saude, rota: $rotaAjustes)
         }
+    }
+
+    private func enviarAoSaude() {
+        saude.sincronizar(historico.historico, pesoKg: perfil.perfil.pesoKg)
     }
 
     /// Abre a rota que o modo captura pede (nada quando o app roda normal).

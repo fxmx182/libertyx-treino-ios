@@ -26,6 +26,10 @@
 	<false/>
 	<key>LibertyXTreinoBuild</key>
 	<string>dev</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>O LibertyX Treino não lê seus dados de saúde; ele só grava os treinos que você faz no app.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Para gravar cada treino de musculação no Saúde e mostrar no Fitness, com duração e calorias estimadas.</string>
 	<key>PersonalChave</key>
 	<string>$(PERSONAL_CHAVE)</string>
 	<key>PersonalURL</key>

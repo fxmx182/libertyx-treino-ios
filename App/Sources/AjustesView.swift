@@ -11,6 +11,7 @@ struct AjustesView: View {
     let preferencias: PreferenciasStore
     let perfil: PerfilStore
     let escolhas: EscolhasStore
+    let saude: SaudeStore
     @Binding var rota: NavigationPath
 
     var body: some View {
@@ -20,6 +21,9 @@ struct AjustesView: View {
                     Versalete(texto: "O app")
                     TituloGrande(texto: "Ajustes")
                     CartaoDeTreino(preferencias: preferencias)
+                    if saude.existe {
+                        CartaoDoSaude(saude: saude, temPeso: perfil.perfil.pesoKg != nil)
+                    }
                     CartaoDoPerfil(perfil: perfil, abrir: { rota.append(true) })
                     if !escolhas.escolhas.ocultos.isEmpty {
                         CartaoDeOcultos(escolhas: escolhas)
@@ -116,7 +120,7 @@ private struct CartaoDeTreino: View {
 }
 
 /// Um Toggle com o ícone colorido, o nome em cima e a descrição embaixo.
-private struct Alternativa: View {
+struct Alternativa: View {
     let ligado: Bool
     let rotulo: String
     let descricao: String
