@@ -10,6 +10,7 @@ import TreinoCore
 struct AjustesView: View {
     let preferencias: PreferenciasStore
     let perfil: PerfilStore
+    let escolhas: EscolhasStore
     @Binding var rota: NavigationPath
 
     var body: some View {
@@ -20,6 +21,9 @@ struct AjustesView: View {
                     TituloGrande(texto: "Ajustes")
                     CartaoDeTreino(preferencias: preferencias)
                     CartaoDoPerfil(perfil: perfil, abrir: { rota.append(true) })
+                    if !escolhas.escolhas.ocultos.isEmpty {
+                        CartaoDeOcultos(escolhas: escolhas)
+                    }
                     CartaoDoApp(versao: versao, carimbo: carimbo)
                 }
                 .padding(.horizontal, Tema.margem)
@@ -43,6 +47,25 @@ struct AjustesView: View {
     /// Carimbo que o CI grava no Info.plist (o commit do build).
     private var carimbo: String {
         (Bundle.main.object(forInfoDictionaryKey: "LibertyXTreinoBuild") as? String) ?? "dev"
+    }
+}
+
+/// Quantos exercícios estão ocultos e o "Mostrar todos" (só aparece se houver).
+private struct CartaoDeOcultos: View {
+    let escolhas: EscolhasStore
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Tema.grade) {
+            Versalete(texto: "Catálogo", ouro: true)
+            LinhaDeLista(titulo: "Exercícios ocultos",
+                         valor: "\(escolhas.escolhas.ocultos.count)", simbolo: "eye.slash")
+            Button("Mostrar todos de novo") {
+                withAnimation(Tema.mola) { escolhas.mudar { $0.mostrarTodos() } }
+            }
+            .buttonStyle(BotaoDeContorno())
+        }
+        .padding(Tema.grade * 2)
+        .cartaoLX()
     }
 }
 

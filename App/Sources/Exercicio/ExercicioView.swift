@@ -97,7 +97,10 @@ struct ExercicioView: View {
                           concluir: salvarESair, maisUmaSerie: fazerMaisUmaSerie)
         }
         // Tela acesa enquanto a pessoa treina; ao sair, volta ao normal.
-        .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
+        .onAppear {
+            UIApplication.shared.isIdleTimerDisabled = true
+            if ModoCaptura.mostraGuia { mostraGuia = true }
+        }
         .onDisappear {
             UIApplication.shared.isIdleTimerDisabled = false
             NotificacaoDeDescanso.cancelar()

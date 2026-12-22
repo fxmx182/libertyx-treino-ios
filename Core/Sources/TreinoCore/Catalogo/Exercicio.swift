@@ -80,12 +80,15 @@ public struct Exercicio: Codable, Identifiable, Equatable {
     /// Faixa sugerida: `"8–12"` (força) ou `"30–45 s"` (tempo).
     public var repeticoes: String
     public var tipo: TipoDeExercicio
+    /// Id do vídeo no YouTube (ver `VideoDoExercicio.swift`).
+    public var video: String?
 
     public init(id: String, nome: String, musculosPrimarios: [GrupoMuscular],
                 musculosSecundarios: [GrupoMuscular], equipamentos: [Equipamento],
                 nivel: Nivel, execucao: [String], dicas: [String], errosComuns: [String],
                 respiracao: String, animacao: Animacao? = nil, seriesPadrao: Int = 3,
-                repeticoes: String = "10–12", tipo: TipoDeExercicio = .forca) {
+                repeticoes: String = "10–12", tipo: TipoDeExercicio = .forca,
+                video: String? = nil) {
         self.id = id
         self.nome = nome
         self.musculosPrimarios = musculosPrimarios
@@ -100,6 +103,7 @@ public struct Exercicio: Codable, Identifiable, Equatable {
         self.seriesPadrao = seriesPadrao
         self.repeticoes = repeticoes
         self.tipo = tipo
+        self.video = video
     }
 
     public init(from decoder: Decoder) throws {
@@ -118,5 +122,6 @@ public struct Exercicio: Codable, Identifiable, Equatable {
         seriesPadrao = try chaves.decodeIfPresent(Int.self, forKey: .seriesPadrao) ?? 3
         repeticoes = try chaves.decodeIfPresent(String.self, forKey: .repeticoes) ?? "10–12"
         tipo = try chaves.decodeIfPresent(TipoDeExercicio.self, forKey: .tipo) ?? .forca
+        video = try chaves.decodeIfPresent(String.self, forKey: .video)
     }
 }

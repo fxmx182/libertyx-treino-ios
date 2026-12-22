@@ -10,6 +10,7 @@ struct DetalheExercicioView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Tema.grade * 2) {
                 Cabecalho(exercicio: exercicio)
+                CartaoDeVideo(exercicio: exercicio)
                 SecaoDeTexto(texto: "Como fazer") {
                     VStack(alignment: .leading, spacing: 8) {
                         ForEach(Array(exercicio.execucao.enumerated()), id: \.offset) { indice, passo in

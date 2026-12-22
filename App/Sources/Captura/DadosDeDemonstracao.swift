@@ -189,6 +189,22 @@ enum DadosDeDemonstracao {
         return conversa
     }
 
+    // MARK: - Listas
+
+    /// Duas listas e dois ocultos em Peito (para o rodapé da lista do grupo).
+    static func escolhas() -> EscolhasDoUsuario {
+        var escolhas = EscolhasDoUsuario()
+        let treinoA = escolhas.criarLista(nome: "Treino A").id
+        for id in ["supino-reto", "crucifixo-em-pe-maquina", "supino-inclinado-halteres",
+                   "triceps-polia-corda", "triceps-frances-barra"] {
+            escolhas.alternar(id, naLista: treinoA)
+        }
+        let treinoB = escolhas.criarLista(nome: "Treino B").id
+        escolhas.alternar("puxada-frontal-aberta", naLista: treinoB)
+        escolhas.ocultar(["supino-declinado-barra", "crucifixo-inclinado-halteres"])
+        return escolhas
+    }
+
     // MARK: - Ajustes
 
     /// Os ajustes da demonstração (o descanso padrão de 60 s do anel).

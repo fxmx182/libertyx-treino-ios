@@ -7,17 +7,28 @@ import TreinoCore
 /// É uma tela empilhada na rota da aba "Treinar" (o `InicioView` faz o
 /// `rota.append(grupo)`), então não tem `NavigationStack` próprio: o voltar é o
 /// botão do topo. O ✓ dourado sai na linha do exercício já feito hoje.
+///
+/// O olho do topo liga o modo de ocultar: aparecem todos, e um toque em cada um
+/// tira ou devolve o exercício ao catálogo.
 struct ListaDoGrupoView: View {
     let grupo: GrupoDoApp
     let catalog: Catalogo
     let historico: HistoricoStore
     let preferencias: PreferenciasStore
+    let escolhas: EscolhasStore
 
     @Environment(\.dismiss) private var voltar
     @State private var equipamento: Equipamento?
     @State private var exercicioAberto: Exercicio?
+    @State private var ocultando = false
 
-    private var exercicios: [Exercicio] { catalog.exerciciosDo(grupo: grupo) }
+    /// O grupo inteiro, com os ocultos.
+    private var todos: [Exercicio] { catalog.exerciciosDo(grupo: grupo) }
+
+    private var visiveis: [Exercicio] { escolhas.escolhas.visiveis(todos) }
+
+    /// No modo de ocultar aparecem todos.
+    private var exercicios: [Exercicio] { ocultando ? todos : visiveis }
 
     private var filtrados: [Exercicio] {
         guard let equipamento else { return exercicios }
@@ -35,25 +46,13 @@ struct ListaDoGrupoView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Tema.grade * 2) {
-                Button {
-                    voltar()
-                } label: {
-                    Image(systemName: "chevron.left")
-                }
-                .buttonStyle(BotaoDeIcone())
-                .accessibilityLabel("Voltar")
-                CabecalhoDoGrupo(grupo: grupo, total: exercicios.count)
+                topo
+                CabecalhoDoGrupo(grupo: grupo, total: visiveis.count)
                 FiltroDeEquipamentos(equipamentos: equipamentosDoGrupo, selecionado: $equipamento)
-                ForEach(filtrados) { exercicio in
-                    Button {
-                        exercicioAberto = exercicio
-                    } label: {
-                        LinhaDeExercicio(exercicio: exercicio, feito: feitos.contains(exercicio.id))
-                    }
-                    .buttonStyle(CartaoTocavel())
-                }
-                if filtrados.isEmpty {
-                    NadaNoFiltro()
+                if ocultando {
+                    linhasDeOcultar
+                } else {
+                    linhas
                 }
             }
             .padding(.horizontal, Tema.margem)
@@ -68,6 +67,87 @@ struct ListaDoGrupoView: View {
                           preferencias: preferencias,
                           sessao: ModoCaptura.sessao(),
                           mostraRealizado: ModoCaptura.mostraRealizado)
+        }
+        .onAppear { if ModoCaptura.mostraOcultar { ocultando = true } }
+        // O filtro pode ficar num equipamento cujos exercícios sumiram.
+        .onChange(of: ocultando) { equipamento = nil }
+    }
+
+    private var topo: some View {
+        HStack {
+            Button {
+                voltar()
+            } label: {
+                Image(systemName: "chevron.left")
+            }
+            .buttonStyle(BotaoDeIcone())
+            .accessibilityLabel("Voltar")
+            Spacer()
+            Button {
+                withAnimation(Tema.mola) { ocultando.toggle() }
+            } label: {
+                Label(ocultando ? "Pronto" : "Ocultar",
+                      systemImage: ocultando ? "checkmark" : "eye.slash")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(ocultando ? Tema.ouro : Tema.textoSecundario)
+                    .padding(.horizontal, 14)
+                    .frame(height: 40)
+                    .background(Tema.cartao, in: Capsule())
+                    .overlay(Capsule().stroke(Tema.linhaFina, lineWidth: Tema.tracoBorda))
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    /// O modo normal: as linhas que abrem o exercício e quantos estão ocultos.
+    @ViewBuilder
+    private var linhas: some View {
+        ForEach(filtrados) { exercicio in
+            LinhaComMenu(exercicio: exercicio, feito: feitos.contains(exercicio.id),
+                         escolhas: escolhas, aoAbrir: { exercicioAberto = exercicio })
+        }
+        if filtrados.isEmpty, !visiveis.isEmpty {
+            NadaNoFiltro()
+        }
+        if visiveis.count < todos.count {
+            Button {
+                withAnimation(Tema.mola) { ocultando = true }
+            } label: {
+                Label(Formatacao.contagem(todos.count - visiveis.count,
+                                          singular: "exercício oculto",
+                                          plural: "exercícios ocultos"),
+                      systemImage: "eye.slash")
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(Tema.textoSecundario)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    /// O modo de ocultar: olho aberto = aparece no app; um toque troca.
+    @ViewBuilder
+    private var linhasDeOcultar: some View {
+        let ids = filtrados.map(\.id)
+        HStack {
+            Text("Toque nos que você não usa")
+                .font(.system(size: 13, weight: .medium))
+                .foregroundStyle(Tema.textoSecundario)
+            Spacer(minLength: 8)
+            if ids.allSatisfy(escolhas.escolhas.estaOculto) {
+                Button("Mostrar todos") { escolhas.mudar { $0.mostrar(ids) } }
+            } else {
+                Button("Ocultar todos") { escolhas.mudar { $0.ocultar(ids) } }
+            }
+        }
+        .font(.system(size: 13, weight: .semibold))
+        .tint(Tema.ouro)
+        ForEach(filtrados) { exercicio in
+            let oculto = escolhas.escolhas.estaOculto(exercicio.id)
+            LinhaDeMarcar(nome: exercicio.nome, marcado: !oculto,
+                          ligado: "eye.fill", desligado: "eye.slash") {
+                escolhas.mudar { oculto ? $0.mostrar([exercicio.id]) : $0.ocultar([exercicio.id]) }
+            }
         }
     }
 }

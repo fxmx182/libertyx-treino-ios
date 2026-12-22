@@ -11,6 +11,7 @@ struct InicioView: View {
     let historico: HistoricoStore
     let preferencias: PreferenciasStore
     let perfil: PerfilStore
+    let escolhas: EscolhasStore
     @Binding var rota: NavigationPath
 
     @State private var busca = ""
@@ -44,10 +45,12 @@ struct InicioView: View {
                 CartaoDeSemana(historico: historico)
                 CampoDeBusca(texto: $busca)
                 if busca.trimmingCharacters(in: .whitespaces).isEmpty {
-                    SecaoDeGrupos(catalog: catalog, historico: historico,
-                                  preferencias: preferencias, rota: $rota)
+                    SecaoDeListas(catalog: catalog, historico: historico,
+                                  escolhas: escolhas, rota: $rota)
+                    SecaoDeGrupos(catalog: catalog, escolhas: escolhas, rota: $rota)
                 } else {
-                    ResultadosDeBusca(catalog: catalog, texto: busca,
+                    ResultadosDeBusca(catalog: catalog, texto: busca, escolhas: escolhas,
+                                      feitos: historico.feitosHojeIDs(),
                                       aoAbrir: { exercicioAberto = $0 })
                 }
             }
@@ -59,7 +62,11 @@ struct InicioView: View {
         .background(alignment: .top) { Brilho(opacidade: 0.10) }
         .navigationDestination(for: GrupoDoApp.self) { grupo in
             ListaDoGrupoView(grupo: grupo, catalog: catalog, historico: historico,
-                             preferencias: preferencias)
+                             preferencias: preferencias, escolhas: escolhas)
+        }
+        .navigationDestination(for: RotaDaLista.self) { rota in
+            ListaDoUsuarioView(id: rota.id, catalog: catalog, historico: historico,
+                               preferencias: preferencias, escolhas: escolhas)
         }
         .fullScreenCover(item: $exercicioAberto) { exercicio in
             ExercicioView(exercicio: exercicio, historico: historico,
@@ -89,8 +96,9 @@ private struct Cabecalho: View {
     }
 }
 
-/// A busca do catálogo inteiro (o texto ignora acento, no Core).
-private struct CampoDeBusca: View {
+/// A busca do catálogo inteiro (o texto ignora acento, no Core). Também é a da
+/// folha `EscolherExerciciosView`.
+struct CampoDeBusca: View {
     @Binding var texto: String
 
     var body: some View {
@@ -122,8 +130,7 @@ private struct CampoDeBusca: View {
 /// "GRUPOS" e a grade 2 colunas de cartões.
 private struct SecaoDeGrupos: View {
     let catalog: Catalogo
-    let historico: HistoricoStore
-    let preferencias: PreferenciasStore
+    let escolhas: EscolhasStore
     @Binding var rota: NavigationPath
 
     private let colunas = [GridItem(.flexible(), spacing: 12),
@@ -137,7 +144,10 @@ private struct SecaoDeGrupos: View {
     }
 
     private var itens: [ItemDeGrupo] {
-        catalog.contagemPorGrupo().map { ItemDeGrupo(grupo: $0.grupo, total: $0.total) }
+        GrupoDoApp.allCases.map { grupo in
+            ItemDeGrupo(grupo: grupo, total: escolhas.escolhas
+                .visiveis(catalog.exerciciosDo(grupo: grupo)).count)
+        }
     }
 
     var body: some View {
@@ -161,22 +171,28 @@ private struct SecaoDeGrupos: View {
 private struct ResultadosDeBusca: View {
     let catalog: Catalogo
     let texto: String
+    let escolhas: EscolhasStore
+    let feitos: Set<String>
     let aoAbrir: (Exercicio) -> Void
 
     var body: some View {
-        let resultados = catalog.buscar(texto: texto)
+        let achados = catalog.buscar(texto: texto)
+        let resultados = escolhas.escolhas.visiveis(achados)
+        let ocultos = achados.count - resultados.count
         VStack(alignment: .leading, spacing: 12) {
             Versalete(texto: Formatacao.contagem(resultados.count,
                                                  singular: "resultado", plural: "resultados"))
             ForEach(resultados) { exercicio in
-                Button {
-                    aoAbrir(exercicio)
-                } label: {
-                    LinhaDeExercicio(exercicio: exercicio)
-                }
-                .buttonStyle(CartaoTocavel())
+                LinhaComMenu(exercicio: exercicio, feito: feitos.contains(exercicio.id),
+                             escolhas: escolhas, aoAbrir: { aoAbrir(exercicio) })
             }
-            if resultados.isEmpty {
+            if ocultos > 0 {
+                Text("Mais " + Formatacao.contagem(ocultos, singular: "exercício oculto",
+                                                   plural: "exercícios ocultos")
+                     + ". Para trazer de volta, abra o grupo dele.")
+                    .font(.footnote)
+                    .foregroundStyle(Tema.textoSecundario)
+            } else if resultados.isEmpty {
                 ContentUnavailableView.search(text: texto)
                     .foregroundStyle(Tema.textoSecundario)
             }

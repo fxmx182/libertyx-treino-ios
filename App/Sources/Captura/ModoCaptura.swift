@@ -6,6 +6,10 @@ import TreinoCore
 enum TelaDeCaptura: String {
     case inicio
     case grupo
+    case ocultar
+    case lista
+    case escolher
+    case guia
     case exercicioSerie = "exercicio-serie"
     case exercicioPeso = "exercicio-peso"
     case exercicioDescanso = "exercicio-descanso"
@@ -41,7 +45,8 @@ enum ModoCaptura {
         case .historico: return 2
         case .personal, .conversa: return 1
         case .perfil, .ajustes: return 3
-        case .inicio, .grupo, .exercicioSerie, .exercicioPeso, .exercicioDescanso, .realizado, nil: return 0
+        case .inicio, .grupo, .ocultar, .lista, .escolher, .guia, .exercicioSerie, .exercicioPeso,
+             .exercicioDescanso, .realizado, nil: return 0
         }
     }
 
@@ -55,6 +60,11 @@ enum ModoCaptura {
     static func preferenciasStore() -> PreferenciasStore {
         guard estaLigado else { return PreferenciasStore() }
         return PreferenciasStore(demonstracao: DadosDeDemonstracao.preferencias())
+    }
+
+    static func escolhasStore() -> EscolhasStore {
+        guard estaLigado else { return EscolhasStore() }
+        return EscolhasStore(demonstracao: DadosDeDemonstracao.escolhas())
     }
 
     static func conversasStore() -> ConversasStore {
@@ -79,10 +89,11 @@ enum ModoCaptura {
     static func sessao() -> SessaoDeExercicio? {
         let agora = Date()
         switch tela() {
-        case .exercicioSerie, .exercicioPeso: return DadosDeDemonstracao.sessaoEmSerie(em: agora)
+        case .exercicioSerie, .exercicioPeso, .guia: return DadosDeDemonstracao.sessaoEmSerie(em: agora)
         case .exercicioDescanso: return DadosDeDemonstracao.sessaoEmDescanso(em: agora)
         case .realizado: return DadosDeDemonstracao.sessaoRealizada(em: agora)
-        case .inicio, .grupo, .historico, .personal, .conversa, .perfil, .ajustes, nil: return nil
+        case .inicio, .grupo, .ocultar, .lista, .escolher, .historico, .personal, .conversa,
+             .perfil, .ajustes, nil: return nil
         }
     }
 
@@ -90,7 +101,19 @@ enum ModoCaptura {
     static var mostraRealizado: Bool { tela() == .realizado }
 
     /// A rota inicial da aba "Treinar": a lista do grupo Peito (na tela `grupo`).
-    static var grupoDaCaptura: GrupoDoApp? { tela() == .grupo ? .peito : nil }
+    static var grupoDaCaptura: GrupoDoApp? {
+        tela() == .grupo || tela() == .ocultar ? .peito : nil
+    }
+
+    /// A lista do grupo já no modo de ocultar.
+    static var mostraOcultar: Bool { tela() == .ocultar }
+
+    /// A primeira lista da pessoa aberta (e, em `escolher`, a folha por cima).
+    static var mostraLista: Bool { tela() == .lista || tela() == .escolher }
+    static var mostraEscolher: Bool { tela() == .escolher }
+
+    /// O "Como fazer" aberto por cima do exercício.
+    static var mostraGuia: Bool { tela() == .guia }
 
     // MARK: - O que as outras abas abrem
 
@@ -109,5 +132,6 @@ extension TelaDeCaptura {
     /// A tela abre o exercício por cima da aba "Treinar".
     var abreExercicio: Bool {
         self == .exercicioSerie || self == .exercicioPeso || self == .exercicioDescanso || self == .realizado
+            || self == .guia
     }
 }

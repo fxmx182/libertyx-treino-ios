@@ -8,6 +8,8 @@ import TreinoCore
 struct LinhaDeExercicio: View {
     let exercicio: Exercicio
     var feito = false
+    /// Deixa lugar para o "…" que o `LinhaComMenu` põe por cima.
+    var comMenu = false
 
     var body: some View {
         HStack(spacing: 12) {
@@ -23,9 +25,12 @@ struct LinhaDeExercicio: View {
                     .numero()
             }
             Spacer(minLength: 8)
-            Marcacao(feito: feito)
+            if feito || !comMenu {
+                Marcacao(feito: feito)
+            }
         }
-        .padding(.horizontal, 16)
+        .padding(.leading, 16)
+        .padding(.trailing, comMenu ? 48 : 16)
         .frame(minHeight: 68)
         .cartaoLX()
     }

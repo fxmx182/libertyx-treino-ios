@@ -18,6 +18,7 @@ struct TreinoApp: App {
     @State private var preferencias = ModoCaptura.preferenciasStore()
     @State private var conversas = ModoCaptura.conversasStore()
     @State private var perfil = ModoCaptura.perfilStore()
+    @State private var escolhas = ModoCaptura.escolhasStore()
     @State private var aba = ModoCaptura.aba()
 
     /// A rota de cada aba (o `NavigationStack` a lê e escreve).
@@ -62,14 +63,15 @@ struct TreinoApp: App {
         switch aba {
         case 0:
             InicioView(catalogo: catalogo, historico: historico, preferencias: preferencias,
-                       perfil: perfil, rota: $rotaTreinar)
+                       perfil: perfil, escolhas: escolhas, rota: $rotaTreinar)
         case 1:
             ConversasView(conversas: conversas, perfil: perfil, historico: historico,
                           rota: $rotaPersonal)
         case 2:
             HistoricoView(historico: historico)
         default:
-            AjustesView(preferencias: preferencias, perfil: perfil, rota: $rotaAjustes)
+            AjustesView(preferencias: preferencias, perfil: perfil, escolhas: escolhas,
+                        rota: $rotaAjustes)
         }
     }
 
@@ -77,6 +79,9 @@ struct TreinoApp: App {
     private func rotasDaCaptura() {
         if let grupo = ModoCaptura.grupoDaCaptura {
             rotaTreinar.append(grupo)
+        }
+        if ModoCaptura.mostraLista, let lista = escolhas.escolhas.listas.first {
+            rotaTreinar.append(RotaDaLista(id: lista.id))
         }
         if let conversa = ModoCaptura.conversaDaCaptura {
             rotaPersonal.append(conversa)

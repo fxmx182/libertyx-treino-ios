@@ -14,10 +14,14 @@ struct CabecalhoDoExercicio: View {
                 .foregroundStyle(Tema.texto)
                 .lineLimit(2)
                 .minimumScaleFactor(0.85)
-            Text(linhaDeMusculos)
-                .font(.system(size: 13, weight: .medium))
-                .foregroundStyle(Tema.textoSecundario)
-                .lineLimit(2)
+            HStack(spacing: 12) {
+                Text(linhaDeMusculos)
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(Tema.textoSecundario)
+                    .lineLimit(2)
+                Spacer(minLength: 0)
+                BotaoDeVideo(exercicio: exercicio)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
