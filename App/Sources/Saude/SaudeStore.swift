@@ -50,15 +50,24 @@ final class SaudeStore {
         do {
             try await gravador.pedirPermissao()
         } catch {
-            erro = "Não deu para falar com o Saúde: \(error.localizedDescription)"
+            erro = Self.semResposta
             return
         }
-        guard gravador.podeGravar else {
-            erro = Self.semPermissao
+        guard await permitiu() else {
+            erro = gravador.recusado ? Self.semPermissao : Self.semResposta
             return
         }
         envio.ligar(em: Date())
         guardar()
+    }
+
+    /// O Saúde pode levar um instante para contar a resposta da folha.
+    private func permitiu() async -> Bool {
+        for _ in 0..<12 {
+            if gravador.podeGravar { return true }
+            try? await Task.sleep(for: .milliseconds(250))
+        }
+        return gravador.podeGravar
     }
 
     // MARK: - O envio
@@ -96,6 +105,7 @@ final class SaudeStore {
         }
     }
 
+    private static let semResposta = "O Saúde demorou a responder. Toque na opção de novo."
     private static let semPermissao = "O Saúde não deixou gravar. Abra o app Saúde, toque na sua foto, "
         + "depois em Apps e em LibertyX Treino, e permita gravar os treinos."
 

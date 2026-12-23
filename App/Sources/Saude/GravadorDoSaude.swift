@@ -14,6 +14,9 @@ struct GravadorDoSaude {
     /// A pessoa deixou gravar treinos? (As calorias são opcionais.)
     var podeGravar: Bool { loja.authorizationStatus(for: treino) == .sharingAuthorized }
 
+    /// A pessoa respondeu que não? (Diferente de ainda não ter respondido.)
+    var recusado: Bool { loja.authorizationStatus(for: treino) == .sharingDenied }
+
     /// Abre a folha do iOS (só na primeira vez; depois ela não aparece mais).
     func pedirPermissao() async throws {
         try await loja.requestAuthorization(toShare: [treino, energia], read: [])
